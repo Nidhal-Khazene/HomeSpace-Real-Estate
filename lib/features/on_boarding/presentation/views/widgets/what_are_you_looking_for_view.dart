@@ -33,14 +33,17 @@ class WhatAreYouLookingForView extends StatelessWidget {
           ),
           child: BlocBuilder<OnBoardingCubit, OnBoardingState>(
             buildWhen: (previous, current) =>
-                previous.selectedOptionIndex != current.selectedOptionIndex,
+                current is OnBoardingOptionSelected,
             builder: (context, state) {
+              final selectedOptionIndex = state is OnBoardingOptionSelected
+                  ? state.selectedOptionIndex
+                  : context.read<OnBoardingCubit>().selectedOptionIndex;
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: _optionsList.asMap().entries.map((entry) {
                   final int index = entry.key;
                   final String label = entry.value;
-                  final bool isActive = state.selectedOptionIndex == index;
+                  final bool isActive = selectedOptionIndex == index;
                   return CustomOvalContainer(
                     onTap: () {
                       context.read<OnBoardingCubit>().selectOption(index);

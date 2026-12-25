@@ -3,6 +3,7 @@
 ## Architecture & State Management
 - The app architecture is **MVVM** and **Clean Architecture**.
 - The app state management solution is **Cubit**.
+- Do not use `copyWith` for creating states; separate the creation of states into dedicated state classes (e.g., a `sealed class` base state with distinct `final class` subclasses for each state).
 
 ## Code Quality & Engineering Standards
 - Act as a **Flutter expert** and strictly follow **Clean Code** and **SOLID** principles.

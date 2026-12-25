@@ -2,39 +2,66 @@ import 'package:bloc/bloc.dart';
 import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_state.dart';
 
 class OnBoardingCubit extends Cubit<OnBoardingState> {
-  OnBoardingCubit() : super(const OnBoardingState());
+  OnBoardingCubit() : super(const OnBoardingInitial());
+
+  int _currentPage = 0;
+  int _selectedOptionIndex = -1;
+  int _selectedPropertyTypeIndex = -1;
+  int _bedsCount = 0;
+  int _bathsCount = 0;
+
+  int get currentPage => _currentPage;
+  int get selectedOptionIndex => _selectedOptionIndex;
+  int get selectedPropertyTypeIndex => _selectedPropertyTypeIndex;
+  int get bedsCount => _bedsCount;
+  int get bathsCount => _bathsCount;
 
   void setCurrentPage(int page) {
-    if (page != state.currentPage) {
-      emit(state.copyWith(currentPage: page));
+    if (page != _currentPage) {
+      _currentPage = page;
+      emit(OnBoardingPageChanged(currentPage: _currentPage));
     }
   }
 
   void selectOption(int index) {
-    emit(state.copyWith(selectedOptionIndex: index));
+    if (index != _selectedOptionIndex) {
+      _selectedOptionIndex = index;
+      emit(OnBoardingOptionSelected(selectedOptionIndex: _selectedOptionIndex));
+    }
   }
 
   void selectPropertyType(int index) {
-    emit(state.copyWith(selectedPropertyTypeIndex: index));
+    if (index != _selectedPropertyTypeIndex) {
+      _selectedPropertyTypeIndex = index;
+      emit(
+        OnBoardingPropertyTypeSelected(
+          selectedPropertyTypeIndex: _selectedPropertyTypeIndex,
+        ),
+      );
+    }
   }
 
   void incrementBeds() {
-    emit(state.copyWith(bedsCount: state.bedsCount + 1));
+    _bedsCount++;
+    emit(OnBoardingBedsUpdated(bedsCount: _bedsCount));
   }
 
   void decrementBeds() {
-    if (state.bedsCount > 0) {
-      emit(state.copyWith(bedsCount: state.bedsCount - 1));
+    if (_bedsCount > 0) {
+      _bedsCount--;
+      emit(OnBoardingBedsUpdated(bedsCount: _bedsCount));
     }
   }
 
   void incrementBaths() {
-    emit(state.copyWith(bathsCount: state.bathsCount + 1));
+    _bathsCount++;
+    emit(OnBoardingBathsUpdated(bathsCount: _bathsCount));
   }
 
   void decrementBaths() {
-    if (state.bathsCount > 0) {
-      emit(state.copyWith(bathsCount: state.bathsCount - 1));
+    if (_bathsCount > 0) {
+      _bathsCount--;
+      emit(OnBoardingBathsUpdated(bathsCount: _bathsCount));
     }
   }
 }

@@ -50,10 +50,11 @@ class _OnBoardingPageViewBodyState extends State<OnBoardingPageViewBody> {
         bottom: kBottomPadding.h,
       ),
       child: BlocBuilder<OnBoardingCubit, OnBoardingState>(
-        buildWhen: (previous, current) =>
-            previous.currentPage != current.currentPage,
+        buildWhen: (previous, current) => current is OnBoardingPageChanged,
         builder: (context, state) {
-          final currentPage = state.currentPage;
+          final currentPage = state is OnBoardingPageChanged
+              ? state.currentPage
+              : context.read<OnBoardingCubit>().currentPage;
           return Column(
             children: [
               OnBoardingPageViewHeader(

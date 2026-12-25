@@ -37,9 +37,12 @@ class WhatIsYourBuildingPreferenceView extends StatelessWidget {
           SizedBox(height: 16.h),
           BlocBuilder<OnBoardingCubit, OnBoardingState>(
             buildWhen: (previous, current) =>
-                previous.selectedPropertyTypeIndex !=
-                current.selectedPropertyTypeIndex,
+                current is OnBoardingPropertyTypeSelected,
             builder: (context, state) {
+              final selectedPropertyTypeIndex =
+                  state is OnBoardingPropertyTypeSelected
+                  ? state.selectedPropertyTypeIndex
+                  : cubit.selectedPropertyTypeIndex;
               return SizedBox(
                 width: double.infinity,
                 child: Wrap(
@@ -50,8 +53,7 @@ class WhatIsYourBuildingPreferenceView extends StatelessWidget {
                   children: _propertiesList.asMap().entries.map((entry) {
                     final int index = entry.key;
                     final String label = entry.value;
-                    final bool isActive =
-                        state.selectedPropertyTypeIndex == index;
+                    final bool isActive = selectedPropertyTypeIndex == index;
 
                     return GestureDetector(
                       onTap: () => cubit.selectPropertyType(index),
@@ -104,12 +106,14 @@ class WhatIsYourBuildingPreferenceView extends StatelessWidget {
           ),
           SizedBox(height: 24.h),
           BlocBuilder<OnBoardingCubit, OnBoardingState>(
-            buildWhen: (previous, current) =>
-                previous.bedsCount != current.bedsCount,
+            buildWhen: (previous, current) => current is OnBoardingBedsUpdated,
             builder: (context, state) {
+              final bedsCount = state is OnBoardingBedsUpdated
+                  ? state.bedsCount
+                  : cubit.bedsCount;
               return CounterSelectorRow(
                 label: "Beds",
-                count: state.bedsCount,
+                count: bedsCount,
                 onDecrement: cubit.decrementBeds,
                 onIncrement: cubit.incrementBeds,
               );
@@ -117,12 +121,14 @@ class WhatIsYourBuildingPreferenceView extends StatelessWidget {
           ),
           SizedBox(height: 24.h),
           BlocBuilder<OnBoardingCubit, OnBoardingState>(
-            buildWhen: (previous, current) =>
-                previous.bathsCount != current.bathsCount,
+            buildWhen: (previous, current) => current is OnBoardingBathsUpdated,
             builder: (context, state) {
+              final bathsCount = state is OnBoardingBathsUpdated
+                  ? state.bathsCount
+                  : cubit.bathsCount;
               return CounterSelectorRow(
                 label: "Baths",
-                count: state.bathsCount,
+                count: bathsCount,
                 onDecrement: cubit.decrementBaths,
                 onIncrement: cubit.incrementBaths,
               );

@@ -1,43 +1,61 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 
-final class OnBoardingState extends Equatable {
-  const OnBoardingState({
-    this.currentPage = 0,
-    this.selectedOptionIndex = -1,
-    this.selectedPropertyTypeIndex = -1,
-    this.bedsCount = 0,
-    this.bathsCount = 0,
-  });
-
-  final int currentPage;
-  final int selectedOptionIndex;
-  final int selectedPropertyTypeIndex;
-  final int bedsCount;
-  final int bathsCount;
-
-  OnBoardingState copyWith({
-    int? currentPage,
-    int? selectedOptionIndex,
-    int? selectedPropertyTypeIndex,
-    int? bedsCount,
-    int? bathsCount,
-  }) {
-    return OnBoardingState(
-      currentPage: currentPage ?? this.currentPage,
-      selectedOptionIndex: selectedOptionIndex ?? this.selectedOptionIndex,
-      selectedPropertyTypeIndex:
-          selectedPropertyTypeIndex ?? this.selectedPropertyTypeIndex,
-      bedsCount: bedsCount ?? this.bedsCount,
-      bathsCount: bathsCount ?? this.bathsCount,
-    );
-  }
+@immutable
+sealed class OnBoardingState extends Equatable {
+  const OnBoardingState();
 
   @override
-  List<Object> get props => [
-    currentPage,
-    selectedOptionIndex,
-    selectedPropertyTypeIndex,
-    bedsCount,
-    bathsCount,
-  ];
+  List<Object?> get props => [];
+}
+
+final class OnBoardingInitial extends OnBoardingState {
+  const OnBoardingInitial();
+}
+
+final class OnBoardingPageChanged extends OnBoardingState {
+  const OnBoardingPageChanged({required this.currentPage});
+
+  final int currentPage;
+
+  @override
+  List<Object?> get props => [currentPage];
+}
+
+final class OnBoardingOptionSelected extends OnBoardingState {
+  const OnBoardingOptionSelected({required this.selectedOptionIndex});
+
+  final int selectedOptionIndex;
+
+  @override
+  List<Object?> get props => [selectedOptionIndex];
+}
+
+final class OnBoardingPropertyTypeSelected extends OnBoardingState {
+  const OnBoardingPropertyTypeSelected({
+    required this.selectedPropertyTypeIndex,
+  });
+
+  final int selectedPropertyTypeIndex;
+
+  @override
+  List<Object?> get props => [selectedPropertyTypeIndex];
+}
+
+final class OnBoardingBedsUpdated extends OnBoardingState {
+  const OnBoardingBedsUpdated({required this.bedsCount});
+
+  final int bedsCount;
+
+  @override
+  List<Object?> get props => [bedsCount];
+}
+
+final class OnBoardingBathsUpdated extends OnBoardingState {
+  const OnBoardingBathsUpdated({required this.bathsCount});
+
+  final int bathsCount;
+
+  @override
+  List<Object?> get props => [bathsCount];
 }
