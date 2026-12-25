@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 
-import '../../../../../core/utils/colors.dart';
+import '../../../../../core/utils/app_colors.dart';
 
 class SelectTimeChoiceChipListView extends StatefulWidget {
   const SelectTimeChoiceChipListView({super.key});
@@ -26,19 +27,16 @@ class _SelectTimeChoiceChipListViewState
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 48, // fixed height for horizontal chips
+      height: 48.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 16),
+        separatorBuilder: (_, _) => SizedBox(width: 16.w),
         itemBuilder: (context, index) {
           final bool isSelected = _selectedIndex == index;
 
           return ChoiceChip(
-            padding: const EdgeInsets.symmetric(
-              vertical: 10.5,
-              horizontal: 42.5,
-            ),
+            padding: EdgeInsets.symmetric(vertical: 10.5.h, horizontal: 42.5.w),
             pressElevation: 0,
             elevation: 0,
             showCheckmark: false,
@@ -57,8 +55,8 @@ class _SelectTimeChoiceChipListViewState
                   : AppColors.kMediumPrimaryColor,
             ),
             shape: RoundedRectangleBorder(
-              side: BorderSide(color: AppColors.kMediumPrimaryColor),
-              borderRadius: BorderRadius.circular(33),
+              side: const BorderSide(color: AppColors.kMediumPrimaryColor),
+              borderRadius: BorderRadius.circular(33.r),
             ),
           );
         },

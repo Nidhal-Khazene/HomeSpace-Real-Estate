@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CustomCalendar extends StatefulWidget {
@@ -34,14 +35,11 @@ class _CustomCalendarState extends State<CustomCalendar> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.kBorderColor, // border color
-          width: 2, // border width
-        ),
-        borderRadius: BorderRadius.circular(8), // optional rounded corners
+        border: Border.all(color: AppColors.kBorderColor, width: 2.w),
+        borderRadius: BorderRadius.circular(8.r),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: EdgeInsets.all(12.r),
         child: Column(
           children: [
             TableCalendar(
@@ -50,7 +48,7 @@ class _CustomCalendarState extends State<CustomCalendar> {
               focusedDay: DateTime.now(),
               headerVisible: false,
               startingDayOfWeek: StartingDayOfWeek.sunday,
-              rowHeight: 2, // height of weekday header
+              rowHeight: 2.h,
               calendarBuilders: CalendarBuilders(
                 dowBuilder: (context, day) {
                   List<String> letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -64,13 +62,13 @@ class _CustomCalendarState extends State<CustomCalendar> {
                   );
                 },
                 defaultBuilder: (context, day, focusedDay) {
-                  return const SizedBox.shrink(); // hide all day cells
+                  return const SizedBox.shrink();
                 },
                 todayBuilder: (context, day, focusedDay) {
-                  return const SizedBox.shrink(); // hide today
+                  return const SizedBox.shrink();
                 },
                 selectedBuilder: (context, day, focusedDay) {
-                  return const SizedBox.shrink(); // hide selected day
+                  return const SizedBox.shrink();
                 },
               ),
               calendarStyle: CalendarStyle(
@@ -113,7 +111,6 @@ class _CustomCalendarState extends State<CustomCalendar> {
           ),
         );
       },
-
       defaultBuilder: (context, day, focusedDay) {
         if (_isSameWeek(day, today) && !isSameDay(day, today)) {
           return Container(
@@ -129,10 +126,9 @@ class _CustomCalendarState extends State<CustomCalendar> {
 
         return null;
       },
-
       todayBuilder: (context, day, _) {
         return Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: AppColors.kBorderColor,
             shape: BoxShape.circle,
           ),
@@ -145,10 +141,9 @@ class _CustomCalendarState extends State<CustomCalendar> {
           ),
         );
       },
-
       selectedBuilder: (context, day, focusedDay) {
         return Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: AppColors.kMediumPrimaryColor,
             shape: BoxShape.circle,
           ),

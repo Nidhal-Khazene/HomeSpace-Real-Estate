@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/shared/models/payment_item_model.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/features/settings/presentation/views/widgets/payment_chart_item.dart';
+import 'package:home_space/shared/models/payment_item_model.dart';
 
 class PaymentChartDetailsView extends StatelessWidget {
   const PaymentChartDetailsView({super.key});
@@ -35,7 +36,7 @@ class PaymentChartDetailsView extends StatelessWidget {
     return Column(
       children: [
         Column(
-          spacing: 24,
+          spacing: 24.h,
           children: List.generate(
             list.length,
             (index) => PaymentChartItem(
@@ -45,7 +46,7 @@ class PaymentChartDetailsView extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 33),
+        SizedBox(height: 33.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

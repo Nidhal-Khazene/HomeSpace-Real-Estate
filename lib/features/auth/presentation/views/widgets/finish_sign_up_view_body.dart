@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/features/auth/presentation/manager/finish_sign_up_cubit/finish_sign_up_cubit.dart';
+import 'package:home_space/features/auth/presentation/manager/finish_sign_up_cubit/finish_sign_up_state.dart';
+import 'package:home_space/features/auth/presentation/views/login_or_sign_up_password_view.dart';
+import 'package:home_space/features/auth/presentation/views/turn_on_notification_view.dart';
 import 'package:home_space/shared/constants.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
 import 'package:home_space/shared/widgets/custom_button.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
 import 'package:home_space/shared/widgets/custom_text_field.dart';
-import 'package:home_space/features/auth/presentation/views/widgets/login_or_sign_up_password.dart';
-import 'package:home_space/features/auth/presentation/views/widgets/turn_on_notification_view.dart';
 
-class FinishSignUpViewBody extends StatefulWidget {
+class FinishSignUpViewBody extends StatelessWidget {
   const FinishSignUpViewBody({super.key});
 
   @override
-  State<FinishSignUpViewBody> createState() => _FinishSignUpViewBodyState();
-}
-
-class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
-  bool readyToContinue = false;
-
-  @override
   Widget build(BuildContext context) {
+    final cubit = context.read<FinishSignUpCubit>();
+
     return Padding(
       padding: kPrimaryScreenPadding,
       child: SingleChildScrollView(
@@ -34,31 +33,31 @@ class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
                 );
               },
             ),
-            const SizedBox(height: 35),
+            SizedBox(height: 35.h),
             Text("Finish Signup", style: AppTextStyles.medium32),
-            const SizedBox(height: 32),
+            SizedBox(height: 32.h),
             CustomTextField(
               textContent: "Firstname",
-              onChanged: (data) => onChangedLogic(data, "first"),
+              onChanged: cubit.updateFirstName,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             CustomTextField(
               textContent: "Lastname",
-              onChanged: (data) => onChangedLogic(data, "last"),
+              onChanged: cubit.updateLastName,
             ),
-            const SizedBox(height: 12),
-            CustomTextField(
+            SizedBox(height: 12.h),
+            const CustomTextField(
               textContent: "Katrinabennet21@gmail.com",
               textContentColor: AppColors.kFontPrimaryColor,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             CustomTextField(
               textContent: "Password",
-              onChanged: (data) => onChangedLogic(data, "password"),
+              onChanged: cubit.updatePassword,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             Text("Must be 8 characters", style: AppTextStyles.regular12),
-            const SizedBox(height: 32),
+            SizedBox(height: 32.h),
             Text.rich(
               TextSpan(
                 children: [
@@ -72,46 +71,36 @@ class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
                       color: AppColors.kMediumPrimaryColor,
                     ),
                   ),
-                  const TextSpan(text: "."),
+                  TextSpan(text: ".", style: AppTextStyles.regular14),
                 ],
               ),
             ),
-            const SizedBox(height: 32),
-            CustomButton(
-              borderColor: readyToContinue
-                  ? AppColors.kPrimaryColor
-                  : AppColors.kTransparentColor,
-              textContent: "Agree and Continue",
-              backgroundColor: readyToContinue
-                  ? AppColors.kPrimaryColor
-                  : AppColors.kNotReadyButtonColor,
-              onTap: readyToContinue
-                  ? () {
-                      Navigator.pushNamed(
-                        context,
-                        TurnOnNotification.routeName,
-                      );
-                    }
-                  : null,
+            SizedBox(height: 32.h),
+            BlocBuilder<FinishSignUpCubit, FinishSignUpState>(
+              builder: (context, state) {
+                final readyToContinue = state.isReadyToContinue;
+                return CustomButton(
+                  borderColor: readyToContinue
+                      ? AppColors.kPrimaryColor
+                      : AppColors.kTransparentColor,
+                  textContent: "Agree and Continue",
+                  backgroundColor: readyToContinue
+                      ? AppColors.kPrimaryColor
+                      : AppColors.kNotReadyButtonColor,
+                  onTap: readyToContinue
+                      ? () {
+                          Navigator.pushNamed(
+                            context,
+                            TurnOnNotification.routeName,
+                          );
+                        }
+                      : null,
+                );
+              },
             ),
           ],
         ),
       ),
     );
-  }
-
-  String firstName = '';
-  String lastName = '';
-  String password = '';
-
-  void onChangedLogic(String? data, String fieldKey) {
-    if (fieldKey == 'first') firstName = data ?? '';
-    if (fieldKey == 'last') lastName = data ?? '';
-    if (fieldKey == 'password') password = data ?? '';
-
-    setState(() {
-      readyToContinue =
-          firstName.isNotEmpty && lastName.isNotEmpty && password.isNotEmpty;
-    });
   }
 }

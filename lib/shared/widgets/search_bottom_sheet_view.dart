@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:home_space/shared/constants.dart';
 import 'package:home_space/core/utils/assets.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/shared/constants.dart';
 import 'package:home_space/shared/widgets/custom_search_bar.dart';
 
 import 'bottom_sheet_line_header.dart';
@@ -33,26 +34,26 @@ class _SearchBottomSheetViewState extends State<SearchBottomSheetView> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+      padding: EdgeInsets.symmetric(horizontal: kHorizontalPadding.w),
       child: SizedBox(
-        height: MediaQuery.sizeOf(context).height - 46,
+        height: 1.sh - 46.h,
         child: Column(
           children: [
-            const SizedBox(height: 8),
+            SizedBox(height: 8.h),
             const BottomSheetLineHeader(),
-            const SizedBox(height: 52),
+            SizedBox(height: 52.h),
             CustomSearchBar(
               state: widget.state,
               textContent: widget.textContent,
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24.h),
             Column(
               children: locationsList.map((e) {
                 return ListTile(
                   leading: SvgPicture.asset(
                     Assets.assetsImagesIconsLocationIcon,
-                    height: 20,
-                    width: 20,
+                    height: 20.r,
+                    width: 20.r,
                   ),
                   title: FittedBox(
                     fit: BoxFit.scaleDown,

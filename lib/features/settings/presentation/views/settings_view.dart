@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/shared/constants.dart';
 import 'package:home_space/features/settings/presentation/views/widgets/settings_view_body.dart';
+import 'package:home_space/shared/constants.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
@@ -9,11 +9,11 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SafeArea(
         child: Padding(
           padding: kPrimaryScreenPadding,
-          child: SettingsViewBody(),
+          child: const SettingsViewBody(),
         ),
       ),
     );

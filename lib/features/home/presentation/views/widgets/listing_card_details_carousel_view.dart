@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/shared/constants.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/features/home/presentation/views/listing_card_details_image_view.dart';
 import 'package:home_space/features/home/presentation/views/widgets/listing_card_carousel_view_dots_indicator.dart';
-import 'package:home_space/features/home/presentation/views/widgets/listing_card_details_image_view.dart';
+import 'package:home_space/shared/constants.dart';
 
 class ListingCardDetailsCarouselView extends StatefulWidget {
   const ListingCardDetailsCarouselView({super.key, required this.images});
+
   final List<String> images;
 
   @override
@@ -15,7 +17,6 @@ class ListingCardDetailsCarouselView extends StatefulWidget {
 class _ListingCardDetailsCarouselViewState
     extends State<ListingCardDetailsCarouselView> {
   late CarouselController _carouselController;
-  late double itemExtent;
 
   @override
   void initState() {
@@ -39,14 +40,11 @@ class _ListingCardDetailsCarouselViewState
 
   @override
   Widget build(BuildContext context) {
-    itemExtent = MediaQuery.sizeOf(context).width - kHorizontalPadding * 2;
+    final double itemExtent = 1.sw - (kHorizontalPadding * 2).w;
     return AspectRatio(
-      aspectRatio:
-          MediaQuery.sizeOf(context).height *
-          0.38 /
-          MediaQuery.sizeOf(context).width,
+      aspectRatio: 0.38.sh / 1.sw,
       child: SizedBox(
-        width: MediaQuery.sizeOf(context).width - kHorizontalPadding * 2,
+        width: itemExtent,
         child: Stack(
           children: [
             CarouselView(
@@ -58,11 +56,11 @@ class _ListingCardDetailsCarouselViewState
                 );
               },
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(24.r),
               ),
               itemSnapping: true,
               controller: _carouselController,
-              itemExtent: MediaQuery.sizeOf(context).width,
+              itemExtent: 1.sw,
               children: List.generate(
                 widget.images.length,
                 (index) => Image(
@@ -72,12 +70,15 @@ class _ListingCardDetailsCarouselViewState
               ),
             ),
             Positioned(
-              left: ((MediaQuery.sizeOf(context).width - (24 * 3)) / 2) - 20,
-              bottom: 24,
-              child: ListingCardCarouselViewDotsIndicator(
-                itemExtent: itemExtent,
-                carouselController: _carouselController,
-                listLength: widget.images.length,
+              left: 0,
+              right: 0,
+              bottom: 24.h,
+              child: Center(
+                child: ListingCardCarouselViewDotsIndicator(
+                  itemExtent: itemExtent,
+                  carouselController: _carouselController,
+                  listLength: widget.images.length,
+                ),
               ),
             ),
           ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
+import 'package:home_space/core/utils/app_colors.dart';
 import 'package:home_space/features/splash/presentation/views/widgets/splash_view_body.dart';
 
 class SplashView extends StatelessWidget {
@@ -9,9 +9,9 @@ class SplashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: AppColors.kPrimaryColor,
-      body: const SplashViewBody(),
+      body: SplashViewBody(),
     );
   }
 }

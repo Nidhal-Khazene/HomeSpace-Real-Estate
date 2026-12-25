@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
 import 'package:home_space/shared/functions/get_dummy_listing_images.dart';
 import 'package:home_space/shared/functions/get_dummy_sale_listings.dart';
@@ -23,7 +24,7 @@ class SaleListingsListView extends StatelessWidget {
         final listing = listings[index];
         final image = listingImages[index % listingImages.length];
         return Padding(
-          padding: const EdgeInsets.only(bottom: 8.0),
+          padding: EdgeInsets.only(bottom: 8.h),
           child: ListingCard(image: image, saleListingsEntity: listing),
         );
       },

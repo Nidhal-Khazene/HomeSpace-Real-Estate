@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_cubit.dart';
+import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_state.dart';
 import 'package:home_space/shared/constants.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
 import 'package:home_space/shared/widgets/custom_oval_container.dart';
 
-class WhatAreYouLookingForView extends StatefulWidget {
+class WhatAreYouLookingForView extends StatelessWidget {
   const WhatAreYouLookingForView({super.key});
 
-  @override
-  State<WhatAreYouLookingForView> createState() =>
-      _WhatAreYouLookingForViewState();
-}
-
-class _WhatAreYouLookingForViewState extends State<WhatAreYouLookingForView> {
-  List<String> optionsList = ["Buy", "Rent"];
-  int currentPosition = -1;
+  static const List<String> _optionsList = ["Buy", "Rent"];
 
   @override
   Widget build(BuildContext context) {
@@ -22,37 +19,43 @@ class _WhatAreYouLookingForViewState extends State<WhatAreYouLookingForView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text("What are you looking for ?", style: AppTextStyles.medium24),
-        const SizedBox(height: 12),
+        SizedBox(height: 12.h),
         Text(
           "We’ll start with these listings, you can change them later.",
           style: AppTextStyles.regular12.copyWith(
             color: AppColors.kFontSecondaryColor,
           ),
         ),
-        const SizedBox(height: 51),
+        SizedBox(height: 51.h),
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 55 - kHorizontalPadding,
+          padding: EdgeInsets.symmetric(
+            horizontal: (55 - kHorizontalPadding).w,
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: optionsList.asMap().entries.map((entries) {
-              int index = entries.key;
-              var e = entries.value;
-              bool isActive = currentPosition == index;
-              return CustomOvalContainer(
-                onTap: () {
-                  setState(() {
-                    currentPosition = index;
-                  });
-                },
-                textContent: e,
-                textContentColor: !isActive
-                    ? AppColors.kMediumPrimaryColor
-                    : null,
-                backgroundColor: !isActive ? AppColors.kTransparentColor : null,
+          child: BlocBuilder<OnBoardingCubit, OnBoardingState>(
+            buildWhen: (previous, current) =>
+                previous.selectedOptionIndex != current.selectedOptionIndex,
+            builder: (context, state) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: _optionsList.asMap().entries.map((entry) {
+                  final int index = entry.key;
+                  final String label = entry.value;
+                  final bool isActive = state.selectedOptionIndex == index;
+                  return CustomOvalContainer(
+                    onTap: () {
+                      context.read<OnBoardingCubit>().selectOption(index);
+                    },
+                    textContent: label,
+                    textContentColor: !isActive
+                        ? AppColors.kMediumPrimaryColor
+                        : null,
+                    backgroundColor: !isActive
+                        ? AppColors.kTransparentColor
+                        : null,
+                  );
+                }).toList(),
               );
-            }).toList(),
+            },
           ),
         ),
       ],

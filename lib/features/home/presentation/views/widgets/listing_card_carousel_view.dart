@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
-import 'package:home_space/features/home/presentation/views/widgets/listing_card_details_view.dart';
+import 'package:home_space/features/home/presentation/views/listing_card_details_view.dart';
 import 'package:home_space/shared/functions/get_dummy_listing_card_details_images.dart';
 
 class ListingCardCarouselView extends StatelessWidget {
@@ -18,7 +19,7 @@ class ListingCardCarouselView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 220,
+      height: 220.h,
       child: CarouselView(
         onTap: (index) {
           Navigator.pushNamed(
@@ -27,10 +28,10 @@ class ListingCardCarouselView extends StatelessWidget {
             arguments: saleListingsEntity,
           );
         },
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
         itemSnapping: true,
         controller: _carouselController,
-        itemExtent: MediaQuery.sizeOf(context).width,
+        itemExtent: 1.sw,
         children: List.generate(
           getDummyListingCardDetailsImages().length,
           (index) => Image(image: AssetImage(image), fit: BoxFit.cover),

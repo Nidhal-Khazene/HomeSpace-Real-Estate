@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-import '../../../../../core/utils/colors.dart';
-import '../../../../../shared/constants.dart';
-import '../../../../../core/utils/styles.dart';
+import '../../../../../core/utils/app_colors.dart';
+import '../../../../../core/utils/app_text_styles.dart';
 import '../../../../../shared/widgets/custom_go_back_button.dart';
 
 class ListingCardDetailsImageHeader extends StatefulWidget {
@@ -25,18 +25,28 @@ class ListingCardDetailsImageHeader extends StatefulWidget {
 class _ListingCardDetailsImageHeaderState
     extends State<ListingCardDetailsImageHeader> {
   int currentIndex = 0;
+
   @override
   void initState() {
-    widget.carouselController.addListener(() {
-      final double position = widget.carouselController.offset;
-      final int newIndex = (position / widget.itemExtent).round();
-      if (newIndex != currentIndex) {
-        setState(() {
-          currentIndex = newIndex;
-        });
-      }
-    });
     super.initState();
+    widget.carouselController.addListener(_onScrollChanged);
+  }
+
+  void _onScrollChanged() {
+    if (!mounted || !widget.carouselController.hasClients) return;
+    final double position = widget.carouselController.offset;
+    final int newIndex = (position / widget.itemExtent).round();
+    if (newIndex != currentIndex) {
+      setState(() {
+        currentIndex = newIndex;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.carouselController.removeListener(_onScrollChanged);
+    super.dispose();
   }
 
   @override
@@ -44,21 +54,22 @@ class _ListingCardDetailsImageHeaderState
     return Row(
       children: [
         CustomGoBackButton(
-          widget: Icon(Icons.close, color: AppColors.kWhiteColor, size: 20),
+          widget: Icon(Icons.close, color: AppColors.kWhiteColor, size: 20.r),
           onTap: () {
             Navigator.pop(context);
           },
         ),
-        SizedBox(
-          width:
-              ((MediaQuery.sizeOf(context).width - kHorizontalPadding) / 2) -
-              24 * 2 -
-              20,
+        Expanded(
+          child: Center(
+            child: Text(
+              "${currentIndex + 1}/${widget.listLength}",
+              style: AppTextStyles.medium16.copyWith(
+                color: AppColors.kWhiteColor,
+              ),
+            ),
+          ),
         ),
-        Text(
-          "${currentIndex + 1}/${widget.listLength}",
-          style: AppTextStyles.medium16.copyWith(color: AppColors.kWhiteColor),
-        ),
+        SizedBox(width: 40.r),
       ],
     );
   }

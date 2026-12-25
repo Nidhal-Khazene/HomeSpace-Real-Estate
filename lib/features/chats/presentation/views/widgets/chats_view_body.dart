@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/shared/functions/build_list_tile_border.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/core/utils/assets.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/features/chats/presentation/views/chat_room_view.dart';
+import 'package:home_space/shared/functions/build_list_tile_border.dart';
 import 'package:home_space/shared/widgets/custom_circle_container.dart';
-import 'package:home_space/features/chats/presentation/views/widgets/chat_room_view.dart';
 
 class ChatsViewBody extends StatelessWidget {
   const ChatsViewBody({super.key});
@@ -22,11 +23,11 @@ class ChatsViewBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 16),
+          SizedBox(height: 16.h),
           Text("Chats", style: AppTextStyles.bold16),
-          const SizedBox(height: 16),
+          SizedBox(height: 16.h),
           Column(
-            spacing: 12,
+            spacing: 12.h,
             children: List.generate(
               imagesList.length,
               (index) => GestureDetector(
@@ -38,11 +39,11 @@ class ChatsViewBody extends StatelessWidget {
                   );
                 },
                 child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 16,
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 16.h,
                   ),
-                  minTileHeight: 32,
+                  minTileHeight: 32.h,
                   isThreeLine: true,
                   shape: buildListTileRoundedRectangleBorder(),
                   leading: CustomCircleContainer(

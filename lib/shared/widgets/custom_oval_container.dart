@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
 
-import '../../core/utils/styles.dart';
+import '../../core/utils/app_text_styles.dart';
 
 class CustomOvalContainer extends StatelessWidget {
   const CustomOvalContainer({
@@ -15,6 +16,7 @@ class CustomOvalContainer extends StatelessWidget {
     this.width,
     this.height,
   });
+
   final Color? backgroundColor;
   final String? textContent;
   final Color? textContentColor;
@@ -29,12 +31,12 @@ class CustomOvalContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: width ?? 100,
-        width: height ?? 100,
+        width: (width ?? 100).r,
+        height: (height ?? 100).r,
         decoration: ShapeDecoration(
           color: backgroundColor ?? AppColors.kMediumPrimaryColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(100.r),
             side: BorderSide(
               color: borderColor ?? AppColors.kMediumPrimaryColor,
             ),

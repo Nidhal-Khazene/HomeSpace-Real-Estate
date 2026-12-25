@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/shared/widgets/custom_add_media.dart';
 import 'package:home_space/shared/widgets/custom_text_field.dart';
 
@@ -13,6 +14,7 @@ class ChatsMessageBar extends StatefulWidget {
 
 class _ChatsMessageBarState extends State<ChatsMessageBar> {
   bool isAddingMediaActive = false;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -22,7 +24,7 @@ class _ChatsMessageBarState extends State<ChatsMessageBar> {
           children: [
             Expanded(
               child: SizedBox(
-                height: 40,
+                height: 40.h,
                 child: CustomTextField(
                   hintStyle: AppTextStyles.regular12.copyWith(
                     color: AppColors.kFontSecondaryColor,
@@ -32,7 +34,7 @@ class _ChatsMessageBarState extends State<ChatsMessageBar> {
                 ),
               ),
             ),
-            const SizedBox(width: 11),
+            SizedBox(width: 11.w),
             GestureDetector(
               onTap: () {
                 setState(() {
@@ -43,7 +45,7 @@ class _ChatsMessageBarState extends State<ChatsMessageBar> {
             ),
           ],
         ),
-        const SizedBox(height: 61),
+        SizedBox(height: 61.h),
       ],
     );
   }

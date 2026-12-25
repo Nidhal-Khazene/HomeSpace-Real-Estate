@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
 
 import 'custom_scroll_container.dart';
@@ -23,26 +24,19 @@ class OnBoardingPageViewHeader extends StatelessWidget {
           children: [
             currentPage == 0
                 ? const SizedBox()
-                : CustomGoBackButton(
-                    onTap: () {
-                      backPressed();
-                    },
-                  ),
+                : CustomGoBackButton(onTap: backPressed),
             Text("${currentPage + 1}/5", style: AppTextStyles.regular12),
-            currentPage == 0 ? const SizedBox() : const SizedBox(width: 40),
+            currentPage == 0 ? const SizedBox() : SizedBox(width: 40.w),
           ],
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: 24.h),
         Row(
-          spacing: 5,
+          spacing: 5.w,
           children: List.generate(5, (index) {
-            bool isActive = index <= currentPage;
+            final bool isActive = index <= currentPage;
             return CustomScrollContainer(
               key: ValueKey(index),
-              isActive: isActive, // Important for list operations
-              // Add additional properties if needed:
-              // width: constraints.maxWidth * 0.18,
-              // margin: EdgeInsets.symmetric(horizontal: 2),
+              isActive: isActive,
             );
           }),
         ),

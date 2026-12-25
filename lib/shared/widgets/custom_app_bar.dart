@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/shared/constants.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
 
 import 'custom_circle_container.dart';
@@ -30,26 +30,32 @@ class CustomAppBar extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        Row(
-          children: [
-            Visibility(
-              visible: profileImageWidget != null,
-              child: CustomCircleContainer(
-                backgroundColor: AppColors.kTransparentColor,
-                borderColor: AppColors.kTransparentColor,
-                widget: profileImageWidget,
+        SizedBox(width: 8.w),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (profileImageWidget != null) ...[
+                CustomCircleContainer(
+                  backgroundColor: AppColors.kTransparentColor,
+                  borderColor: AppColors.kTransparentColor,
+                  widget: profileImageWidget,
+                ),
+                SizedBox(width: 10.w),
+              ],
+              Flexible(
+                child: Text(
+                  title,
+                  style: textStyle ?? AppTextStyles.medium16,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Text(title, style: textStyle ?? AppTextStyles.medium16),
-          ],
-        ),
-        Flexible(
-          child: SizedBox(
-            width:
-                (MediaQuery.sizeOf(context).width / 4) - kHorizontalPadding * 2,
+            ],
           ),
         ),
+        SizedBox(width: 8.w),
+        SizedBox(width: 40.r),
       ],
     );
   }

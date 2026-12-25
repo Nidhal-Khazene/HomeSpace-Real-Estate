@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
@@ -14,6 +15,7 @@ class CustomTextField extends StatelessWidget {
     this.hintStyle,
     this.contentPadding,
   });
+
   final String textContent;
   final Color? textContentColor;
   final void Function(String?)? onChanged;
@@ -22,11 +24,13 @@ class CustomTextField extends StatelessWidget {
   final double? borderRadiusValue;
   final TextStyle? hintStyle;
   final EdgeInsetsGeometry? contentPadding;
+
   @override
   Widget build(BuildContext context) {
     return TextField(
       maxLines: maxLines,
       onChanged: onChanged,
+      style: AppTextStyles.bodyLarge,
       keyboardType: textInputType ?? TextInputType.emailAddress,
       decoration: InputDecoration(
         contentPadding: contentPadding,
@@ -45,8 +49,8 @@ class CustomTextField extends StatelessWidget {
 
   OutlineInputBorder buildOutlineInputBorder() {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(borderRadiusValue ?? 4),
-      borderSide: BorderSide(width: 1, color: AppColors.kBorderColor),
+      borderRadius: BorderRadius.circular((borderRadiusValue ?? 4).r),
+      borderSide: BorderSide(width: 1.w, color: AppColors.kBorderColor),
     );
   }
 }

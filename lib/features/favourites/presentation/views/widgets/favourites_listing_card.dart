@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/features/home/presentation/views/widgets/listing_card_properties_row.dart';
-
-import '../../../../../shared/constants.dart';
+import 'package:home_space/shared/constants.dart';
 
 class FavouritesListingCard extends StatelessWidget {
   const FavouritesListingCard({
@@ -18,29 +18,36 @@ class FavouritesListingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double width = MediaQuery.sizeOf(context).width - kHorizontalPadding * 2;
-    double height = MediaQuery.sizeOf(context).height * 0.12;
+    final double width = 1.sw - (kHorizontalPadding * 2).w;
     return Container(
       width: width,
-      height: height,
-      padding: const EdgeInsets.all(4),
+      constraints: BoxConstraints(minHeight: 0.12.sh),
+      padding: EdgeInsets.all(8.r),
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
         color: AppColors.kWhiteColor,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1, color: AppColors.kBorderColor),
-          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(width: 1.w, color: AppColors.kBorderColor),
+          borderRadius: BorderRadius.circular(8.r),
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Row(
-          children: [
-            Image.asset(image, height: height - 8),
-            const SizedBox(width: 12),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10.5 - 4),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6.r),
+            child: Image.asset(
+              image,
+              width: 96.r,
+              height: 96.r,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 4.h),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -49,21 +56,20 @@ class FavouritesListingCard extends StatelessWidget {
                       color: AppColors.kMediumPrimaryColor,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  SizedBox(
-                    height: 38,
-                    width: 200,
-                    child: Text(title, style: AppTextStyles.regular12),
+                  SizedBox(height: 4.h),
+                  Text(
+                    title,
+                    style: AppTextStyles.regular12,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
                   ),
-                  const SizedBox(height: 4),
-                  const Expanded(
-                    child: ListingCardPropertiesRow(sizeProperty: 12),
-                  ),
+                  SizedBox(height: 8.h),
+                  const ListingCardPropertiesRow(sizeProperty: 12),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

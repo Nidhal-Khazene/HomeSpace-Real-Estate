@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/core/utils/assets.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
 import 'listing_card_property_with_value.dart';
@@ -27,19 +28,19 @@ class ListingCardPropertiesRow extends StatelessWidget {
           property: Assets.assetsImagesIconsBedRoomIcon,
           value: bedrooms,
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: 16.w),
         ListingCardPropertyWithValue(
           sizeProperty: sizeProperty,
           property: Assets.assetsImagesIconsBathRoomIcon,
           value: bathrooms,
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: 16.w),
         ListingCardPropertyWithValue(
           sizeProperty: sizeProperty,
           property: Assets.assetsImagesIconsCarIcon,
           value: "2",
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: 16.w),
         ListingCardPropertyWithValue(
           sizeProperty: sizeProperty,
           property: Assets.assetsImagesIconsTwoCardsIcon,

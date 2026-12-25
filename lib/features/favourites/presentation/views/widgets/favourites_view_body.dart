@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/features/favourites/presentation/views/favourites_list_tile_item_details_view.dart';
+import 'package:home_space/features/favourites/presentation/views/no_listing_on_your_wishlist_yet_view.dart';
+import 'package:home_space/features/favourites/presentation/views/widgets/create_new_list_dialog.dart';
+import 'package:home_space/features/favourites/presentation/views/widgets/favourites_list_tile_item.dart';
 import 'package:home_space/shared/constants.dart';
 import 'package:home_space/shared/models/list_tile_model.dart';
-import 'package:home_space/core/utils/assets.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
-import 'package:home_space/shared/widgets/custom_button.dart';
-import 'package:home_space/shared/widgets/custom_text_field.dart';
-import 'package:home_space/features/favourites/presentation/views/widgets/favourites_list_tile_item.dart';
-import 'package:home_space/features/favourites/presentation/views/widgets/favourites_list_tile_item_details.dart';
-import 'package:home_space/features/favourites/presentation/views/widgets/no_listing_on_your_whishlist_yet.dart';
 
 class FavouritesViewBody extends StatelessWidget {
   const FavouritesViewBody({super.key});
@@ -37,53 +35,10 @@ class FavouritesViewBody extends StatelessWidget {
                     context: context,
                     barrierDismissible: true,
                     barrierLabel: '',
-                    transitionDuration: const Duration(milliseconds: 300),
-                    pageBuilder: (_, _, _) {
-                      return Center(
-                        child: Material(
-                          borderRadius: BorderRadius.circular(20),
-                          child: Container(
-                            width:
-                                MediaQuery.sizeOf(context).width -
-                                kHorizontalPadding * 2,
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "Create New List",
-                                      style: AppTextStyles.bold16,
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        Navigator.pop(context);
-                                      },
-                                      child: SvgPicture.asset(
-                                        Assets.assetsImagesIconsX,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 32),
-                                const CustomTextField(
-                                  textContent: "Placeholder",
-                                ),
-                                const SizedBox(height: 32),
-                                CustomButton(
-                                  textContent: "Create",
-                                  backgroundColor:
-                                      AppColors.kMediumPrimaryColor,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
+                    transitionDuration: const Duration(
+                      milliseconds: kMillisecondsDuration,
+                    ),
+                    pageBuilder: (_, _, _) => const CreateNewListDialog(),
                     transitionBuilder: (_, anim, _, child) {
                       return Transform.scale(
                         scale: anim.value,
@@ -101,11 +56,11 @@ class FavouritesViewBody extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24.h),
           Column(
-            spacing: 12,
+            spacing: 12.h,
             children: List.generate(
-              4,
+              list.length,
               (index) => FavouritesListTileItem(
                 onTap: () {
                   if (index == 0) {

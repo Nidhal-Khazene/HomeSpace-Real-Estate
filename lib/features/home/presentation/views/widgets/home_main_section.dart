@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/features/home/presentation/manager/get_sale_listings_cubit/get_sale_listings_cubit.dart';
 import 'package:home_space/features/home/presentation/views/widgets/sale_listings_list_view_bloc_consumer.dart';
 import 'package:home_space/shared/functions/get_category_titles.dart';
 
-import '../../../../../core/utils/styles.dart';
+import '../../../../../core/utils/app_text_styles.dart';
 import '../../../../../shared/widgets/custom_search_bar.dart';
 import 'category_chips.dart';
 
@@ -62,9 +63,9 @@ class _HomeMainSectionState extends State<HomeMainSection> {
               textContent: "Search Address, City or Postal code",
               state: true,
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: 32.h),
             Text("Listings Nearby", style: AppTextStyles.medium16),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             BlocBuilder<GetSaleListingsCubit, GetSaleListingsState>(
               buildWhen: (previous, current) =>
                   current is GetSaleListingsSuccess,
@@ -82,7 +83,7 @@ class _HomeMainSectionState extends State<HomeMainSection> {
                 );
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             const SaleListingsListViewBlocConsumer(),
           ],
         ),

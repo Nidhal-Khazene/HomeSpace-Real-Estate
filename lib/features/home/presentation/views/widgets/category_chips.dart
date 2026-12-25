@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/shared/functions/get_category_titles.dart';
 
-import '../../../../../core/utils/colors.dart';
+import '../../../../../core/utils/app_colors.dart';
 
 class CategoryChips extends StatefulWidget {
   const CategoryChips({
@@ -45,11 +46,11 @@ class _CategoryChipsState extends State<CategoryChips> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 50.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 16),
+        separatorBuilder: (_, _) => SizedBox(width: 16.w),
         itemBuilder: (context, index) {
           final bool isSelected = _selectedIndex == index;
 
@@ -80,7 +81,7 @@ class _CategoryChipsState extends State<CategoryChips> {
                     ? AppColors.kMediumPrimaryColor
                     : AppColors.kBorderColor,
               ),
-              borderRadius: BorderRadius.circular(33),
+              borderRadius: BorderRadius.circular(33.r),
             ),
           );
         },

@@ -1,30 +1,29 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:home_space/core/utils/assets.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
-import 'package:home_space/shared/widgets/custom_circle_container.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_cubit.dart';
+import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_state.dart';
+import 'package:home_space/features/on_boarding/presentation/views/widgets/counter_selector_row.dart';
 import 'package:home_space/features/on_boarding/presentation/views/widgets/custom_property_type_container.dart';
 
-class WhatIsYourBuildingPreferenceView extends StatefulWidget {
+class WhatIsYourBuildingPreferenceView extends StatelessWidget {
   const WhatIsYourBuildingPreferenceView({super.key});
 
-  @override
-  State<WhatIsYourBuildingPreferenceView> createState() =>
-      _WhatIsYourBuildingPreferenceViewState();
-}
-
-class _WhatIsYourBuildingPreferenceViewState
-    extends State<WhatIsYourBuildingPreferenceView> {
-  final List<String> propertiesList = ["Apartment", "House", "Villa", "House"];
-  int bedsCounter = 0;
-  int bathsCounter = 0;
-  int currentPropertyTypeContainerPosition = -1;
+  static const List<String> _propertiesList = [
+    "Apartment",
+    "House",
+    "Villa",
+    "House",
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<OnBoardingCubit>();
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,56 +32,61 @@ class _WhatIsYourBuildingPreferenceViewState
             "What's your building preference ?",
             style: AppTextStyles.medium24,
           ),
-          const SizedBox(height: 32),
+          SizedBox(height: 32.h),
           Text("Property type", style: AppTextStyles.regular16),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.start,
-              runAlignment: WrapAlignment.start,
-              spacing: 12,
-              runSpacing: 12,
-              children: propertiesList.asMap().entries.map((entry) {
-                int index = entry.key;
-                var e = entry.value;
+          SizedBox(height: 16.h),
+          BlocBuilder<OnBoardingCubit, OnBoardingState>(
+            buildWhen: (previous, current) =>
+                previous.selectedPropertyTypeIndex !=
+                current.selectedPropertyTypeIndex,
+            builder: (context, state) {
+              return SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.start,
+                  runAlignment: WrapAlignment.start,
+                  spacing: 12.w,
+                  runSpacing: 12.h,
+                  children: _propertiesList.asMap().entries.map((entry) {
+                    final int index = entry.key;
+                    final String label = entry.value;
+                    final bool isActive =
+                        state.selectedPropertyTypeIndex == index;
 
-                bool isActive = currentPropertyTypeContainerPosition == index;
-
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      currentPropertyTypeContainerPosition = index;
-                    });
-                  },
-                  child: CustomPropertyTypeContainer(
-                    textContent: e,
-                    textContentColor: isActive
-                        ? AppColors.kWhiteColor
-                        : AppColors.kFontSecondaryColor,
-                    backgroundColor: isActive
-                        ? AppColors.kMediumPrimaryColor
-                        : AppColors.kTransparentColor,
-                    borderColor: isActive
-                        ? AppColors.kMediumPrimaryColor
-                        : AppColors.kBorderColor,
-                  ),
-                );
-              }).toList(),
-            ),
+                    return GestureDetector(
+                      onTap: () => cubit.selectPropertyType(index),
+                      child: CustomPropertyTypeContainer(
+                        textContent: label,
+                        textContentColor: isActive
+                            ? AppColors.kWhiteColor
+                            : AppColors.kFontSecondaryColor,
+                        backgroundColor: isActive
+                            ? AppColors.kMediumPrimaryColor
+                            : AppColors.kTransparentColor,
+                        borderColor: isActive
+                            ? AppColors.kMediumPrimaryColor
+                            : AppColors.kBorderColor,
+                      ),
+                    );
+                  }).toList(),
+                ),
+              );
+            },
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24.h),
           TextField(
+            style: AppTextStyles.bodyMedium,
             decoration: InputDecoration(
-              contentPadding: const EdgeInsets.symmetric(
-                vertical: 21,
-                horizontal: 10,
+              contentPadding: EdgeInsets.symmetric(
+                vertical: 21.h,
+                horizontal: 10.w,
               ),
               suffixIcon: Transform.rotate(
                 angle: -math.pi / 2,
                 child: Icon(
                   Icons.arrow_back_ios_new,
                   color: AppColors.kBlackColor,
+                  size: 20.r,
                 ),
               ),
               hintText: "Property Status",
@@ -90,100 +94,39 @@ class _WhatIsYourBuildingPreferenceViewState
                 color: AppColors.kFontPrimaryColor,
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: AppColors.kBorderColor, width: 1),
+                borderRadius: BorderRadius.circular(8.r),
+                borderSide: BorderSide(
+                  color: AppColors.kBorderColor,
+                  width: 1.w,
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 24),
-          //Beds Row
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("Beds", style: AppTextStyles.medium16),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        if (bedsCounter > 0) {
-                          bedsCounter = bedsCounter - 1;
-                        }
-                      });
-                    },
-                    child: CustomCircleContainer(
-                      widget: SvgPicture.asset(Assets.assetsImagesIconsMinus),
-                      backgroundColor: AppColors.kMediumPrimaryColor,
-                      borderColor: AppColors.kMediumPrimaryColor,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  CustomCircleContainer(
-                    textContent: "$bedsCounter",
-                    backgroundColor: AppColors.kTransparentColor,
-                    borderColor: AppColors.kBorderColor,
-                  ),
-                  const SizedBox(width: 12),
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        bedsCounter = bedsCounter + 1;
-                      });
-                    },
-                    child: CustomCircleContainer(
-                      widget: SvgPicture.asset(Assets.assetsImagesIconsAdd),
-                      backgroundColor: AppColors.kMediumPrimaryColor,
-                      borderColor: AppColors.kMediumPrimaryColor,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+          SizedBox(height: 24.h),
+          BlocBuilder<OnBoardingCubit, OnBoardingState>(
+            buildWhen: (previous, current) =>
+                previous.bedsCount != current.bedsCount,
+            builder: (context, state) {
+              return CounterSelectorRow(
+                label: "Beds",
+                count: state.bedsCount,
+                onDecrement: cubit.decrementBeds,
+                onIncrement: cubit.incrementBeds,
+              );
+            },
           ),
-          const SizedBox(height: 24),
-          //Baths Row
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("Baths", style: AppTextStyles.medium16),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        if (bathsCounter > 0) {
-                          bathsCounter = bathsCounter - 1;
-                        }
-                      });
-                    },
-                    child: CustomCircleContainer(
-                      widget: SvgPicture.asset(Assets.assetsImagesIconsMinus),
-                      backgroundColor: AppColors.kMediumPrimaryColor,
-                      borderColor: AppColors.kMediumPrimaryColor,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  CustomCircleContainer(
-                    textContent: "$bathsCounter",
-                    backgroundColor: AppColors.kTransparentColor,
-                    borderColor: AppColors.kBorderColor,
-                  ),
-                  const SizedBox(width: 12),
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        bathsCounter = bathsCounter + 1;
-                      });
-                    },
-                    child: CustomCircleContainer(
-                      widget: SvgPicture.asset(Assets.assetsImagesIconsAdd),
-                      backgroundColor: AppColors.kMediumPrimaryColor,
-                      borderColor: AppColors.kMediumPrimaryColor,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+          SizedBox(height: 24.h),
+          BlocBuilder<OnBoardingCubit, OnBoardingState>(
+            buildWhen: (previous, current) =>
+                previous.bathsCount != current.bathsCount,
+            builder: (context, state) {
+              return CounterSelectorRow(
+                label: "Baths",
+                count: state.bathsCount,
+                onDecrement: cubit.decrementBaths,
+                onIncrement: cubit.incrementBaths,
+              );
+            },
           ),
         ],
       ),

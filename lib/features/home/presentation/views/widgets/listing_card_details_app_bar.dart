@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:home_space/shared/functions/show_failure_snack_bar.dart';
 import 'package:home_space/shared/functions/show_success_snack_bar.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 import '../../../../../core/utils/assets.dart';
-import '../../../../../core/utils/colors.dart';
+import '../../../../../core/utils/app_colors.dart';
 import '../../../../../shared/widgets/custom_go_back_button.dart';
 import '../../../../../shared/widgets/custom_oval_container.dart';
 
@@ -46,9 +47,11 @@ class _ListingCardDetailsAppBarState extends State<ListingCardDetailsAppBar> {
           backgroundColor: AppColors.kTransparentColor,
           borderColor: AppColors.kBorderColor,
           widget: isLoved
-              ? Icon(Iconsax.heart, color: AppColors.kRedColor)
+              ? Icon(Iconsax.heart, color: AppColors.kRedColor, size: 20.r)
               : SvgPicture.asset(
                   Assets.assetsImagesIconsHeartBlackOutlinedIcon,
+                  width: 20.r,
+                  height: 20.r,
                 ),
         ),
       ],

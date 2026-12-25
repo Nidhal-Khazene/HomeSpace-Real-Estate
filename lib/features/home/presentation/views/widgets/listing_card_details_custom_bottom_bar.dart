@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/features/home/presentation/views/send_enquiry_view.dart';
 import 'package:home_space/features/home/presentation/views/widgets/more_actions_bottom_sheet.dart';
-import 'package:home_space/features/home/presentation/views/widgets/send_enquiry_view.dart';
 
+import '../../../../../core/utils/app_colors.dart';
+import '../../../../../core/utils/app_text_styles.dart';
 import '../../../../../shared/constants.dart';
-import '../../../../../core/utils/colors.dart';
-import '../../../../../core/utils/styles.dart';
 import '../../../../../shared/widgets/custom_button.dart';
 import '../../../../../shared/widgets/custom_circle_container.dart';
 import '../../../../../shared/widgets/custom_three_dots.dart';
@@ -15,22 +16,22 @@ class ListingCardDetailsCustomBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.sizeOf(context).width,
-      height: 80,
+      width: 1.sw,
+      height: 80.h,
       decoration: BoxDecoration(
         color: AppColors.kWhiteColor,
         boxShadow: [
           BoxShadow(
             color: AppColors.kShadowColor,
-            blurRadius: 12,
-            offset: const Offset(5, 0),
+            blurRadius: 12.r,
+            offset: Offset(5.w, 0),
             spreadRadius: 0,
           ),
         ],
       ),
       child: Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+          padding: EdgeInsets.symmetric(horizontal: kHorizontalPadding.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -53,16 +54,16 @@ class ListingCardDetailsCustomBottomBar extends StatelessWidget {
                     backgroundColor: AppColors.kWhiteColor,
                     isScrollControlled: true,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(32),
+                      borderRadius: BorderRadius.circular(32.r),
                     ),
                     context: context,
                     builder: (context) => const MoreActionsBottomSheet(),
                   );
                 },
-                child: CustomCircleContainer(
+                child: const CustomCircleContainer(
                   backgroundColor: AppColors.kTransparentColor,
                   borderColor: AppColors.kBorderColor,
-                  widget: const CustomThreeDots(),
+                  widget: CustomThreeDots(),
                 ),
               ),
             ],

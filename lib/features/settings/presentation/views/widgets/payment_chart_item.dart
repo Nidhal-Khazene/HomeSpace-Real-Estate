@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 
 class PaymentChartItem extends StatelessWidget {
   const PaymentChartItem({
@@ -18,14 +19,11 @@ class PaymentChartItem extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 12,
-          height: 12,
-          decoration: ShapeDecoration(
-            color: color /* System-Purple */,
-            shape: const OvalBorder(),
-          ),
+          width: 12.r,
+          height: 12.r,
+          decoration: ShapeDecoration(color: color, shape: const OvalBorder()),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: 12.w),
         Text(title, style: AppTextStyles.regular12),
         const Expanded(child: SizedBox()),
         Text('\$$price', style: AppTextStyles.regular12),

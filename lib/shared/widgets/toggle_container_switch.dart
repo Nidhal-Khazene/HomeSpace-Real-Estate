@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/shared/widgets/active_circle.dart';
+import 'package:home_space/shared/widgets/inactive_circle.dart';
 
 class ToggleContainerSwitch extends StatefulWidget {
   const ToggleContainerSwitch({super.key});
@@ -22,61 +25,29 @@ class _ToggleContainerSwitchState extends State<ToggleContainerSwitch> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 900),
         curve: Curves.ease,
-        width: 40,
-        height: 24,
+        width: 40.r,
+        height: 24.r,
+        padding: EdgeInsets.symmetric(horizontal: 1.r),
         decoration: ShapeDecoration(
           color: isActive
               ? AppColors.kLightPrimaryColor
               : AppColors.kTransparentColor,
           shape: RoundedRectangleBorder(
             side: BorderSide(
-              width: 1,
+              width: 1.r,
               color: isActive
                   ? AppColors.kMediumPrimaryColor
                   : AppColors.kBorderColor,
             ),
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(100.r),
           ),
         ),
-        child: Stack(
-          children: [
-            isActive
-                ? const Positioned(left: 17, top: 1, child: ActiveCircle())
-                : const Positioned(left: 2, top: 1, child: InActiveCircle()),
-          ],
+        child: AnimatedAlign(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+          alignment: isActive ? Alignment.centerRight : Alignment.centerLeft,
+          child: isActive ? const ActiveCircle() : const InActiveCircle(),
         ),
-      ),
-    );
-  }
-}
-
-class ActiveCircle extends StatelessWidget {
-  const ActiveCircle({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 20,
-      height: 20,
-      decoration: ShapeDecoration(
-        color: AppColors.kMediumPrimaryColor,
-        shape: const OvalBorder(),
-      ),
-    );
-  }
-}
-
-class InActiveCircle extends StatelessWidget {
-  const InActiveCircle({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 20,
-      height: 20,
-      decoration: ShapeDecoration(
-        color: AppColors.kFontSecondaryColor,
-        shape: const OvalBorder(),
       ),
     );
   }

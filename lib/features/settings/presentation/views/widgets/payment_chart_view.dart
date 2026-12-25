@@ -1,8 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/shared/constants.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
 
 class PaymentChartView extends StatefulWidget {
   const PaymentChartView({super.key});
@@ -38,32 +39,32 @@ class _PaymentChartViewState extends State<PaymentChartView> {
           showTitle: false,
           color: PieChartColorsData.systemPurple,
           radius: currentSectionIndex == 0
-              ? kTouchedRadiusChart
-              : kNormalRadiusChart,
+              ? kTouchedRadiusChart.r
+              : kNormalRadiusChart.r,
         ),
         PieChartSectionData(
           value: 280,
           showTitle: false,
           color: PieChartColorsData.systemBlackRed,
           radius: currentSectionIndex == 1
-              ? kTouchedRadiusChart
-              : kNormalRadiusChart,
+              ? kTouchedRadiusChart.r
+              : kNormalRadiusChart.r,
         ),
         PieChartSectionData(
           value: 66,
           showTitle: false,
           color: PieChartColorsData.systemGreen,
           radius: currentSectionIndex == 2
-              ? kTouchedRadiusChart
-              : kNormalRadiusChart,
+              ? kTouchedRadiusChart.r
+              : kNormalRadiusChart.r,
         ),
         PieChartSectionData(
           value: 50,
           showTitle: false,
           color: PieChartColorsData.systemYellow,
           radius: currentSectionIndex == 3
-              ? kTouchedRadiusChart
-              : kNormalRadiusChart,
+              ? kTouchedRadiusChart.r
+              : kNormalRadiusChart.r,
         ),
       ],
     );

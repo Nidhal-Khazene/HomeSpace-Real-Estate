@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/features/auth/presentation/views/widgets/login_or_sign_up_password.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/assets.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
+import 'package:home_space/features/auth/presentation/views/login_or_sign_up_password_view.dart';
+import 'package:home_space/shared/widgets/custom_button.dart';
+import 'package:home_space/shared/widgets/custom_text_field.dart';
 
-import '../../../../../core/utils/assets.dart';
-import '../../../../../core/utils/styles.dart';
-import '../../../../../shared/widgets/custom_button.dart';
-import '../../../../../shared/widgets/custom_text_field.dart';
 import 'custom_social_media_button.dart';
 
 class LoginOrSignUpView extends StatelessWidget {
@@ -17,11 +18,11 @@ class LoginOrSignUpView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 70),
+          SizedBox(height: 70.h),
           Text('Login or Signup', style: AppTextStyles.medium32),
-          const SizedBox(height: 33),
+          SizedBox(height: 33.h),
           const CustomTextField(textContent: "Email Address"),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           CustomButton(
             onTap: () {
               Navigator.pushNamed(context, LoginOrSignUpPassword.routeName);
@@ -29,23 +30,22 @@ class LoginOrSignUpView extends StatelessWidget {
             textContent: "Continue",
             backgroundColor: AppColors.kPrimaryColor,
           ),
-          const SizedBox(height: 95),
+          SizedBox(height: 95.h),
           const CustomSocialMediaButton(
             socialIcon: Assets.assetsImagesIconsGoogle,
             textContent: "Continue with Google",
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           const CustomSocialMediaButton(
             socialIcon: Assets.assetsImagesIconsApple,
             textContent: "Continue with Apple",
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           const CustomSocialMediaButton(
             socialIcon: Assets.assetsImagesIconsFacebook,
             textContent: "Continue with Facebook",
           ),
-
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
         ],
       ),
     );

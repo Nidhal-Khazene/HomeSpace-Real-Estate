@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
+import 'package:home_space/features/home/presentation/views/listing_card_details_view.dart';
 import 'package:home_space/features/home/presentation/views/widgets/listing_card_carousel_view_dots_indicator.dart';
-import 'package:home_space/features/home/presentation/views/widgets/listing_card_details_view.dart';
 import 'package:home_space/features/home/presentation/views/widgets/whited_heart_oval_container.dart';
 import 'package:home_space/shared/constants.dart';
 import 'package:home_space/shared/functions/get_dummy_listing_card_details_images.dart';
@@ -28,8 +29,6 @@ class ListingCard extends StatefulWidget {
 
 class _ListingCardState extends State<ListingCard> {
   late CarouselController _carouselController;
-  int currentIndex = 0;
-  late double itemExtent;
 
   @override
   void initState() {
@@ -53,7 +52,7 @@ class _ListingCardState extends State<ListingCard> {
 
   @override
   Widget build(BuildContext context) {
-    itemExtent = MediaQuery.sizeOf(context).width - kHorizontalPadding * 2;
+    final double itemExtent = 1.sw - (kHorizontalPadding * 2).w;
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(
@@ -62,67 +61,77 @@ class _ListingCardState extends State<ListingCard> {
           arguments: widget.saleListingsEntity,
         );
       },
-      child: AspectRatio(
-        aspectRatio:
-            MediaQuery.sizeOf(context).height *
-            0.56 /
-            MediaQuery.sizeOf(context).width,
-        child: Container(
-          width: MediaQuery.sizeOf(context).width,
-          decoration: ShapeDecoration(
-            shape: RoundedRectangleBorder(
-              side: BorderSide(width: 1, color: AppColors.kBorderColor),
-              borderRadius: BorderRadius.circular(8),
-            ),
+      child: Container(
+        width: double.infinity,
+        decoration: ShapeDecoration(
+          shape: RoundedRectangleBorder(
+            side: BorderSide(width: 1.w, color: AppColors.kBorderColor),
+            borderRadius: BorderRadius.circular(8.r),
           ),
-          child: Stack(
-            children: [
-              ListingCardCarouselView(
-                carouselController: _carouselController,
-                image: widget.image,
-                saleListingsEntity: widget.saleListingsEntity,
-              ),
-              const Positioned(top: 12, left: 12, child: ForSaleContainer()),
-              const Positioned(
-                top: 12,
-                right: 12,
-                child: WhitedHeartOvalContainer(),
-              ),
-              Positioned(
-                top: 195,
-                left: ((MediaQuery.sizeOf(context).width - (24 * 2)) / 2) - 20,
-                child: ListingCardCarouselViewDotsIndicator(
-                  carouselController: _carouselController,
-                  itemExtent: itemExtent,
-                  listLength: getDummyListingCardDetailsImages().length,
-                ),
-              ),
-              Positioned(
-                top: 226,
-                left: 8,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '\$${widget.saleListingsEntity.price.toString()}',
-                      style: AppTextStyles.medium12.copyWith(
-                        color: AppColors.kMediumPrimaryColor,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 220.h,
+              child: Stack(
+                children: [
+                  ListingCardCarouselView(
+                    carouselController: _carouselController,
+                    image: widget.image,
+                    saleListingsEntity: widget.saleListingsEntity,
+                  ),
+                  Positioned(
+                    top: 12.h,
+                    left: 12.w,
+                    child: const ForSaleContainer(),
+                  ),
+                  Positioned(
+                    top: 12.h,
+                    right: 12.w,
+                    child: const WhitedHeartOvalContainer(),
+                  ),
+                  Positioned(
+                    bottom: 16.h,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: ListingCardCarouselViewDotsIndicator(
+                        carouselController: _carouselController,
+                        itemExtent: itemExtent,
+                        listLength: getDummyListingCardDetailsImages().length,
                       ),
                     ),
-                    const SizedBox(height: 17),
-                    Text(
-                      widget.saleListingsEntity.formattedAddress,
-                      style: AppTextStyles.regular12,
-                    ),
-                    const SizedBox(height: 12),
-                    ListingCardPropertiesRow(
-                      saleListingsEntity: widget.saleListingsEntity,
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 12.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '\$${widget.saleListingsEntity.price}',
+                    style: AppTextStyles.medium12.copyWith(
+                      color: AppColors.kMediumPrimaryColor,
+                    ),
+                  ),
+                  SizedBox(height: 14.h),
+                  Text(
+                    widget.saleListingsEntity.formattedAddress,
+                    style: AppTextStyles.regular12,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(height: 12.h),
+                  ListingCardPropertiesRow(
+                    saleListingsEntity: widget.saleListingsEntity,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

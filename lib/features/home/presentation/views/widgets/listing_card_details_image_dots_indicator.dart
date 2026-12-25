@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
 
 class ListingCardDetailsImageDotsIndicator extends StatefulWidget {
   const ListingCardDetailsImageDotsIndicator({
@@ -8,9 +9,11 @@ class ListingCardDetailsImageDotsIndicator extends StatefulWidget {
     required this.itemExtent,
     required this.listLength,
   });
+
   final CarouselController carouselController;
   final double itemExtent;
   final int listLength;
+
   @override
   State<ListingCardDetailsImageDotsIndicator> createState() =>
       _ListingCardDetailsImageDotsIndicatorState();
@@ -19,34 +22,46 @@ class ListingCardDetailsImageDotsIndicator extends StatefulWidget {
 class _ListingCardDetailsImageDotsIndicatorState
     extends State<ListingCardDetailsImageDotsIndicator> {
   int currentIndex = 0;
-  double totalWidth = 100;
-  double dynamicWidth = 20;
-  late double factorWidth;
+
   @override
   void initState() {
     super.initState();
-    factorWidth = totalWidth / widget.listLength;
-    dynamicWidth = ((currentIndex + 1) * factorWidth);
-    widget.carouselController.addListener(() {
-      final double position = widget.carouselController.offset;
-      final int newIndex = (position / widget.itemExtent).round();
-      if (newIndex != currentIndex) {
-        setState(() {
-          currentIndex = newIndex;
-          factorWidth = totalWidth / widget.listLength;
-          dynamicWidth = ((currentIndex + 1) * factorWidth);
-        });
-      }
-    });
+    widget.carouselController.addListener(_onScrollChanged);
+  }
+
+  void _onScrollChanged() {
+    if (!mounted || !widget.carouselController.hasClients) return;
+    final double position = widget.carouselController.offset;
+    final int newIndex = (position / widget.itemExtent).round();
+    if (newIndex != currentIndex) {
+      setState(() {
+        currentIndex = newIndex;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.carouselController.removeListener(_onScrollChanged);
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final double totalWidth = 100.w;
+    final double factorWidth = totalWidth / widget.listLength;
+    final double dynamicWidth = ((currentIndex + 1) * factorWidth).clamp(
+      0,
+      totalWidth,
+    );
+
     return Container(
       width: totalWidth,
-      height: 4,
+      height: 4.h,
       decoration: ShapeDecoration(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(100.r),
+        ),
       ),
       child: Stack(
         children: [
@@ -55,11 +70,11 @@ class _ListingCardDetailsImageDotsIndicatorState
             top: 0,
             child: Container(
               width: totalWidth,
-              height: 4,
+              height: 4.h,
               decoration: ShapeDecoration(
                 color: AppColors.kLightPrimaryColor,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(100.r),
                 ),
               ),
             ),
@@ -69,11 +84,11 @@ class _ListingCardDetailsImageDotsIndicatorState
             top: 0,
             child: Container(
               width: dynamicWidth,
-              height: 4,
+              height: 4.h,
               decoration: ShapeDecoration(
                 color: AppColors.kMediumPrimaryColor,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: BorderRadius.circular(100.r),
                 ),
               ),
             ),

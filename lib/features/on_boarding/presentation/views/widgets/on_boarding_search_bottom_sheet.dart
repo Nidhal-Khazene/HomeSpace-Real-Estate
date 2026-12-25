@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-
-import '../../../../../core/utils/colors.dart';
-import '../../../../../shared/widgets/custom_search_bar.dart';
-import '../../../../../shared/widgets/search_bottom_sheet_view.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/shared/widgets/custom_search_bar.dart';
+import 'package:home_space/shared/widgets/search_bottom_sheet_view.dart';
 
 class SearchBottomSheet extends StatefulWidget {
   const SearchBottomSheet({super.key});
@@ -13,6 +13,7 @@ class SearchBottomSheet extends StatefulWidget {
 
 class _SearchBottomSheetState extends State<SearchBottomSheet> {
   bool state = false;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -25,7 +26,7 @@ class _SearchBottomSheetState extends State<SearchBottomSheet> {
           backgroundColor: AppColors.kWhiteColor,
           isScrollControlled: true,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(16.r),
           ),
           context: context,
           builder: (context) => SearchBottomSheetView(

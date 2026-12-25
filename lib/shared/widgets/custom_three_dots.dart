@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
 
 class CustomThreeDots extends StatelessWidget {
   const CustomThreeDots({super.key});
@@ -10,33 +11,18 @@ class CustomThreeDots extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
-      children: [
-        Container(
-          width: 4,
-          height: 4,
-          decoration: ShapeDecoration(
+      spacing: 2.w,
+      children: List.generate(
+        3,
+        (_) => Container(
+          width: 4.r,
+          height: 4.r,
+          decoration: const ShapeDecoration(
             color: AppColors.kFontPrimaryColor,
-            shape: const OvalBorder(),
+            shape: OvalBorder(),
           ),
         ),
-        Container(
-          width: 4,
-          height: 4,
-          decoration: ShapeDecoration(
-            color: AppColors.kFontPrimaryColor,
-            shape: const OvalBorder(),
-          ),
-        ),
-        Container(
-          width: 4,
-          height: 4,
-          decoration: ShapeDecoration(
-            color: AppColors.kFontPrimaryColor,
-            shape: const OvalBorder(),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

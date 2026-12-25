@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:home_space/core/utils/colors.dart';
-import 'package:home_space/core/utils/styles.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/utils/app_colors.dart';
+import 'package:home_space/core/utils/app_text_styles.dart';
 
 class CustomPriceField extends StatelessWidget {
   const CustomPriceField({super.key, required this.textContent});
+
   final String textContent;
+
   @override
   Widget build(BuildContext context) {
     return TextField(
+      style: AppTextStyles.bodyLarge,
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
         hintText: textContent,
@@ -24,8 +28,8 @@ class CustomPriceField extends StatelessWidget {
 
   OutlineInputBorder buildOutlineInputBorder() {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(4),
-      borderSide: BorderSide(color: AppColors.kBorderColor, width: 1),
+      borderRadius: BorderRadius.circular(4.r),
+      borderSide: BorderSide(color: AppColors.kBorderColor, width: 1.w),
     );
   }
 }
