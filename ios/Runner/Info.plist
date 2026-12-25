@@ -45,5 +45,7 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>HomeSpace needs access to your location to show your position on the map and provide nearby property directions.</string>
 </dict>
 </plist>
