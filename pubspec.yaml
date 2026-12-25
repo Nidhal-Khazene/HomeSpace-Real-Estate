@@ -2,7 +2,7 @@ name: home_space
 description: "under developing"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -53,6 +53,15 @@ dependencies:
   rename: ^3.1.0
   equatable: ^2.1.0
 
+  flutter_polyline_points: ^2.0.0
+  google_maps_flutter: ^2.17.1
+  google_maps_flutter_ios_sdk10: ^2.18.5
+  google_maps_flutter_android: ^2.19.10
+  location: ^9.0.0
+
+  gap: ^3.0.1
+  uuid: ^4.6.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -71,7 +80,6 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -107,12 +115,11 @@ flutter:
   #         weight: 700
   #
   fonts:
-     - family: GT-Walsheim
-       fonts:
-         - asset: assets/fonts/GT-Walsheim-Regular-Trial-BF651b7fc71a47d.otf
-         - asset: assets/fonts/GT-Walsheim-Medium-Trial-BF651b7fc728fb3.otf
-           weight: 500
-
+    - family: GT-Walsheim
+      fonts:
+        - asset: assets/fonts/GT-Walsheim-Regular-Trial-BF651b7fc71a47d.otf
+        - asset: assets/fonts/GT-Walsheim-Medium-Trial-BF651b7fc728fb3.otf
+          weight: 500
 
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
