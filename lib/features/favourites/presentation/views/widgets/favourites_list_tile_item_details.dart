@@ -65,7 +65,7 @@ class _FavouritesListTileItemDetailsState
               children: [
                 CustomAppBar(
                   title: "Apartment in Uk",
-                  textStyle: AppStyles.medium16,
+                  textStyle: AppTextStyles.medium16,
                   widthFromBackButton: 68,
                 ),
                 const SizedBox(height: 24),
@@ -76,7 +76,7 @@ class _FavouritesListTileItemDetailsState
                     (index) => Dismissible(
                       background: Container(
                         decoration: ShapeDecoration(
-                          color: ColorsData.kRedColor,
+                          color: AppColors.kRedColor,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -84,7 +84,10 @@ class _FavouritesListTileItemDetailsState
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Icon(Iconsax.trash_copy, color: ColorsData.kWhiteColor),
+                            Icon(
+                              Iconsax.trash_copy,
+                              color: AppColors.kWhiteColor,
+                            ),
                             const SizedBox(width: 12),
                           ],
                         ),

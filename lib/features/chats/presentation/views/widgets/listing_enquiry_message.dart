@@ -13,7 +13,7 @@ class ListingEnquiryMessage extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
-        color: ColorsData.kNotReadyButtonColor,
+        color: AppColors.kNotReadyButtonColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       child: Column(
@@ -22,8 +22,8 @@ class ListingEnquiryMessage extends StatelessWidget {
             width: 224,
             child: Text(
               'listing enquiry',
-              style: AppStyles.medium12.copyWith(
-                color: ColorsData.kMediumPrimaryColor,
+              style: AppTextStyles.medium12.copyWith(
+                color: AppColors.kMediumPrimaryColor,
               ),
             ),
           ),
@@ -31,9 +31,7 @@ class ListingEnquiryMessage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(color: ColorsData.kBorderColor),
-              ),
+              border: Border(bottom: BorderSide(color: AppColors.kBorderColor)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,8 +47,8 @@ class ListingEnquiryMessage extends StatelessWidget {
                       width: 174,
                       child: Text(
                         '4519 Washington Ave. Manchester, Kentucky 39494',
-                        style: AppStyles.regular12.copyWith(
-                          color: ColorsData.kFontPrimaryColor,
+                        style: AppTextStyles.regular12.copyWith(
+                          color: AppColors.kFontPrimaryColor,
                         ),
                       ),
                     ),
@@ -64,8 +62,8 @@ class ListingEnquiryMessage extends StatelessWidget {
             width: 224,
             child: Text(
               'Hi, Robert am interested in getting more info for this listing, i think it works fine for me, I also need more listing suggestions Thank you.',
-              style: AppStyles.regular12.copyWith(
-                color: ColorsData.kFontPrimaryColor,
+              style: AppTextStyles.regular12.copyWith(
+                color: AppColors.kFontPrimaryColor,
               ),
             ),
           ),

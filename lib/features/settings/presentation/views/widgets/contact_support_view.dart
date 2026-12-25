@@ -16,7 +16,7 @@ class ContactSupportView extends StatelessWidget {
       title: "Call Us",
       trailingWidget: Icon(
         Iconsax.call_copy,
-        color: ColorsData.kWhiteColor,
+        color: AppColors.kWhiteColor,
         size: 20,
       ),
     ),
@@ -24,7 +24,7 @@ class ContactSupportView extends StatelessWidget {
       title: "Email Us",
       trailingWidget: Icon(
         Iconsax.message_minus_copy,
-        color: ColorsData.kWhiteColor,
+        color: AppColors.kWhiteColor,
         size: 20,
       ),
     ),
@@ -32,7 +32,7 @@ class ContactSupportView extends StatelessWidget {
       title: "Live Chat",
       trailingWidget: Icon(
         Iconsax.message_notif_copy,
-        color: ColorsData.kWhiteColor,
+        color: AppColors.kWhiteColor,
         size: 20,
       ),
     ),
@@ -48,7 +48,7 @@ class ContactSupportView extends StatelessWidget {
             children: [
               CustomAppBar(
                 title: "Contact Support",
-                textStyle: AppStyles.bold16,
+                textStyle: AppTextStyles.bold16,
               ),
               const SizedBox(height: 40),
               Column(
@@ -57,9 +57,12 @@ class ContactSupportView extends StatelessWidget {
                   list.length,
                   (index) => ListTile(
                     shape: buildListTileRoundedRectangleBorder(),
-                    title: Text(list[index].title!, style: AppStyles.regular16),
+                    title: Text(
+                      list[index].title!,
+                      style: AppTextStyles.regular16,
+                    ),
                     trailing: CircleAvatar(
-                      backgroundColor: ColorsData.kMediumPrimaryColor,
+                      backgroundColor: AppColors.kMediumPrimaryColor,
                       child: list[index].trailingWidget,
                     ),
                   ),

@@ -19,11 +19,11 @@ class NoMessageYetInYourInboxView extends StatelessWidget {
             CustomOvalContainer(
               width: 104,
               height: 104,
-              backgroundColor: ColorsData.kLightPrimaryColor,
-              borderColor: ColorsData.kTransparentColor,
+              backgroundColor: AppColors.kLightPrimaryColor,
+              borderColor: AppColors.kTransparentColor,
               widget: Icon(
                 Iconsax.message_search_copy,
-                color: ColorsData.kPrimaryColor,
+                color: AppColors.kPrimaryColor,
                 size: 64,
               ),
             ),
@@ -33,7 +33,7 @@ class NoMessageYetInYourInboxView extends StatelessWidget {
               child: Text(
                 'No Message yet on your inbox',
                 textAlign: TextAlign.center,
-                style: AppStyles.medium24,
+                style: AppTextStyles.medium24,
               ),
             ),
             const SizedBox(height: 20),

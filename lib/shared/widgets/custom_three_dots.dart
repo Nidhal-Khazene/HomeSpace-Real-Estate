@@ -16,7 +16,7 @@ class CustomThreeDots extends StatelessWidget {
           width: 4,
           height: 4,
           decoration: ShapeDecoration(
-            color: ColorsData.kFontPrimaryColor,
+            color: AppColors.kFontPrimaryColor,
             shape: const OvalBorder(),
           ),
         ),
@@ -24,7 +24,7 @@ class CustomThreeDots extends StatelessWidget {
           width: 4,
           height: 4,
           decoration: ShapeDecoration(
-            color: ColorsData.kFontPrimaryColor,
+            color: AppColors.kFontPrimaryColor,
             shape: const OvalBorder(),
           ),
         ),
@@ -32,7 +32,7 @@ class CustomThreeDots extends StatelessWidget {
           width: 4,
           height: 4,
           decoration: ShapeDecoration(
-            color: ColorsData.kFontPrimaryColor,
+            color: AppColors.kFontPrimaryColor,
             shape: const OvalBorder(),
           ),
         ),

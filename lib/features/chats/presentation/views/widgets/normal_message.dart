@@ -12,7 +12,7 @@ class NormalMessage extends StatelessWidget {
       child: Container(
         width: 240,
         decoration: ShapeDecoration(
-          color: ColorsData.kMediumPrimaryColor,
+          color: AppColors.kMediumPrimaryColor,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
         ),
         padding: const EdgeInsets.all(8),
@@ -26,7 +26,9 @@ class NormalMessage extends StatelessWidget {
               width: 224,
               child: Text(
                 "I will send you more listings for you to check out..how about that ?",
-                style: AppStyles.regular12.copyWith(color: ColorsData.kWhiteColor),
+                style: AppTextStyles.regular12.copyWith(
+                  color: AppColors.kWhiteColor,
+                ),
               ),
             ),
           ],

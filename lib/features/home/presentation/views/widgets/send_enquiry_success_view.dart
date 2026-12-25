@@ -30,7 +30,7 @@ class SendEnquirySuccessView extends StatelessWidget {
                       Text(
                         "Your enquiry has been sent ",
                         textAlign: TextAlign.center,
-                        style: AppStyles.medium24,
+                        style: AppTextStyles.medium24,
                       ),
                     ],
                   ),

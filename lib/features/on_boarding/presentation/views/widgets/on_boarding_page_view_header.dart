@@ -28,7 +28,7 @@ class OnBoardingPageViewHeader extends StatelessWidget {
                       backPressed();
                     },
                   ),
-            Text("${currentPage + 1}/5", style: AppStyles.regular12),
+            Text("${currentPage + 1}/5", style: AppTextStyles.regular12),
             currentPage == 0 ? const SizedBox() : const SizedBox(width: 40),
           ],
         ),

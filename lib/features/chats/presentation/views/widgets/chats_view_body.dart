@@ -23,7 +23,7 @@ class ChatsViewBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 16),
-          Text("Chats", style: AppStyles.bold16),
+          Text("Chats", style: AppTextStyles.bold16),
           const SizedBox(height: 16),
           Column(
             spacing: 12,
@@ -46,23 +46,23 @@ class ChatsViewBody extends StatelessWidget {
                   isThreeLine: true,
                   shape: buildListTileRoundedRectangleBorder(),
                   leading: CustomCircleContainer(
-                    backgroundColor: ColorsData.kTransparentColor,
-                    borderColor: ColorsData.kTransparentColor,
+                    backgroundColor: AppColors.kTransparentColor,
+                    borderColor: AppColors.kTransparentColor,
                     widget: imagesList[index],
                   ),
-                  title: Text("Robert daniel", style: AppStyles.regular12),
+                  title: Text("Robert daniel", style: AppTextStyles.regular12),
                   subtitle: Text(
                     'I will send you more listings for you to check out..how about that ?',
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: AppStyles.regular12.copyWith(
-                      color: ColorsData.kFontSecondaryColor,
+                    style: AppTextStyles.regular12.copyWith(
+                      color: AppColors.kFontSecondaryColor,
                     ),
                   ),
                   trailing: Text(
                     "10:24AM",
-                    style: AppStyles.regular12.copyWith(
-                      color: ColorsData.kMediumPrimaryColor,
+                    style: AppTextStyles.regular12.copyWith(
+                      color: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                 ),

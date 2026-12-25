@@ -21,7 +21,7 @@ class CustomGoBackButton extends StatelessWidget {
       child: Container(
         decoration: ShapeDecoration(
           shape: OvalBorder(
-            side: BorderSide(color: borderColor ?? ColorsData.kBorderColor),
+            side: BorderSide(color: borderColor ?? AppColors.kBorderColor),
           ),
         ),
         height: 40,
@@ -32,7 +32,7 @@ class CustomGoBackButton extends StatelessWidget {
               SvgPicture.asset(
                 Assets.assetsImagesIconsArrowBack,
                 colorFilter: ColorFilter.mode(
-                  ColorsData.kFontPrimaryColor,
+                  AppColors.kFontPrimaryColor,
                   BlendMode.srcIn,
                 ),
               ),

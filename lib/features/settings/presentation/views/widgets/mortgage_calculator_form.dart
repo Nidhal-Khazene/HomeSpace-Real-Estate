@@ -62,12 +62,12 @@ class _MortgageCalculatorFormState extends State<MortgageCalculatorForm> {
                 const SizedBox(height: 222),
                 CustomButton(
                   borderColor: readyToContinue
-                      ? ColorsData.kPrimaryColor
-                      : ColorsData.kTransparentColor,
+                      ? AppColors.kPrimaryColor
+                      : AppColors.kTransparentColor,
                   textContent: "Continue",
                   backgroundColor: readyToContinue
-                      ? ColorsData.kPrimaryColor
-                      : ColorsData.kNotReadyButtonColor,
+                      ? AppColors.kPrimaryColor
+                      : AppColors.kNotReadyButtonColor,
                   onTap: readyToContinue
                       ? () {
                           Navigator.pushNamed(

@@ -10,7 +10,7 @@ class BottomSheetLineHeader extends StatelessWidget {
       width: 24,
       height: 4,
       decoration: ShapeDecoration(
-        color: ColorsData.kLightPrimaryColor,
+        color: AppColors.kLightPrimaryColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
       ),
     );

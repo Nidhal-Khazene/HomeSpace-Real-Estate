@@ -34,11 +34,11 @@ class ActiveAddingMedia extends StatelessWidget {
             width: 40,
             widget: Icon(
               Iconsax.video_add_copy,
-              color: ColorsData.kMediumPrimaryColor,
+              color: AppColors.kMediumPrimaryColor,
               size: 20,
             ),
-            borderColor: ColorsData.kMediumPrimaryColor,
-            backgroundColor: ColorsData.kTransparentColor,
+            borderColor: AppColors.kMediumPrimaryColor,
+            backgroundColor: AppColors.kTransparentColor,
           ),
           const SizedBox(height: 8),
           CustomOvalContainer(
@@ -46,19 +46,23 @@ class ActiveAddingMedia extends StatelessWidget {
             width: 40,
             widget: Icon(
               Iconsax.image_copy,
-              color: ColorsData.kMediumPrimaryColor,
+              color: AppColors.kMediumPrimaryColor,
               size: 20,
             ),
-            borderColor: ColorsData.kMediumPrimaryColor,
-            backgroundColor: ColorsData.kTransparentColor,
+            borderColor: AppColors.kMediumPrimaryColor,
+            backgroundColor: AppColors.kTransparentColor,
           ),
           const SizedBox(height: 8),
           CustomOvalContainer(
             height: 40,
             width: 40,
-            widget: Icon(Iconsax.add_copy, color: ColorsData.kWhiteColor, size: 20),
-            borderColor: ColorsData.kMediumPrimaryColor,
-            backgroundColor: ColorsData.kMediumPrimaryColor,
+            widget: Icon(
+              Iconsax.add_copy,
+              color: AppColors.kWhiteColor,
+              size: 20,
+            ),
+            borderColor: AppColors.kMediumPrimaryColor,
+            backgroundColor: AppColors.kMediumPrimaryColor,
           ),
         ],
       ),
@@ -74,9 +78,9 @@ class NoActiveAddingMedia extends StatelessWidget {
     return CustomOvalContainer(
       height: 40,
       width: 40,
-      widget: Icon(Icons.add, color: ColorsData.kMediumPrimaryColor, size: 20),
-      borderColor: ColorsData.kBorderColor,
-      backgroundColor: ColorsData.kTransparentColor,
+      widget: Icon(Icons.add, color: AppColors.kMediumPrimaryColor, size: 20),
+      borderColor: AppColors.kBorderColor,
+      backgroundColor: AppColors.kTransparentColor,
     );
   }
 }

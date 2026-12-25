@@ -23,13 +23,13 @@ class CustomPropertyTypeContainer extends StatelessWidget {
       decoration: ShapeDecoration(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(100),
-          side: BorderSide(color: borderColor ?? ColorsData.kBorderColor),
+          side: BorderSide(color: borderColor ?? AppColors.kBorderColor),
         ),
         color: backgroundColor,
       ),
       child: Text(
         textContent,
-        style: AppStyles.regular12.copyWith(color: textContentColor),
+        style: AppTextStyles.regular12.copyWith(color: textContentColor),
       ),
     );
   }

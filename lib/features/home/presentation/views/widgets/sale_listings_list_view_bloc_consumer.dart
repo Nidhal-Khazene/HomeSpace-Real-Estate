@@ -62,7 +62,7 @@ class SaleListingsListViewBlocConsumer extends StatelessWidget {
             children: [
               Text(
                 state.errMessage,
-                style: AppStyles.regular12,
+                style: AppTextStyles.regular12,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
@@ -71,15 +71,15 @@ class SaleListingsListViewBlocConsumer extends StatelessWidget {
                   context.read<GetSaleListingsCubit>().getSaleListings();
                 },
                 style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: ColorsData.kMediumPrimaryColor),
+                  side: BorderSide(color: AppColors.kMediumPrimaryColor),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
                 child: Text(
                   'Retry',
-                  style: AppStyles.regular12.copyWith(
-                    color: ColorsData.kMediumPrimaryColor,
+                  style: AppTextStyles.regular12.copyWith(
+                    color: AppColors.kMediumPrimaryColor,
                   ),
                 ),
               ),
@@ -103,7 +103,7 @@ class SaleListingsListViewBlocConsumer extends StatelessWidget {
                   height: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    color: ColorsData.kMediumPrimaryColor,
+                    color: AppColors.kMediumPrimaryColor,
                   ),
                 ),
               ),

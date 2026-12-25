@@ -18,10 +18,10 @@ class ListingCardDetailsCustomBottomBar extends StatelessWidget {
       width: MediaQuery.sizeOf(context).width,
       height: 80,
       decoration: BoxDecoration(
-        color: ColorsData.kWhiteColor,
+        color: AppColors.kWhiteColor,
         boxShadow: [
           BoxShadow(
-            color: ColorsData.kShadowColor,
+            color: AppColors.kShadowColor,
             blurRadius: 12,
             offset: const Offset(5, 0),
             spreadRadius: 0,
@@ -42,13 +42,15 @@ class ListingCardDetailsCustomBottomBar extends StatelessWidget {
                 height: 38,
                 width: 117,
                 textContent: "Send enquiry",
-                textStyle: AppStyles.regular12.copyWith(color: ColorsData.kWhiteColor),
-                backgroundColor: ColorsData.kMediumPrimaryColor,
+                textStyle: AppTextStyles.regular12.copyWith(
+                  color: AppColors.kWhiteColor,
+                ),
+                backgroundColor: AppColors.kMediumPrimaryColor,
               ),
               GestureDetector(
                 onTap: () async {
                   await showModalBottomSheet(
-                    backgroundColor: ColorsData.kWhiteColor,
+                    backgroundColor: AppColors.kWhiteColor,
                     isScrollControlled: true,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(32),
@@ -58,8 +60,8 @@ class ListingCardDetailsCustomBottomBar extends StatelessWidget {
                   );
                 },
                 child: CustomCircleContainer(
-                  backgroundColor: ColorsData.kTransparentColor,
-                  borderColor: ColorsData.kBorderColor,
+                  backgroundColor: AppColors.kTransparentColor,
+                  borderColor: AppColors.kBorderColor,
                   widget: const CustomThreeDots(),
                 ),
               ),

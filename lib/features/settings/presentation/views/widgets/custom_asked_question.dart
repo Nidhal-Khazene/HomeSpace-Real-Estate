@@ -27,7 +27,7 @@ class _CustomAskedQuestionState extends State<CustomAskedQuestion> {
       width: double.infinity,
       decoration: ShapeDecoration(
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: ColorsData.kBorderColor),
+          side: BorderSide(color: AppColors.kBorderColor),
           borderRadius: BorderRadius.circular(8),
         ),
       ),
@@ -38,7 +38,7 @@ class _CustomAskedQuestionState extends State<CustomAskedQuestion> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(widget.title, style: AppStyles.regular12),
+                Text(widget.title, style: AppTextStyles.regular12),
                 Transform.rotate(
                   angle: -math.pi / 2,
                   child: GestureDetector(
@@ -60,7 +60,7 @@ class _CustomAskedQuestionState extends State<CustomAskedQuestion> {
               child: Column(
                 children: [
                   const SizedBox(height: 24),
-                  Text(widget.subtitle, style: AppStyles.regular12),
+                  Text(widget.subtitle, style: AppTextStyles.regular12),
                 ],
               ),
             ),

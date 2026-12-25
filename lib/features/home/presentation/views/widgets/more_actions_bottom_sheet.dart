@@ -24,7 +24,7 @@ class MoreActionsBottomSheet extends StatelessWidget {
             const SizedBox(height: 32),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text("More Actions", style: AppStyles.medium16),
+              child: Text("More Actions", style: AppTextStyles.medium16),
             ),
             const SizedBox(height: 24),
             ListingCardDetailsCustomBottomSheetListTile(

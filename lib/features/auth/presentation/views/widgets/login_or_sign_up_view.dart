@@ -18,7 +18,7 @@ class LoginOrSignUpView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 70),
-          Text('Login or Signup', style: AppStyles.medium32),
+          Text('Login or Signup', style: AppTextStyles.medium32),
           const SizedBox(height: 33),
           const CustomTextField(textContent: "Email Address"),
           const SizedBox(height: 12),
@@ -27,7 +27,7 @@ class LoginOrSignUpView extends StatelessWidget {
               Navigator.pushNamed(context, LoginOrSignUpPassword.routeName);
             },
             textContent: "Continue",
-            backgroundColor: ColorsData.kPrimaryColor,
+            backgroundColor: AppColors.kPrimaryColor,
           ),
           const SizedBox(height: 95),
           const CustomSocialMediaButton(

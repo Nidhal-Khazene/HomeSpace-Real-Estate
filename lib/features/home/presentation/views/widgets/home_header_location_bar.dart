@@ -18,7 +18,7 @@ class HomeHeaderLocationBar extends StatelessWidget {
         decoration: ShapeDecoration(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100),
-            side: BorderSide(color: ColorsData.kBorderColor),
+            side: BorderSide(color: AppColors.kBorderColor),
           ),
         ),
         child: Padding(
@@ -34,7 +34,7 @@ class HomeHeaderLocationBar extends StatelessWidget {
                   width: 81,
                   child: Text(
                     "Washington Dc",
-                    style: AppStyles.regular12,
+                    style: AppTextStyles.regular12,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
@@ -48,7 +48,7 @@ class HomeHeaderLocationBar extends StatelessWidget {
                   child: Icon(
                     Icons.arrow_back_ios_new,
                     size: 16,
-                    color: ColorsData.kFontPrimaryColor,
+                    color: AppColors.kFontPrimaryColor,
                   ),
                 ),
               ),

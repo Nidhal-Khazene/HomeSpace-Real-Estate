@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-abstract class AppStyles {
+abstract class AppTextStyles {
   static final TextStyle medium32 = const TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w500,

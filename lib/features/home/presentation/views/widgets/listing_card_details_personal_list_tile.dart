@@ -19,7 +19,7 @@ class ListingCardDetailsPersonalListTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.all(12),
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: ColorsData.kBorderColor, width: 1),
+        side: BorderSide(color: AppColors.kBorderColor, width: 1),
         borderRadius: BorderRadius.circular(12),
       ),
       leading: const CircleAvatar(
@@ -27,14 +27,14 @@ class ListingCardDetailsPersonalListTile extends StatelessWidget {
       ),
       title: Text(
         saleListingsEntity?.agentName ?? "Robert daniel",
-        style: AppStyles.regular16,
+        style: AppTextStyles.regular16,
       ),
       trailing: CustomOvalContainer(
-        borderColor: ColorsData.kTransparentColor,
-        backgroundColor: ColorsData.kMediumPrimaryColor,
+        borderColor: AppColors.kTransparentColor,
+        backgroundColor: AppColors.kMediumPrimaryColor,
         width: 40,
         height: 40,
-        widget: Icon(Iconsax.call_copy, color: ColorsData.kWhiteColor, size: 20),
+        widget: Icon(Iconsax.call_copy, color: AppColors.kWhiteColor, size: 20),
       ),
     );
   }

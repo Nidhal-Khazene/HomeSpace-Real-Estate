@@ -14,12 +14,12 @@ class WhereAreYouLookingView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("Where are you looking?", style: AppStyles.medium24),
+        Text("Where are you looking?", style: AppTextStyles.medium24),
         const SizedBox(height: 12),
         Text(
           "You can enter cities, neighbourhoods, zip codes and more",
-          style: AppStyles.regular12.copyWith(
-            color: ColorsData.kFontSecondaryColor,
+          style: AppTextStyles.regular12.copyWith(
+            color: AppColors.kFontSecondaryColor,
           ),
         ),
         const SizedBox(height: 46),
@@ -32,8 +32,8 @@ class WhereAreYouLookingView extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               "Use Current Location",
-              style: AppStyles.regular12.copyWith(
-                color: ColorsData.kPrimaryColor,
+              style: AppTextStyles.regular12.copyWith(
+                color: AppColors.kPrimaryColor,
               ),
             ),
           ],

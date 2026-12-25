@@ -31,17 +31,14 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: screens,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: screens),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: ColorsData.kWhiteColor,
+          color: AppColors.kWhiteColor,
 
           boxShadow: [
             BoxShadow(
-              color: ColorsData.kShadowColor,
+              color: AppColors.kShadowColor,
               spreadRadius: 2,
               blurRadius: 25,
               offset: const Offset(0, -2),
@@ -54,9 +51,9 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
             topRight: Radius.circular(32),
           ),
           child: NavigationBar(
-            indicatorColor: ColorsData.kTransparentColor,
+            indicatorColor: AppColors.kTransparentColor,
             height: 72,
-            backgroundColor: ColorsData.kWhiteColor,
+            backgroundColor: AppColors.kWhiteColor,
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) {
               setState(() {
@@ -70,8 +67,8 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                     Iconsax.home_2_copy,
                     size: 20,
                     color: _selectedIndex == 0
-                        ? ColorsData.kMediumPrimaryColor
-                        : ColorsData.kFontPrimaryColor,
+                        ? AppColors.kMediumPrimaryColor
+                        : AppColors.kFontPrimaryColor,
                   ),
                 ),
                 label: '',
@@ -82,8 +79,8 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                     Assets.assetsImagesIconsHeartBlackOutlinedIcon,
                     colorFilter: ColorFilter.mode(
                       _selectedIndex == 1
-                          ? ColorsData.kMediumPrimaryColor
-                          : ColorsData.kFontPrimaryColor,
+                          ? AppColors.kMediumPrimaryColor
+                          : AppColors.kFontPrimaryColor,
                       BlendMode.srcIn,
                     ),
                   ),
@@ -96,8 +93,8 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                     Assets.assetsImagesIconsMessageminus,
                     colorFilter: ColorFilter.mode(
                       _selectedIndex == 2
-                          ? ColorsData.kMediumPrimaryColor
-                          : ColorsData.kFontPrimaryColor,
+                          ? AppColors.kMediumPrimaryColor
+                          : AppColors.kFontPrimaryColor,
                       BlendMode.srcIn,
                     ),
                   ),
@@ -110,8 +107,8 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                     Iconsax.setting_2_copy,
                     size: 20,
                     color: _selectedIndex == 3
-                        ? ColorsData.kMediumPrimaryColor
-                        : ColorsData.kFontPrimaryColor,
+                        ? AppColors.kMediumPrimaryColor
+                        : AppColors.kFontPrimaryColor,
                   ),
                 ),
                 label: "",

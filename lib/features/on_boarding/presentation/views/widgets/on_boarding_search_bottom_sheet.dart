@@ -22,7 +22,7 @@ class _SearchBottomSheetState extends State<SearchBottomSheet> {
         });
 
         await showModalBottomSheet(
-          backgroundColor: ColorsData.kWhiteColor,
+          backgroundColor: AppColors.kWhiteColor,
           isScrollControlled: true,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),

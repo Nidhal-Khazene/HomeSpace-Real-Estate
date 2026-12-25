@@ -18,12 +18,12 @@ class CustomSearchBar extends StatelessWidget {
     return TextField(
       enabled: state,
       decoration: InputDecoration(
-        prefixIcon: Icon(IconlyBroken.search, color: ColorsData.kBlackColor),
+        prefixIcon: Icon(IconlyBroken.search, color: AppColors.kBlackColor),
         filled: true,
-        fillColor: ColorsData.kNotReadyButtonColor,
+        fillColor: AppColors.kNotReadyButtonColor,
         hintText: textContent,
-        hintStyle: AppStyles.regular12.copyWith(
-          color: ColorsData.kFontSecondaryColor,
+        hintStyle: AppTextStyles.regular12.copyWith(
+          color: AppColors.kFontSecondaryColor,
         ),
         enabledBorder: buildOutlineInputBorder(),
         focusedBorder: buildOutlineInputBorder(),
@@ -36,7 +36,7 @@ class CustomSearchBar extends StatelessWidget {
   OutlineInputBorder buildOutlineInputBorder() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(100),
-      borderSide: BorderSide(color: ColorsData.kTransparentColor),
+      borderSide: BorderSide(color: AppColors.kTransparentColor),
     );
   }
 }

@@ -22,13 +22,13 @@ class NoListingOnYourWishlistYet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomOvalContainer(
-                  borderColor: ColorsData.kTransparentColor,
-                  backgroundColor: ColorsData.kLightPrimaryColor,
+                  borderColor: AppColors.kTransparentColor,
+                  backgroundColor: AppColors.kLightPrimaryColor,
                   width: 104,
                   height: 104,
                   widget: Icon(
                     Iconsax.heart_search_copy,
-                    color: ColorsData.kMediumPrimaryColor,
+                    color: AppColors.kMediumPrimaryColor,
                     size: 64,
                   ),
                 ),
@@ -40,7 +40,7 @@ class NoListingOnYourWishlistYet extends StatelessWidget {
                   child: Text(
                     'No listing on your wishlist yet',
                     textAlign: TextAlign.center,
-                    style: AppStyles.medium24,
+                    style: AppTextStyles.medium24,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -48,11 +48,13 @@ class NoListingOnYourWishlistYet extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  borderColor: ColorsData.kTransparentColor,
-                  backgroundColor: ColorsData.kMediumPrimaryColor,
+                  borderColor: AppColors.kTransparentColor,
+                  backgroundColor: AppColors.kMediumPrimaryColor,
                   width: 163,
                   textContent: "Explore listing",
-                  textStyle: AppStyles.regular12.copyWith(color: ColorsData.kWhiteColor),
+                  textStyle: AppTextStyles.regular12.copyWith(
+                    color: AppColors.kWhiteColor,
+                  ),
                 ),
               ],
             ),

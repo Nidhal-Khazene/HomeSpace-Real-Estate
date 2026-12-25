@@ -22,7 +22,7 @@ class _PaymentChartViewState extends State<PaymentChartView> {
         alignment: Alignment.center,
         children: [
           Positioned.fill(child: PieChart(getPieChartData())),
-          Text("\$896", style: AppStyles.bold14),
+          Text("\$896", style: AppTextStyles.bold14),
         ],
       ),
     );

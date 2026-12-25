@@ -51,13 +51,13 @@ class _ListingCardCarouselViewDotsIndicatorState
             height: 4,
             decoration: ShapeDecoration(
               color: currentIndex == index
-                  ? ColorsData.kTransparentColor
-                  : ColorsData.kWhiteColor,
+                  ? AppColors.kTransparentColor
+                  : AppColors.kWhiteColor,
               shape: OvalBorder(
                 side: BorderSide(
                   width: 1,
                   strokeAlign: BorderSide.strokeAlignOutside,
-                  color: ColorsData.kWhiteColor,
+                  color: AppColors.kWhiteColor,
                 ),
               ),
             ),

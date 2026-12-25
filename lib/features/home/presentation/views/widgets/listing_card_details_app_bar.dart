@@ -43,10 +43,10 @@ class _ListingCardDetailsAppBarState extends State<ListingCardDetailsAppBar> {
           },
           height: 40,
           width: 40,
-          backgroundColor: ColorsData.kTransparentColor,
-          borderColor: ColorsData.kBorderColor,
+          backgroundColor: AppColors.kTransparentColor,
+          borderColor: AppColors.kBorderColor,
           widget: isLoved
-              ? Icon(Iconsax.heart, color: ColorsData.kRedColor)
+              ? Icon(Iconsax.heart, color: AppColors.kRedColor)
               : SvgPicture.asset(
                   Assets.assetsImagesIconsHeartBlackOutlinedIcon,
                 ),

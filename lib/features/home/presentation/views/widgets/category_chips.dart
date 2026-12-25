@@ -67,16 +67,18 @@ class _CategoryChipsState extends State<CategoryChips> {
                 widget.onTap(index);
               }
             },
-            backgroundColor: ColorsData.kTransparentColor,
-            selectedColor: ColorsData.kMediumPrimaryColor,
-            labelStyle: AppStyles.regular12.copyWith(
-              color: isSelected ? ColorsData.kWhiteColor : ColorsData.kFontSecondaryColor,
+            backgroundColor: AppColors.kTransparentColor,
+            selectedColor: AppColors.kMediumPrimaryColor,
+            labelStyle: AppTextStyles.regular12.copyWith(
+              color: isSelected
+                  ? AppColors.kWhiteColor
+                  : AppColors.kFontSecondaryColor,
             ),
             shape: RoundedRectangleBorder(
               side: BorderSide(
                 color: isSelected
-                    ? ColorsData.kMediumPrimaryColor
-                    : ColorsData.kBorderColor,
+                    ? AppColors.kMediumPrimaryColor
+                    : AppColors.kBorderColor,
               ),
               borderRadius: BorderRadius.circular(33),
             ),

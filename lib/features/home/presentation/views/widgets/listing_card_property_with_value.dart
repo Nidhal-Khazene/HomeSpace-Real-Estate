@@ -19,7 +19,7 @@ class ListingCardPropertyWithValue extends StatelessWidget {
       children: [
         SvgPicture.asset(property, height: sizeProperty, width: sizeProperty),
         const SizedBox(width: 4),
-        Text(value, style: AppStyles.regular12),
+        Text(value, style: AppTextStyles.regular12),
       ],
     );
   }

@@ -13,7 +13,7 @@ class WhitedHeartOvalContainer extends StatelessWidget {
       height: 40,
       width: 40,
       decoration: ShapeDecoration(
-        color: ColorsData.kWhiteOverlayColor,
+        color: AppColors.kWhiteOverlayColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
       ),
       child: Center(

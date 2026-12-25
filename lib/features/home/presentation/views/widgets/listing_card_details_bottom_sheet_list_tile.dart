@@ -18,19 +18,19 @@ class ListingCardDetailsCustomBottomSheetListTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(vertical: 11, horizontal: 12),
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: ColorsData.kBorderColor, width: 1),
+        side: BorderSide(color: AppColors.kBorderColor, width: 1),
       ),
       leading: Icon(
         Iconsax.calendar_1_copy,
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         size: 20,
       ),
-      title: Text(title, style: AppStyles.regular16),
+      title: Text(title, style: AppTextStyles.regular16),
       trailing: GestureDetector(
         onTap: onTap,
         child: Icon(
           Icons.arrow_forward_ios,
-          color: ColorsData.kFontPrimaryColor,
+          color: AppColors.kFontPrimaryColor,
           size: 24,
         ),
       ),

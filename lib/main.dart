@@ -18,12 +18,12 @@ class HomeSpace extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        scaffoldBackgroundColor: ColorsData.kWhiteColor,
+        scaffoldBackgroundColor: AppColors.kWhiteColor,
         fontFamily: kPrimaryFont,
         textTheme: TextTheme(
-          bodyLarge: TextStyle(color: ColorsData.kFontPrimaryColor),
-          bodyMedium: TextStyle(color: ColorsData.kFontPrimaryColor),
-          bodySmall: TextStyle(color: ColorsData.kFontPrimaryColor),
+          bodyLarge: TextStyle(color: AppColors.kFontPrimaryColor),
+          bodyMedium: TextStyle(color: AppColors.kFontPrimaryColor),
+          bodySmall: TextStyle(color: AppColors.kFontPrimaryColor),
         ),
       ),
       debugShowCheckedModeBanner: false,

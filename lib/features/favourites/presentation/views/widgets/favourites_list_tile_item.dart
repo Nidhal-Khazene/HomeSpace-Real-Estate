@@ -25,14 +25,14 @@ class FavouritesListTileItem extends StatelessWidget {
       child: ListTile(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
-          side: BorderSide(color: ColorsData.kBorderColor),
+          side: BorderSide(color: AppColors.kBorderColor),
         ),
         leading: Container(
           width: 40,
           height: 40,
           padding: const EdgeInsets.all(10),
           decoration: ShapeDecoration(
-            color: ColorsData.kLightPrimaryColor,
+            color: AppColors.kLightPrimaryColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(100),
             ),
@@ -40,16 +40,16 @@ class FavouritesListTileItem extends StatelessWidget {
           child: SvgPicture.asset(
             Assets.assetsImagesIconsHeartWhiteOutlineIcon,
             colorFilter: ColorFilter.mode(
-              ColorsData.kPrimaryColor,
+              AppColors.kPrimaryColor,
               BlendMode.srcIn,
             ),
           ),
         ),
-        title: Text(title, style: AppStyles.regular16),
+        title: Text(title, style: AppTextStyles.regular16),
         subtitle: Text(
           subtitle,
-          style: AppStyles.regular12.copyWith(
-            color: ColorsData.kFontSecondaryColor,
+          style: AppTextStyles.regular12.copyWith(
+            color: AppColors.kFontSecondaryColor,
           ),
         ),
         trailing: Transform.rotate(

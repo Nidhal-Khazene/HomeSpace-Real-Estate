@@ -12,13 +12,13 @@ class WantLatestListingSentDirectlyToYou extends StatelessWidget {
       children: [
         Text(
           "Want latest listing sent directly to you",
-          style: AppStyles.medium24,
+          style: AppTextStyles.medium24,
         ),
         const SizedBox(height: 12),
         Text(
           "We will send you home that match what you are looking for ?",
-          style: AppStyles.regular12.copyWith(
-            color: ColorsData.kFontSecondaryColor,
+          style: AppTextStyles.regular12.copyWith(
+            color: AppColors.kFontSecondaryColor,
           ),
         ),
       ],

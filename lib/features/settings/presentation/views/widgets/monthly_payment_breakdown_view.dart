@@ -21,11 +21,11 @@ class MonthlyPaymentBreakdownView extends StatelessWidget {
               children: [
                 const CustomAppBar(title: ""),
                 const SizedBox(height: 53),
-                Text("Monthy Payment Breakdown", style: AppStyles.bold16),
+                Text("Monthy Payment Breakdown", style: AppTextStyles.bold16),
                 const SizedBox(height: 40),
                 const PaymentChartView(),
                 const SizedBox(height: 35),
-                Text("Total monthly payment", style: AppStyles.regular12),
+                Text("Total monthly payment", style: AppTextStyles.regular12),
                 const SizedBox(height: 67),
                 const PaymentChartDetailsView(),
               ],

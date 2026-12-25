@@ -57,7 +57,7 @@ class _ListingCardDetailsImageDotsIndicatorState
               width: totalWidth,
               height: 4,
               decoration: ShapeDecoration(
-                color: ColorsData.kLightPrimaryColor,
+                color: AppColors.kLightPrimaryColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(100),
                 ),
@@ -71,7 +71,7 @@ class _ListingCardDetailsImageDotsIndicatorState
               width: dynamicWidth,
               height: 4,
               decoration: ShapeDecoration(
-                color: ColorsData.kMediumPrimaryColor,
+                color: AppColors.kMediumPrimaryColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(100),
                 ),

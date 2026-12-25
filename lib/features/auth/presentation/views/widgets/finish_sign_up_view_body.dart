@@ -35,7 +35,7 @@ class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
               },
             ),
             const SizedBox(height: 35),
-            Text("Finish Signup", style: AppStyles.medium32),
+            Text("Finish Signup", style: AppTextStyles.medium32),
             const SizedBox(height: 32),
             CustomTextField(
               textContent: "Firstname",
@@ -49,7 +49,7 @@ class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
             const SizedBox(height: 12),
             CustomTextField(
               textContent: "Katrinabennet21@gmail.com",
-              textContentColor: ColorsData.kFontPrimaryColor,
+              textContentColor: AppColors.kFontPrimaryColor,
             ),
             const SizedBox(height: 12),
             CustomTextField(
@@ -57,19 +57,19 @@ class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
               onChanged: (data) => onChangedLogic(data, "password"),
             ),
             const SizedBox(height: 12),
-            Text("Must be 8 characters", style: AppStyles.regular12),
+            Text("Must be 8 characters", style: AppTextStyles.regular12),
             const SizedBox(height: 32),
             Text.rich(
               TextSpan(
                 children: [
                   TextSpan(
                     text: "By selecting agree and Continue, you accept our ",
-                    style: AppStyles.regular14,
+                    style: AppTextStyles.regular14,
                   ),
                   TextSpan(
                     text: "terms and condition",
-                    style: AppStyles.regular14.copyWith(
-                      color: ColorsData.kMediumPrimaryColor,
+                    style: AppTextStyles.regular14.copyWith(
+                      color: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                   const TextSpan(text: "."),
@@ -79,12 +79,12 @@ class _FinishSignUpViewBodyState extends State<FinishSignUpViewBody> {
             const SizedBox(height: 32),
             CustomButton(
               borderColor: readyToContinue
-                  ? ColorsData.kPrimaryColor
-                  : ColorsData.kTransparentColor,
+                  ? AppColors.kPrimaryColor
+                  : AppColors.kTransparentColor,
               textContent: "Agree and Continue",
               backgroundColor: readyToContinue
-                  ? ColorsData.kPrimaryColor
-                  : ColorsData.kNotReadyButtonColor,
+                  ? AppColors.kPrimaryColor
+                  : AppColors.kNotReadyButtonColor,
               onTap: readyToContinue
                   ? () {
                       Navigator.pushNamed(

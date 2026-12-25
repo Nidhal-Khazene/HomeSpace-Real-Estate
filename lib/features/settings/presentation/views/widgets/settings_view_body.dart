@@ -19,7 +19,7 @@ class SettingsViewBody extends StatelessWidget {
       title: "Edit Profile",
       leadingWidget: Icon(
         Iconsax.user_square_copy,
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         size: 20,
       ),
     ),
@@ -27,7 +27,7 @@ class SettingsViewBody extends StatelessWidget {
       title: "Mortgage Calculator",
       leadingWidget: Icon(
         Iconsax.calculator_copy,
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         size: 20,
       ),
     ),
@@ -35,7 +35,7 @@ class SettingsViewBody extends StatelessWidget {
       title: "Notifications",
       leadingWidget: Icon(
         Iconsax.notification_copy,
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         size: 20,
       ),
     ),
@@ -43,7 +43,7 @@ class SettingsViewBody extends StatelessWidget {
       title: "Help Center",
       leadingWidget: Icon(
         Iconsax.message_question_copy,
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         size: 20,
       ),
     ),
@@ -51,7 +51,7 @@ class SettingsViewBody extends StatelessWidget {
       title: "Contact Support",
       leadingWidget: Icon(
         Iconsax.support_copy,
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         size: 20,
       ),
     ),
@@ -63,7 +63,7 @@ class SettingsViewBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
-        Text("Settings", style: AppStyles.medium16),
+        Text("Settings", style: AppTextStyles.medium16),
         const SizedBox(height: 24),
         Column(
           children: List.generate(
@@ -97,10 +97,13 @@ class SettingsViewBody extends StatelessWidget {
                 child: ListTile(
                   shape: buildListTileRoundedRectangleBorder(),
                   leading: CircleAvatar(
-                    backgroundColor: ColorsData.kLightPrimaryColor,
+                    backgroundColor: AppColors.kLightPrimaryColor,
                     child: list[index].leadingWidget,
                   ),
-                  title: Text(list[index].title!, style: AppStyles.regular14),
+                  title: Text(
+                    list[index].title!,
+                    style: AppTextStyles.regular14,
+                  ),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 10),
                 ),
               ),

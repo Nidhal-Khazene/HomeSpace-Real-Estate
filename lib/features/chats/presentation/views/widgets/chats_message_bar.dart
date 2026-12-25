@@ -24,8 +24,8 @@ class _ChatsMessageBarState extends State<ChatsMessageBar> {
               child: SizedBox(
                 height: 40,
                 child: CustomTextField(
-                  hintStyle: AppStyles.regular12.copyWith(
-                    color: ColorsData.kFontSecondaryColor,
+                  hintStyle: AppTextStyles.regular12.copyWith(
+                    color: AppColors.kFontSecondaryColor,
                   ),
                   textContent: "Write Message",
                   borderRadiusValue: 100,

@@ -17,8 +17,8 @@ class CustomScrollContainer extends StatelessWidget {
           height: 4,
           decoration: ShapeDecoration(
             color: !isActive
-                ? ColorsData.kLightPrimaryColor
-                : ColorsData.kMediumPrimaryColor,
+                ? AppColors.kLightPrimaryColor
+                : AppColors.kMediumPrimaryColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(100),
             ),

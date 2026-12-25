@@ -10,7 +10,7 @@ void showFailureSnackBar(BuildContext context, {required String message}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       elevation: 0,
-      backgroundColor: ColorsData.kWhiteColor,
+      backgroundColor: AppColors.kWhiteColor,
       content: Row(
         children: [
           SvgPicture.asset(
@@ -22,8 +22,8 @@ void showFailureSnackBar(BuildContext context, {required String message}) {
           Expanded(
             child: Text(
               message,
-              style: AppStyles.regular12.copyWith(
-                color: ColorsData.kFontPrimaryColor,
+              style: AppTextStyles.regular12.copyWith(
+                color: AppColors.kFontPrimaryColor,
               ),
             ),
           ),

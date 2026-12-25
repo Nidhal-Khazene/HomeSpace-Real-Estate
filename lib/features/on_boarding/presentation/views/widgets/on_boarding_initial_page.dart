@@ -33,7 +33,7 @@ class OnBoardingInitialPage extends StatelessWidget {
             child: Text(
               'Discover your dream home',
               textAlign: TextAlign.center,
-              style: AppStyles.medium32,
+              style: AppTextStyles.medium32,
             ),
           ),
           const SizedBox(height: 18),
@@ -42,8 +42,8 @@ class OnBoardingInitialPage extends StatelessWidget {
             child: Text(
               'Discover how to navigate our app \'s features and make the most of your real estate journey.',
               textAlign: TextAlign.center,
-              style: AppStyles.regular14.copyWith(
-                color: ColorsData.kFontSecondaryColor,
+              style: AppTextStyles.regular14.copyWith(
+                color: AppColors.kFontSecondaryColor,
               ),
             ),
           ),
@@ -57,7 +57,7 @@ class OnBoardingInitialPage extends StatelessWidget {
               );
             },
             textContent: 'Get Started',
-            backgroundColor: ColorsData.kMediumPrimaryColor,
+            backgroundColor: AppColors.kMediumPrimaryColor,
           ),
         ],
       ),

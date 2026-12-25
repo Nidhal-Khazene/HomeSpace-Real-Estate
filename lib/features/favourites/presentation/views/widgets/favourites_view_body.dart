@@ -30,7 +30,7 @@ class FavouritesViewBody extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Your List", style: AppStyles.medium16),
+              Text("Your List", style: AppTextStyles.medium16),
               GestureDetector(
                 onTap: () {
                   showGeneralDialog(
@@ -56,7 +56,7 @@ class FavouritesViewBody extends StatelessWidget {
                                   children: [
                                     Text(
                                       "Create New List",
-                                      style: AppStyles.bold16,
+                                      style: AppTextStyles.bold16,
                                     ),
                                     GestureDetector(
                                       onTap: () {
@@ -76,7 +76,7 @@ class FavouritesViewBody extends StatelessWidget {
                                 CustomButton(
                                   textContent: "Create",
                                   backgroundColor:
-                                      ColorsData.kMediumPrimaryColor,
+                                      AppColors.kMediumPrimaryColor,
                                 ),
                               ],
                             ),
@@ -94,8 +94,8 @@ class FavouritesViewBody extends StatelessWidget {
                 },
                 child: Text(
                   "New List",
-                  style: AppStyles.medium16.copyWith(
-                    color: ColorsData.kMediumPrimaryColor,
+                  style: AppTextStyles.medium16.copyWith(
+                    color: AppColors.kMediumPrimaryColor,
                   ),
                 ),
               ),

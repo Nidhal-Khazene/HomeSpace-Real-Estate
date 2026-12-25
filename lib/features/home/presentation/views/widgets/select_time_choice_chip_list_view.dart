@@ -49,13 +49,15 @@ class _SelectTimeChoiceChipListViewState
                 _selectedIndex = index;
               });
             },
-            backgroundColor: ColorsData.kTransparentColor,
-            selectedColor: ColorsData.kMediumPrimaryColor,
-            labelStyle: AppStyles.regular12.copyWith(
-              color: isSelected ? ColorsData.kWhiteColor : ColorsData.kMediumPrimaryColor,
+            backgroundColor: AppColors.kTransparentColor,
+            selectedColor: AppColors.kMediumPrimaryColor,
+            labelStyle: AppTextStyles.regular12.copyWith(
+              color: isSelected
+                  ? AppColors.kWhiteColor
+                  : AppColors.kMediumPrimaryColor,
             ),
             shape: RoundedRectangleBorder(
-              side: BorderSide(color: ColorsData.kMediumPrimaryColor),
+              side: BorderSide(color: AppColors.kMediumPrimaryColor),
               borderRadius: BorderRadius.circular(33),
             ),
           );

@@ -10,7 +10,7 @@ class SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsData.kPrimaryColor,
+      backgroundColor: AppColors.kPrimaryColor,
       body: const SplashViewBody(),
     );
   }

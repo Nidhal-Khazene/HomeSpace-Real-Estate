@@ -35,13 +35,13 @@ class CustomAppBar extends StatelessWidget {
             Visibility(
               visible: profileImageWidget != null,
               child: CustomCircleContainer(
-                backgroundColor: ColorsData.kTransparentColor,
-                borderColor: ColorsData.kTransparentColor,
+                backgroundColor: AppColors.kTransparentColor,
+                borderColor: AppColors.kTransparentColor,
                 widget: profileImageWidget,
               ),
             ),
             const SizedBox(width: 10),
-            Text(title, style: textStyle ?? AppStyles.medium16),
+            Text(title, style: textStyle ?? AppTextStyles.medium16),
           ],
         ),
         Flexible(

@@ -21,12 +21,12 @@ class _WhatAreYouLookingForViewState extends State<WhatAreYouLookingForView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("What are you looking for ?", style: AppStyles.medium24),
+        Text("What are you looking for ?", style: AppTextStyles.medium24),
         const SizedBox(height: 12),
         Text(
           "We’ll start with these listings, you can change them later.",
-          style: AppStyles.regular12.copyWith(
-            color: ColorsData.kFontSecondaryColor,
+          style: AppTextStyles.regular12.copyWith(
+            color: AppColors.kFontSecondaryColor,
           ),
         ),
         const SizedBox(height: 51),
@@ -48,9 +48,9 @@ class _WhatAreYouLookingForViewState extends State<WhatAreYouLookingForView> {
                 },
                 textContent: e,
                 textContentColor: !isActive
-                    ? ColorsData.kMediumPrimaryColor
+                    ? AppColors.kMediumPrimaryColor
                     : null,
-                backgroundColor: !isActive ? ColorsData.kTransparentColor : null,
+                backgroundColor: !isActive ? AppColors.kTransparentColor : null,
               );
             }).toList(),
           ),

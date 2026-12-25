@@ -26,9 +26,9 @@ class FavouritesListingCard extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
-        color: ColorsData.kWhiteColor,
+        color: AppColors.kWhiteColor,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1, color: ColorsData.kBorderColor),
+          side: BorderSide(width: 1, color: AppColors.kBorderColor),
           borderRadius: BorderRadius.circular(8),
         ),
       ),
@@ -45,15 +45,15 @@ class FavouritesListingCard extends StatelessWidget {
                 children: [
                   Text(
                     "\$$price/Week",
-                    style: AppStyles.medium12.copyWith(
-                      color: ColorsData.kMediumPrimaryColor,
+                    style: AppTextStyles.medium12.copyWith(
+                      color: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                   const SizedBox(height: 4),
                   SizedBox(
                     height: 38,
                     width: 200,
-                    child: Text(title, style: AppStyles.regular12),
+                    child: Text(title, style: AppTextStyles.regular12),
                   ),
                   const SizedBox(height: 4),
                   const Expanded(

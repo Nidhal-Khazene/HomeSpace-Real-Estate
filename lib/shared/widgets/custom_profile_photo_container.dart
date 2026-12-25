@@ -26,7 +26,7 @@ class CustomProfilePhotoContainer extends StatelessWidget {
               height: 24,
               clipBehavior: Clip.antiAlias,
               decoration: ShapeDecoration(
-                color: ColorsData.kMediumPrimaryColor,
+                color: AppColors.kMediumPrimaryColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(100),
                 ),
@@ -34,7 +34,7 @@ class CustomProfilePhotoContainer extends StatelessWidget {
               child: Icon(
                 Iconsax.camera_copy,
                 size: 12,
-                color: ColorsData.kWhiteColor,
+                color: AppColors.kWhiteColor,
               ),
             ),
           ),

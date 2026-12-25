@@ -28,7 +28,7 @@ class PasswordResetLinkView extends StatelessWidget {
                   child: Text(
                     "We sent a Password Reset link to your email",
                     textAlign: TextAlign.center,
-                    style: AppStyles.medium24,
+                    style: AppTextStyles.medium24,
                   ),
                 ),
               ),

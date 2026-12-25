@@ -35,7 +35,7 @@ class _CustomCalendarState extends State<CustomCalendar> {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
-          color: ColorsData.kBorderColor, // border color
+          color: AppColors.kBorderColor, // border color
           width: 2, // border width
         ),
         borderRadius: BorderRadius.circular(8), // optional rounded corners
@@ -57,8 +57,8 @@ class _CustomCalendarState extends State<CustomCalendar> {
                   return Center(
                     child: Text(
                       letters[day.weekday % 7],
-                      style: AppStyles.bold14.copyWith(
-                        color: ColorsData.kMediumPrimaryColor,
+                      style: AppTextStyles.bold14.copyWith(
+                        color: AppColors.kMediumPrimaryColor,
                       ),
                     ),
                   );
@@ -75,9 +75,9 @@ class _CustomCalendarState extends State<CustomCalendar> {
               ),
               calendarStyle: CalendarStyle(
                 outsideDaysVisible: false,
-                defaultTextStyle: AppStyles.transparent,
-                todayTextStyle: AppStyles.transparent,
-                selectedTextStyle: AppStyles.transparent,
+                defaultTextStyle: AppTextStyles.transparent,
+                todayTextStyle: AppTextStyles.transparent,
+                selectedTextStyle: AppTextStyles.transparent,
               ),
             ),
             const Divider(),
@@ -107,8 +107,8 @@ class _CustomCalendarState extends State<CustomCalendar> {
         return Center(
           child: Text(
             letters[day.weekday % 7],
-            style: AppStyles.bold16.copyWith(
-              color: ColorsData.kMediumPrimaryColor,
+            style: AppTextStyles.bold16.copyWith(
+              color: AppColors.kMediumPrimaryColor,
             ),
           ),
         );
@@ -120,8 +120,8 @@ class _CustomCalendarState extends State<CustomCalendar> {
             alignment: Alignment.center,
             child: Text(
               '${day.day}',
-              style: AppStyles.bold16.copyWith(
-                color: ColorsData.kMediumPrimaryColor,
+              style: AppTextStyles.bold16.copyWith(
+                color: AppColors.kMediumPrimaryColor,
               ),
             ),
           );
@@ -133,14 +133,14 @@ class _CustomCalendarState extends State<CustomCalendar> {
       todayBuilder: (context, day, _) {
         return Container(
           decoration: BoxDecoration(
-            color: ColorsData.kBorderColor,
+            color: AppColors.kBorderColor,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
           child: Text(
             '${day.day}',
-            style: AppStyles.medium16.copyWith(
-              color: ColorsData.kMediumPrimaryColor,
+            style: AppTextStyles.medium16.copyWith(
+              color: AppColors.kMediumPrimaryColor,
             ),
           ),
         );
@@ -149,13 +149,15 @@ class _CustomCalendarState extends State<CustomCalendar> {
       selectedBuilder: (context, day, focusedDay) {
         return Container(
           decoration: BoxDecoration(
-            color: ColorsData.kMediumPrimaryColor,
+            color: AppColors.kMediumPrimaryColor,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
           child: Text(
             '${day.day}',
-            style: AppStyles.medium16.copyWith(color: ColorsData.kWhiteColor),
+            style: AppTextStyles.medium16.copyWith(
+              color: AppColors.kWhiteColor,
+            ),
           ),
         );
       },
@@ -165,14 +167,18 @@ class _CustomCalendarState extends State<CustomCalendar> {
   CalendarStyle buildCalendarStyle() {
     return CalendarStyle(
       outsideDaysVisible: false,
-      selectedTextStyle: AppStyles.medium16.copyWith(color: ColorsData.kWhiteColor),
-      disabledTextStyle: AppStyles.regular16.copyWith(
-        color: ColorsData.kFontSecondaryColor,
+      selectedTextStyle: AppTextStyles.medium16.copyWith(
+        color: AppColors.kWhiteColor,
       ),
-      defaultTextStyle: AppStyles.regular16.copyWith(
-        color: ColorsData.kFontSecondaryColor,
+      disabledTextStyle: AppTextStyles.regular16.copyWith(
+        color: AppColors.kFontSecondaryColor,
       ),
-      todayTextStyle: AppStyles.medium16.copyWith(color: ColorsData.kWhiteColor),
+      defaultTextStyle: AppTextStyles.regular16.copyWith(
+        color: AppColors.kFontSecondaryColor,
+      ),
+      todayTextStyle: AppTextStyles.medium16.copyWith(
+        color: AppColors.kWhiteColor,
+      ),
     );
   }
 }

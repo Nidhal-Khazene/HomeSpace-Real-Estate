@@ -45,15 +45,18 @@ class SettingsNotificationsView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomAppBar(title: "Notifications", textStyle: AppStyles.bold16),
+              CustomAppBar(
+                title: "Notifications",
+                textStyle: AppTextStyles.bold16,
+              ),
               const SizedBox(height: 24),
               Row(
                 children: [
                   Expanded(
                     child: CustomButton(
                       textContent: "Push",
-                      textStyle: AppStyles.regular12.copyWith(
-                        color: ColorsData.kWhiteColor,
+                      textStyle: AppTextStyles.regular12.copyWith(
+                        color: AppColors.kWhiteColor,
                       ),
                     ),
                   ),
@@ -61,11 +64,11 @@ class SettingsNotificationsView extends StatelessWidget {
                   Expanded(
                     child: CustomButton(
                       textContent: "Email",
-                      textStyle: AppStyles.regular12.copyWith(
-                        color: ColorsData.kMediumPrimaryColor,
+                      textStyle: AppTextStyles.regular12.copyWith(
+                        color: AppColors.kMediumPrimaryColor,
                       ),
-                      backgroundColor: ColorsData.kTransparentColor,
-                      borderColor: ColorsData.kMediumPrimaryColor,
+                      backgroundColor: AppColors.kTransparentColor,
+                      borderColor: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                 ],
@@ -73,8 +76,8 @@ class SettingsNotificationsView extends StatelessWidget {
               const SizedBox(height: 32),
               Text(
                 'Sale Alert',
-                style: AppStyles.medium16.copyWith(
-                  color: ColorsData.kFontSecondaryColor,
+                style: AppTextStyles.medium16.copyWith(
+                  color: AppColors.kFontSecondaryColor,
                 ),
               ),
               const SizedBox(height: 16),
@@ -86,12 +89,12 @@ class SettingsNotificationsView extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     title: Text(
                       saleList[index].title!,
-                      style: AppStyles.medium12,
+                      style: AppTextStyles.medium12,
                     ),
                     subtitle: Text(
                       saleList[index].subtitle!,
-                      style: AppStyles.regular12.copyWith(
-                        color: ColorsData.kFontSecondaryColor,
+                      style: AppTextStyles.regular12.copyWith(
+                        color: AppColors.kFontSecondaryColor,
                       ),
                     ),
                     trailing: const ToggleContainerSwitch(),
@@ -101,8 +104,8 @@ class SettingsNotificationsView extends StatelessWidget {
               const SizedBox(height: 24),
               Text(
                 'Rent Alert',
-                style: AppStyles.medium16.copyWith(
-                  color: ColorsData.kFontSecondaryColor,
+                style: AppTextStyles.medium16.copyWith(
+                  color: AppColors.kFontSecondaryColor,
                 ),
               ),
               const SizedBox(height: 16),
@@ -114,12 +117,12 @@ class SettingsNotificationsView extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     title: Text(
                       rentList[index].title!,
-                      style: AppStyles.medium12,
+                      style: AppTextStyles.medium12,
                     ),
                     subtitle: Text(
                       rentList[index].subtitle!,
-                      style: AppStyles.regular12.copyWith(
-                        color: ColorsData.kFontSecondaryColor,
+                      style: AppTextStyles.regular12.copyWith(
+                        color: AppColors.kFontSecondaryColor,
                       ),
                     ),
                     trailing: const ToggleContainerSwitch(),

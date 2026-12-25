@@ -37,7 +37,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                 },
               ),
               const SizedBox(height: 35),
-              Text("Reset Password", style: AppStyles.medium32),
+              Text("Reset Password", style: AppTextStyles.medium32),
               const SizedBox(height: 33),
               CustomTextField(
                 onChanged: (data) {
@@ -65,11 +65,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                     : null,
                 textContent: "Continue",
                 borderColor: readyToContinue
-                    ? ColorsData.kPrimaryColor
-                    : ColorsData.kTransparentColor,
+                    ? AppColors.kPrimaryColor
+                    : AppColors.kTransparentColor,
                 backgroundColor: readyToContinue
-                    ? ColorsData.kPrimaryColor
-                    : ColorsData.kNotReadyButtonColor,
+                    ? AppColors.kPrimaryColor
+                    : AppColors.kNotReadyButtonColor,
               ),
             ],
           ),

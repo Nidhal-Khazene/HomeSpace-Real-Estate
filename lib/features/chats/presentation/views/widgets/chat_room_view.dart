@@ -23,7 +23,7 @@ class ChatRoomView extends StatelessWidget {
             children: [
               CustomAppBar(
                 title: "Robert daniel",
-                textStyle: AppStyles.medium16,
+                textStyle: AppTextStyles.medium16,
                 profileImageWidget: const Image(
                   image: AssetImage(Assets.assetsImagesPersonalAccount),
                 ),

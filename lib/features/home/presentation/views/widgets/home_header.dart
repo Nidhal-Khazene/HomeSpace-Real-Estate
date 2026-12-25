@@ -27,8 +27,8 @@ class HomeHeader extends StatelessWidget {
           width: 40,
           height: 40,
           widget: SvgPicture.asset(Assets.assetsImagesIconsNotificationIcon),
-          backgroundColor: ColorsData.kTransparentColor,
-          borderColor: ColorsData.kBorderColor,
+          backgroundColor: AppColors.kTransparentColor,
+          borderColor: AppColors.kBorderColor,
         ),
       ],
     );

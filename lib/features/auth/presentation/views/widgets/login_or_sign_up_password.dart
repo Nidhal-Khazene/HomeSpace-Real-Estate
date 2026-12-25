@@ -29,7 +29,7 @@ class LoginOrSignUpPassword extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 14),
-              Text("Password", style: AppStyles.medium32),
+              Text("Password", style: AppTextStyles.medium32),
               const SizedBox(height: 32),
               const CustomTextField(textContent: "Password"),
               const SizedBox(height: 12),
@@ -46,7 +46,7 @@ class LoginOrSignUpPassword extends StatelessWidget {
                 },
                 child: Text(
                   "Forgot Password ? Reset",
-                  style: AppStyles.regular16,
+                  style: AppTextStyles.regular16,
                 ),
               ),
             ],

@@ -29,9 +29,12 @@ class _WhatIsYourBuildingPreferenceViewState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("What's your building preference ?", style: AppStyles.medium24),
+          Text(
+            "What's your building preference ?",
+            style: AppTextStyles.medium24,
+          ),
           const SizedBox(height: 32),
-          Text("Property type", style: AppStyles.regular16),
+          Text("Property type", style: AppTextStyles.regular16),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
@@ -55,14 +58,14 @@ class _WhatIsYourBuildingPreferenceViewState
                   child: CustomPropertyTypeContainer(
                     textContent: e,
                     textContentColor: isActive
-                        ? ColorsData.kWhiteColor
-                        : ColorsData.kFontSecondaryColor,
+                        ? AppColors.kWhiteColor
+                        : AppColors.kFontSecondaryColor,
                     backgroundColor: isActive
-                        ? ColorsData.kMediumPrimaryColor
-                        : ColorsData.kTransparentColor,
+                        ? AppColors.kMediumPrimaryColor
+                        : AppColors.kTransparentColor,
                     borderColor: isActive
-                        ? ColorsData.kMediumPrimaryColor
-                        : ColorsData.kBorderColor,
+                        ? AppColors.kMediumPrimaryColor
+                        : AppColors.kBorderColor,
                   ),
                 );
               }).toList(),
@@ -79,19 +82,16 @@ class _WhatIsYourBuildingPreferenceViewState
                 angle: -math.pi / 2,
                 child: Icon(
                   Icons.arrow_back_ios_new,
-                  color: ColorsData.kBlackColor,
+                  color: AppColors.kBlackColor,
                 ),
               ),
               hintText: "Property Status",
-              hintStyle: AppStyles.regular14.copyWith(
-                color: ColorsData.kFontPrimaryColor,
+              hintStyle: AppTextStyles.regular14.copyWith(
+                color: AppColors.kFontPrimaryColor,
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(
-                  color: ColorsData.kBorderColor,
-                  width: 1,
-                ),
+                borderSide: BorderSide(color: AppColors.kBorderColor, width: 1),
               ),
             ),
           ),
@@ -100,7 +100,7 @@ class _WhatIsYourBuildingPreferenceViewState
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Beds", style: AppStyles.medium16),
+              Text("Beds", style: AppTextStyles.medium16),
               Row(
                 children: [
                   GestureDetector(
@@ -113,15 +113,15 @@ class _WhatIsYourBuildingPreferenceViewState
                     },
                     child: CustomCircleContainer(
                       widget: SvgPicture.asset(Assets.assetsImagesIconsMinus),
-                      backgroundColor: ColorsData.kMediumPrimaryColor,
-                      borderColor: ColorsData.kMediumPrimaryColor,
+                      backgroundColor: AppColors.kMediumPrimaryColor,
+                      borderColor: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                   const SizedBox(width: 12),
                   CustomCircleContainer(
                     textContent: "$bedsCounter",
-                    backgroundColor: ColorsData.kTransparentColor,
-                    borderColor: ColorsData.kBorderColor,
+                    backgroundColor: AppColors.kTransparentColor,
+                    borderColor: AppColors.kBorderColor,
                   ),
                   const SizedBox(width: 12),
                   GestureDetector(
@@ -132,8 +132,8 @@ class _WhatIsYourBuildingPreferenceViewState
                     },
                     child: CustomCircleContainer(
                       widget: SvgPicture.asset(Assets.assetsImagesIconsAdd),
-                      backgroundColor: ColorsData.kMediumPrimaryColor,
-                      borderColor: ColorsData.kMediumPrimaryColor,
+                      backgroundColor: AppColors.kMediumPrimaryColor,
+                      borderColor: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                 ],
@@ -145,7 +145,7 @@ class _WhatIsYourBuildingPreferenceViewState
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Baths", style: AppStyles.medium16),
+              Text("Baths", style: AppTextStyles.medium16),
               Row(
                 children: [
                   GestureDetector(
@@ -158,15 +158,15 @@ class _WhatIsYourBuildingPreferenceViewState
                     },
                     child: CustomCircleContainer(
                       widget: SvgPicture.asset(Assets.assetsImagesIconsMinus),
-                      backgroundColor: ColorsData.kMediumPrimaryColor,
-                      borderColor: ColorsData.kMediumPrimaryColor,
+                      backgroundColor: AppColors.kMediumPrimaryColor,
+                      borderColor: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                   const SizedBox(width: 12),
                   CustomCircleContainer(
                     textContent: "$bathsCounter",
-                    backgroundColor: ColorsData.kTransparentColor,
-                    borderColor: ColorsData.kBorderColor,
+                    backgroundColor: AppColors.kTransparentColor,
+                    borderColor: AppColors.kBorderColor,
                   ),
                   const SizedBox(width: 12),
                   GestureDetector(
@@ -177,8 +177,8 @@ class _WhatIsYourBuildingPreferenceViewState
                     },
                     child: CustomCircleContainer(
                       widget: SvgPicture.asset(Assets.assetsImagesIconsAdd),
-                      backgroundColor: ColorsData.kMediumPrimaryColor,
-                      borderColor: ColorsData.kMediumPrimaryColor,
+                      backgroundColor: AppColors.kMediumPrimaryColor,
+                      borderColor: AppColors.kMediumPrimaryColor,
                     ),
                   ),
                 ],

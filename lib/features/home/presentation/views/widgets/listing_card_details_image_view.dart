@@ -40,7 +40,7 @@ class _ListingCardDetailsImageViewState
   Widget build(BuildContext context) {
     itemExtent = MediaQuery.sizeOf(context).width - kHorizontalPadding * 2;
     return Scaffold(
-      backgroundColor: ColorsData.kFontPrimaryColor,
+      backgroundColor: AppColors.kFontPrimaryColor,
       body: SafeArea(
         child: Padding(
           padding: kPrimaryScreenPadding,

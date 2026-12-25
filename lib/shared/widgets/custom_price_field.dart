@@ -11,8 +11,8 @@ class CustomPriceField extends StatelessWidget {
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
         hintText: textContent,
-        hintStyle: AppStyles.regular16.copyWith(
-          color: ColorsData.kFontSecondaryColor,
+        hintStyle: AppTextStyles.regular16.copyWith(
+          color: AppColors.kFontSecondaryColor,
         ),
         enabledBorder: buildOutlineInputBorder(),
         disabledBorder: buildOutlineInputBorder(),
@@ -25,7 +25,7 @@ class CustomPriceField extends StatelessWidget {
   OutlineInputBorder buildOutlineInputBorder() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(4),
-      borderSide: BorderSide(color: ColorsData.kBorderColor, width: 1),
+      borderSide: BorderSide(color: AppColors.kBorderColor, width: 1),
     );
   }
 }

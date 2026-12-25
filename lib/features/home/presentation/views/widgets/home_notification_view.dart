@@ -52,7 +52,7 @@ class HomeNotificationView extends StatelessWidget {
               children: [
                 CustomAppBar(
                   title: "Notifications",
-                  textStyle: AppStyles.bold16,
+                  textStyle: AppTextStyles.bold16,
                   widthFromBackButton: 82,
                 ),
                 const SizedBox(height: 32),
@@ -63,7 +63,7 @@ class HomeNotificationView extends StatelessWidget {
                     (index) => ListTile(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
-                        side: BorderSide(color: ColorsData.kBorderColor),
+                        side: BorderSide(color: AppColors.kBorderColor),
                       ),
                       contentPadding: const EdgeInsets.symmetric(
                         vertical: 16,
@@ -72,14 +72,14 @@ class HomeNotificationView extends StatelessWidget {
                       leading: Image.asset(listTileList[index].leading!),
                       title: Text(
                         listTileList[index].title!,
-                        style: AppStyles.regular12,
+                        style: AppTextStyles.regular12,
                       ),
                       subtitle: Text(
                         listTileList[index].subtitle!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppStyles.regular12.copyWith(
-                          color: ColorsData.kFontSecondaryColor,
+                        style: AppTextStyles.regular12.copyWith(
+                          color: AppColors.kFontSecondaryColor,
                         ),
                       ),
                     ),

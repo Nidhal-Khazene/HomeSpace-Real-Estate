@@ -34,7 +34,7 @@ class CustomCircleContainer extends StatelessWidget {
             widget ??
             Text(
               textContent!,
-              style: AppStyles.medium16.copyWith(color: textContentColor),
+              style: AppTextStyles.medium16.copyWith(color: textContentColor),
             ),
       ),
     );

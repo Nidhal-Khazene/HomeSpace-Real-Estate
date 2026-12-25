@@ -49,8 +49,8 @@ class PaymentChartDetailsView extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("Total monthly payment", style: AppStyles.regular12),
-            Text("\$896", style: AppStyles.bold16),
+            Text("Total monthly payment", style: AppTextStyles.regular12),
+            Text("\$896", style: AppTextStyles.bold16),
           ],
         ),
       ],

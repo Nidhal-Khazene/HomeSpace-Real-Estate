@@ -44,7 +44,7 @@ class _ListingCardDetailsImageHeaderState
     return Row(
       children: [
         CustomGoBackButton(
-          widget: Icon(Icons.close, color: ColorsData.kWhiteColor, size: 20),
+          widget: Icon(Icons.close, color: AppColors.kWhiteColor, size: 20),
           onTap: () {
             Navigator.pop(context);
           },
@@ -57,7 +57,7 @@ class _ListingCardDetailsImageHeaderState
         ),
         Text(
           "${currentIndex + 1}/${widget.listLength}",
-          style: AppStyles.medium16.copyWith(color: ColorsData.kWhiteColor),
+          style: AppTextStyles.medium16.copyWith(color: AppColors.kWhiteColor),
         ),
       ],
     );

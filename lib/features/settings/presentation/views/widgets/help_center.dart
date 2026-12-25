@@ -23,12 +23,15 @@ class HelpCenter extends StatelessWidget {
               children: [
                 CustomAppBar(
                   title: "Help Center",
-                  textStyle: AppStyles.medium16,
+                  textStyle: AppTextStyles.medium16,
                 ),
                 const SizedBox(height: 16),
                 const CustomSearchBar(textContent: "Search", state: true),
                 const SizedBox(height: 40),
-                Text("Frequently Asked Questions", style: AppStyles.medium16),
+                Text(
+                  "Frequently Asked Questions",
+                  style: AppTextStyles.medium16,
+                ),
                 const SizedBox(height: 16),
                 const CustomAskedQuestion(
                   title: "Can Homespace sell my property",

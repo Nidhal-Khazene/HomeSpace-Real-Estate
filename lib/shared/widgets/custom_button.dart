@@ -33,9 +33,9 @@ class CustomButton extends StatelessWidget {
         height: height,
         width: width ?? double.infinity,
         decoration: BoxDecoration(
-          border: Border.all(color: borderColor ?? ColorsData.kPrimaryColor),
+          border: Border.all(color: borderColor ?? AppColors.kPrimaryColor),
           borderRadius: BorderRadius.circular(100),
-          color: backgroundColor ?? ColorsData.kMediumPrimaryColor,
+          color: backgroundColor ?? AppColors.kMediumPrimaryColor,
         ),
         child: Center(
           child: Text(
@@ -43,8 +43,8 @@ class CustomButton extends StatelessWidget {
             textAlign: TextAlign.center,
             style:
                 textStyle ??
-                AppStyles.regular16.copyWith(
-                  color: textContentColor ?? ColorsData.kWhiteColor,
+                AppTextStyles.regular16.copyWith(
+                  color: textContentColor ?? AppColors.kWhiteColor,
                 ),
           ),
         ),

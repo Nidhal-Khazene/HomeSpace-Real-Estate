@@ -36,14 +36,14 @@ class ListingCardDetailsView extends StatelessWidget {
                 const SizedBox(height: 24),
                 Text(
                   "\$${saleListingsEntity.price.toString()}",
-                  style: AppStyles.medium12.copyWith(
-                    color: ColorsData.kMediumPrimaryColor,
+                  style: AppTextStyles.medium12.copyWith(
+                    color: AppColors.kMediumPrimaryColor,
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   saleListingsEntity.formattedAddress,
-                  style: AppStyles.medium16,
+                  style: AppTextStyles.medium16,
                 ),
                 const SizedBox(height: 16),
                 ListingCardPropertiesRow(
@@ -60,14 +60,14 @@ class ListingCardDetailsView extends StatelessWidget {
                       TextSpan(
                         text:
                             'That\'s it! You\'re now ready to dive into the world of real estate with our app. Enjoy exploring properties, finding your dream home, and making informed decisions.',
-                        style: AppStyles.regular12.copyWith(
-                          color: ColorsData.kFontSecondaryColor,
+                        style: AppTextStyles.regular12.copyWith(
+                          color: AppColors.kFontSecondaryColor,
                         ),
                       ),
                       TextSpan(
                         text: 'Read More',
-                        style: AppStyles.regular12.copyWith(
-                          color: ColorsData.kMediumPrimaryColor,
+                        style: AppTextStyles.regular12.copyWith(
+                          color: AppColors.kMediumPrimaryColor,
                         ),
                       ),
                     ],

@@ -32,11 +32,11 @@ class CustomOvalContainer extends StatelessWidget {
         height: width ?? 100,
         width: height ?? 100,
         decoration: ShapeDecoration(
-          color: backgroundColor ?? ColorsData.kMediumPrimaryColor,
+          color: backgroundColor ?? AppColors.kMediumPrimaryColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100),
             side: BorderSide(
-              color: borderColor ?? ColorsData.kMediumPrimaryColor,
+              color: borderColor ?? AppColors.kMediumPrimaryColor,
             ),
           ),
         ),
@@ -46,8 +46,8 @@ class CustomOvalContainer extends StatelessWidget {
               Text(
                 textContent ?? "",
                 textAlign: TextAlign.center,
-                style: AppStyles.medium16.copyWith(
-                  color: textContentColor ?? ColorsData.kWhiteColor,
+                style: AppTextStyles.medium16.copyWith(
+                  color: textContentColor ?? AppColors.kWhiteColor,
                 ),
               ),
         ),

@@ -57,7 +57,7 @@ class _SearchBottomSheetViewState extends State<SearchBottomSheetView> {
                   title: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
-                    child: Text(e, style: AppStyles.regular12),
+                    child: Text(e, style: AppTextStyles.regular12),
                   ),
                 );
               }).toList(),

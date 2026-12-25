@@ -68,9 +68,9 @@ class _OnBoardingPageViewState extends State<OnBoardingPageView> {
                   _goToNextPage();
                 },
                 textContent: "Skip",
-                textContentColor: ColorsData.kPrimaryColor,
-                backgroundColor: ColorsData.kTransparentColor,
-                borderColor: ColorsData.kPrimaryColor,
+                textContentColor: AppColors.kPrimaryColor,
+                backgroundColor: AppColors.kTransparentColor,
+                borderColor: AppColors.kPrimaryColor,
               ),
             ],
           ),

@@ -25,13 +25,15 @@ class _ToggleContainerSwitchState extends State<ToggleContainerSwitch> {
         width: 40,
         height: 24,
         decoration: ShapeDecoration(
-          color: isActive ? ColorsData.kLightPrimaryColor : ColorsData.kTransparentColor,
+          color: isActive
+              ? AppColors.kLightPrimaryColor
+              : AppColors.kTransparentColor,
           shape: RoundedRectangleBorder(
             side: BorderSide(
               width: 1,
               color: isActive
-                  ? ColorsData.kMediumPrimaryColor
-                  : ColorsData.kBorderColor,
+                  ? AppColors.kMediumPrimaryColor
+                  : AppColors.kBorderColor,
             ),
             borderRadius: BorderRadius.circular(100),
           ),
@@ -57,7 +59,7 @@ class ActiveCircle extends StatelessWidget {
       width: 20,
       height: 20,
       decoration: ShapeDecoration(
-        color: ColorsData.kMediumPrimaryColor,
+        color: AppColors.kMediumPrimaryColor,
         shape: const OvalBorder(),
       ),
     );
@@ -73,7 +75,7 @@ class InActiveCircle extends StatelessWidget {
       width: 20,
       height: 20,
       decoration: ShapeDecoration(
-        color: ColorsData.kFontSecondaryColor,
+        color: AppColors.kFontSecondaryColor,
         shape: const OvalBorder(),
       ),
     );

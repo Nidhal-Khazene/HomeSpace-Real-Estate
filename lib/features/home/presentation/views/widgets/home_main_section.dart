@@ -48,9 +48,9 @@ class _HomeMainSectionState extends State<HomeMainSection> {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () async {
-        await context
-            .read<GetSaleListingsCubit>()
-            .getSaleListings(isRefresh: true);
+        await context.read<GetSaleListingsCubit>().getSaleListings(
+          isRefresh: true,
+        );
       },
       child: SingleChildScrollView(
         controller: _scrollController,
@@ -63,10 +63,11 @@ class _HomeMainSectionState extends State<HomeMainSection> {
               state: true,
             ),
             const SizedBox(height: 32),
-            Text("Listings Nearby", style: AppStyles.medium16),
+            Text("Listings Nearby", style: AppTextStyles.medium16),
             const SizedBox(height: 16),
             BlocBuilder<GetSaleListingsCubit, GetSaleListingsState>(
-              buildWhen: (previous, current) => current is GetSaleListingsSuccess,
+              buildWhen: (previous, current) =>
+                  current is GetSaleListingsSuccess,
               builder: (context, state) {
                 final selectedCategory = state is GetSaleListingsSuccess
                     ? state.selectedCategory
@@ -75,8 +76,8 @@ class _HomeMainSectionState extends State<HomeMainSection> {
                   selectedCategory: selectedCategory,
                   onTap: (index) {
                     context.read<GetSaleListingsCubit>().filterByCategory(
-                          getCategoryTitles()[index],
-                        );
+                      getCategoryTitles()[index],
+                    );
                   },
                 );
               },

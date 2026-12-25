@@ -17,9 +17,9 @@ class CustomSocialMediaButton extends StatelessWidget {
       width: double.infinity,
       height: 49,
       decoration: ShapeDecoration(
-        color: ColorsData.kWhiteColor,
+        color: AppColors.kWhiteColor,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1, color: ColorsData.kBorderColor),
+          side: BorderSide(width: 1, color: AppColors.kBorderColor),
           borderRadius: BorderRadius.circular(100),
         ),
       ),
@@ -28,7 +28,7 @@ class CustomSocialMediaButton extends StatelessWidget {
           const SizedBox(width: 17.42),
           Image.asset(socialIcon, width: 24, height: 24),
           const SizedBox(width: 54.08),
-          Text(textContent, style: AppStyles.medium16),
+          Text(textContent, style: AppTextStyles.medium16),
         ],
       ),
     );

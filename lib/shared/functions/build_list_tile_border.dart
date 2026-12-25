@@ -4,7 +4,7 @@ import '../../core/utils/colors.dart';
 
 RoundedRectangleBorder buildListTileRoundedRectangleBorder() {
   return RoundedRectangleBorder(
-    side: BorderSide(color: ColorsData.kBorderColor),
+    side: BorderSide(color: AppColors.kBorderColor),
     borderRadius: BorderRadius.circular(8),
   );
 }

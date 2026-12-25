@@ -33,8 +33,8 @@ class CustomTextField extends StatelessWidget {
         hintText: textContent,
         hintStyle:
             hintStyle ??
-            AppStyles.regular16.copyWith(
-              color: textContentColor ?? ColorsData.kFontSecondaryColor,
+            AppTextStyles.regular16.copyWith(
+              color: textContentColor ?? AppColors.kFontSecondaryColor,
             ),
         enabledBorder: buildOutlineInputBorder(),
         focusedBorder: buildOutlineInputBorder(),
@@ -46,7 +46,7 @@ class CustomTextField extends StatelessWidget {
   OutlineInputBorder buildOutlineInputBorder() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(borderRadiusValue ?? 4),
-      borderSide: BorderSide(width: 1, color: ColorsData.kBorderColor),
+      borderSide: BorderSide(width: 1, color: AppColors.kBorderColor),
     );
   }
 }

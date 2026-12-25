@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-abstract class ColorsData {
+abstract class AppColors {
   static final Color kPrimaryColor = const Color(0xff405AE4);
   static final Color kLightPrimaryColor = const Color(0xFFE8ECFF);
   static final Color kMediumPrimaryColor = const Color(0xFF4360F6);
@@ -18,7 +18,7 @@ abstract class ColorsData {
 
 abstract class PieChartColorsData {
   static final Color systemPurple = const Color(0xFF9747FF);
-  static final Color systemBlackRed = ColorsData.kMediumPrimaryColor;
+  static final Color systemBlackRed = AppColors.kMediumPrimaryColor;
   static final Color systemGreen = const Color(0xFF66DD96);
   static final Color systemYellow = const Color(0xFFD3DD66);
 }

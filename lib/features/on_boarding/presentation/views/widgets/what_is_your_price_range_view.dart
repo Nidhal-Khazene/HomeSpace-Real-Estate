@@ -11,9 +11,9 @@ class WhatIsYourPriceRange extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("What's your price range ?", style: AppStyles.medium24),
+          Text("What's your price range ?", style: AppTextStyles.medium24),
           const SizedBox(height: 40),
-          Text("Price", style: AppStyles.medium16),
+          Text("Price", style: AppTextStyles.medium16),
           const SizedBox(height: 16),
           const Row(
             children: [

@@ -26,9 +26,9 @@ class PaymentChartItem extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Text(title, style: AppStyles.regular12),
+        Text(title, style: AppTextStyles.regular12),
         const Expanded(child: SizedBox()),
-        Text('\$$price', style: AppStyles.regular12),
+        Text('\$$price', style: AppTextStyles.regular12),
       ],
     );
   }

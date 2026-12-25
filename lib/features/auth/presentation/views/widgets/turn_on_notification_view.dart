@@ -24,14 +24,14 @@ class TurnOnNotification extends StatelessWidget {
                 width: 278,
                 child: Text(
                   "Turn on notifications ? ",
-                  style: AppStyles.medium32,
+                  style: AppTextStyles.medium32,
                 ),
               ),
               const SizedBox(height: 15),
               Text(
                 "Don’t miss important update and account activity",
-                style: AppStyles.regular12.copyWith(
-                  color: ColorsData.kFontSecondaryColor,
+                style: AppTextStyles.regular12.copyWith(
+                  color: AppColors.kFontSecondaryColor,
                 ),
               ),
               const SizedBox(height: 112),
@@ -52,10 +52,10 @@ class TurnOnNotification extends StatelessWidget {
                     CustomBottomNavigationBar.routeName,
                   );
                 },
-                borderColor: ColorsData.kPrimaryColor,
-                textContentColor: ColorsData.kPrimaryColor,
+                borderColor: AppColors.kPrimaryColor,
+                textContentColor: AppColors.kPrimaryColor,
                 textContent: "Skip",
-                backgroundColor: ColorsData.kTransparentColor,
+                backgroundColor: AppColors.kTransparentColor,
               ),
             ],
           ),

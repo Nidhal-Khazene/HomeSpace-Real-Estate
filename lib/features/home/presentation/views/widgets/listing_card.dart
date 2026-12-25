@@ -71,7 +71,7 @@ class _ListingCardState extends State<ListingCard> {
           width: MediaQuery.sizeOf(context).width,
           decoration: ShapeDecoration(
             shape: RoundedRectangleBorder(
-              side: BorderSide(width: 1, color: ColorsData.kBorderColor),
+              side: BorderSide(width: 1, color: AppColors.kBorderColor),
               borderRadius: BorderRadius.circular(8),
             ),
           ),
@@ -105,14 +105,14 @@ class _ListingCardState extends State<ListingCard> {
                   children: [
                     Text(
                       '\$${widget.saleListingsEntity.price.toString()}',
-                      style: AppStyles.medium12.copyWith(
-                        color: ColorsData.kMediumPrimaryColor,
+                      style: AppTextStyles.medium12.copyWith(
+                        color: AppColors.kMediumPrimaryColor,
                       ),
                     ),
                     const SizedBox(height: 17),
                     Text(
                       widget.saleListingsEntity.formattedAddress,
-                      style: AppStyles.regular12,
+                      style: AppTextStyles.regular12,
                     ),
                     const SizedBox(height: 12),
                     ListingCardPropertiesRow(
