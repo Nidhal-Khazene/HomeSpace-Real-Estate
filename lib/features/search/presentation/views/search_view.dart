@@ -1,0 +1,26 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:home_space/core/services/service_locator.dart';
+import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
+import 'package:home_space/features/search/presentation/manager/search_cubit/search_cubit.dart';
+import 'package:home_space/features/search/presentation/views/widgets/search_view_body.dart';
+
+class SearchView extends StatelessWidget {
+  const SearchView({super.key});
+
+  static const String routeName = 'SearchView';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: BlocProvider(
+          create: (context) => SearchCubit(
+            getRecentSearchesUseCase: getIt.get<GetRecentSearchesUseCase>(),
+          )..loadRecentSearches(),
+          child: const SearchViewBody(),
+        ),
+      ),
+    );
+  }
+}

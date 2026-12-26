@@ -9,15 +9,33 @@ class CustomSearchBar extends StatelessWidget {
     super.key,
     required this.textContent,
     required this.state,
+    this.controller,
+    this.focusNode,
+    this.onChanged,
+    this.onSubmitted,
+    this.textInputAction,
+    this.autofocus = false,
   });
 
   final String textContent;
   final bool state;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final TextInputAction? textInputAction;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
     return TextField(
       enabled: state,
+      controller: controller,
+      focusNode: focusNode,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      textInputAction: textInputAction,
+      autofocus: autofocus,
       style: AppTextStyles.bodySmall,
       decoration: InputDecoration(
         prefixIcon: Icon(

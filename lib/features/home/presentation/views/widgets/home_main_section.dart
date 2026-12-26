@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/features/home/presentation/manager/get_sale_listings_cubit/get_sale_listings_cubit.dart';
 import 'package:home_space/features/home/presentation/views/widgets/sale_listings_list_view_bloc_consumer.dart';
+import 'package:home_space/features/search/presentation/views/search_view.dart';
 import 'package:home_space/shared/functions/get_category_titles.dart';
 
 import '../../../../../core/utils/app_text_styles.dart';
@@ -59,9 +60,15 @@ class _HomeMainSectionState extends State<HomeMainSection> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const CustomSearchBar(
-              textContent: "Search Address, City or Postal code",
-              state: true,
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                Navigator.pushNamed(context, SearchView.routeName);
+              },
+              child: const CustomSearchBar(
+                textContent: "Search Address, City or Postal code",
+                state: false,
+              ),
             ),
             SizedBox(height: 32.h),
             Text("Listings Nearby", style: AppTextStyles.medium16),

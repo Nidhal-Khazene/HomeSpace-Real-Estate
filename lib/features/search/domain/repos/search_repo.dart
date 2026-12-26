@@ -1,0 +1,7 @@
+import 'package:dartz/dartz.dart';
+import 'package:home_space/core/errors/failures.dart';
+import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+
+abstract class SearchRepo {
+  Future<Either<Failures, List<RecentSearchEntity>>> getRecentSearches();
+}

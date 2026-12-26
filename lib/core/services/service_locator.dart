@@ -7,6 +7,10 @@ import 'package:home_space/features/home/data/data_sources/home_remote_data_sour
 import 'package:home_space/features/home/data/repos/home_repo_impl.dart';
 import 'package:home_space/features/home/domain/repos/home_repo.dart';
 import 'package:home_space/features/home/domain/use_cases/get_sale_listings_use_case.dart';
+import 'package:home_space/features/search/data/data_sources/search_local_data_source.dart';
+import 'package:home_space/features/search/data/repos/search_repo_impl.dart';
+import 'package:home_space/features/search/domain/repos/search_repo.dart';
+import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -22,5 +26,15 @@ void serviceLocator() {
   );
   getIt.registerFactory<GetSaleListingsUseCase>(
     () => GetSaleListingsUseCase(homeRepo: getIt.get<HomeRepo>()),
+  );
+
+  getIt.registerSingleton<SearchLocalDataSource>(SearchLocalDataSourceImpl());
+  getIt.registerSingleton<SearchRepo>(
+    SearchRepoImpl(
+      searchLocalDataSource: getIt.get<SearchLocalDataSource>(),
+    ),
+  );
+  getIt.registerFactory<GetRecentSearchesUseCase>(
+    () => GetRecentSearchesUseCase(searchRepo: getIt.get<SearchRepo>()),
   );
 }
