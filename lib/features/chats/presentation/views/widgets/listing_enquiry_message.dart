@@ -38,22 +38,22 @@ class ListingEnquiryMessage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
+                  radius: 20.r,
                   child: Image.asset(Assets.assetsImagesImage2ListTile),
                 ),
                 SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: 174.w,
-                      child: Text(
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
                         '4519 Washington Ave. Manchester, Kentucky 39494',
                         style: AppTextStyles.regular12.copyWith(
                           color: AppColors.kFontPrimaryColor,
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
