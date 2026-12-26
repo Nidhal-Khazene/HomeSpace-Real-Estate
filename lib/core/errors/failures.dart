@@ -27,8 +27,9 @@ class ServerFailure extends Failures {
       errMessage: "Bad certificate from API Server",
     ),
     DioExceptionType.badResponse => ServerFailure.fromBadResponse(
-      e.response!.statusCode!,
-      e.response!.statusMessage!,
+      e.response?.statusCode,
+      e.response?.statusMessage,
+      e.response?.data,
     ),
     DioExceptionType.cancel => ServerFailure(
       errMessage: "Request to API Server was cancelled",
@@ -41,19 +42,40 @@ class ServerFailure extends Failures {
     ),
   };
 
-  factory ServerFailure.fromBadResponse(int statusCode, String statusMessage) {
+  factory ServerFailure.fromBadResponse(
+    int? statusCode,
+    String? statusMessage, [
+    dynamic responseData,
+  ]) {
+    final apiMessage = _extractErrorMessage(responseData);
     if (statusCode == 404) {
       return ServerFailure(
-        errMessage: "Your request was not found, please try later.",
+        errMessage:
+            apiMessage ?? "Your request was not found, please try later.",
       );
     } else if (statusCode == 500) {
       return ServerFailure(
-        errMessage: "There is a problem with the server, please try later.",
+        errMessage:
+            apiMessage ??
+            "There is a problem with the server, please try later.",
       );
-    } else if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
-      return ServerFailure(errMessage: statusMessage);
     } else {
-      return ServerFailure(errMessage: "There was an error, please try again.");
+      return ServerFailure(
+        errMessage:
+            apiMessage ??
+            statusMessage ??
+            "There was an error, please try again.",
+      );
     }
+  }
+
+  static String? _extractErrorMessage(dynamic responseData) {
+    if (responseData is Map) {
+      final message = responseData['message'] ?? responseData['error'];
+      if (message is String && message.trim().isNotEmpty) {
+        return message.trim();
+      }
+    }
+    return null;
   }
 }
