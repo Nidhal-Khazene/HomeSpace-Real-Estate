@@ -8,11 +8,13 @@ import 'package:home_space/features/home/data/repos/home_repo_impl.dart';
 import 'package:home_space/features/home/domain/repos/home_repo.dart';
 import 'package:home_space/features/home/domain/use_cases/get_sale_listings_use_case.dart';
 import 'package:home_space/features/search/data/data_sources/search_local_data_source.dart';
+import 'package:home_space/features/search/data/data_sources/search_remote_data_source.dart';
 import 'package:home_space/features/search/data/repos/search_repo_impl.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
 import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/save_recent_search_use_case.dart';
+import 'package:home_space/features/search/domain/use_cases/search_listings_use_case.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -31,9 +33,13 @@ void serviceLocator() {
   );
 
   getIt.registerSingleton<SearchLocalDataSource>(SearchLocalDataSourceImpl());
+  getIt.registerSingleton<SearchRemoteDataSource>(
+    SearchRemoteDataSourceImpl(apiService: getIt.get<ApiService>()),
+  );
   getIt.registerSingleton<SearchRepo>(
     SearchRepoImpl(
       searchLocalDataSource: getIt.get<SearchLocalDataSource>(),
+      searchRemoteDataSource: getIt.get<SearchRemoteDataSource>(),
     ),
   );
   getIt.registerFactory<GetRecentSearchesUseCase>(
@@ -44,5 +50,8 @@ void serviceLocator() {
   );
   getIt.registerFactory<DeleteRecentSearchUseCase>(
     () => DeleteRecentSearchUseCase(searchRepo: getIt.get<SearchRepo>()),
+  );
+  getIt.registerFactory<SearchListingsUseCase>(
+    () => SearchListingsUseCase(searchRepo: getIt.get<SearchRepo>()),
   );
 }

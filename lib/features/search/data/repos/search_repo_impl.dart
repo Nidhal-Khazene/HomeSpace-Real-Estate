@@ -1,13 +1,20 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:home_space/core/errors/failures.dart';
 import 'package:home_space/features/search/data/data_sources/search_local_data_source.dart';
+import 'package:home_space/features/search/data/data_sources/search_remote_data_source.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
 
 class SearchRepoImpl implements SearchRepo {
-  SearchRepoImpl({required this.searchLocalDataSource});
+  SearchRepoImpl({
+    required this.searchLocalDataSource,
+    required this.searchRemoteDataSource,
+  });
 
   final SearchLocalDataSource searchLocalDataSource;
+  final SearchRemoteDataSource searchRemoteDataSource;
 
   @override
   Future<Either<Failures, List<RecentSearchEntity>>> getRecentSearches() async {
@@ -40,6 +47,39 @@ class SearchRepoImpl implements SearchRepo {
       return right(null);
     } catch (e) {
       return left(LocalFailure(errMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failures, SearchListingsResultEntity>> searchSaleListings({
+    required String query,
+    int pageNumber = 0,
+  }) async {
+    try {
+      final result = await searchRemoteDataSource.searchSaleListings(
+        query: query,
+        pageNumber: pageNumber,
+      );
+      return right(result);
+    } catch (e) {
+      if (pageNumber == 0) {
+        final cachedListings = searchLocalDataSource.searchCachedListings(
+          query: query,
+        );
+        if (cachedListings.isNotEmpty) {
+          return right(
+            SearchListingsResultEntity(
+              listings: cachedListings,
+              totalCount: cachedListings.length,
+            ),
+          );
+        }
+      }
+
+      if (e is DioException) {
+        return left(ServerFailure.fromDioException(e));
+      }
+      return left(ServerFailure(errMessage: e.toString()));
     }
   }
 }

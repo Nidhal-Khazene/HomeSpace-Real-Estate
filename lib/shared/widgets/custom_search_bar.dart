@@ -15,6 +15,7 @@ class CustomSearchBar extends StatelessWidget {
     this.onSubmitted,
     this.textInputAction,
     this.autofocus = false,
+    this.suffixIcon,
   });
 
   final String textContent;
@@ -25,6 +26,7 @@ class CustomSearchBar extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
   final TextInputAction? textInputAction;
   final bool autofocus;
+  final Widget? suffixIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +45,7 @@ class CustomSearchBar extends StatelessWidget {
           color: AppColors.kBlackColor,
           size: 20.r,
         ),
+        suffixIcon: suffixIcon,
         filled: true,
         fillColor: AppColors.kNotReadyButtonColor,
         hintText: textContent,

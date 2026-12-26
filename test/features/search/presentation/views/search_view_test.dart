@@ -10,15 +10,22 @@ import 'package:home_space/features/home/domain/entities/sale_listings_entity.da
 import 'package:home_space/features/home/domain/repos/home_repo.dart';
 import 'package:home_space/features/home/domain/use_cases/get_sale_listings_use_case.dart';
 import 'package:home_space/features/home/presentation/manager/get_sale_listings_cubit/get_sale_listings_cubit.dart';
+import 'package:home_space/features/home/presentation/views/listing_card_details_view.dart';
 import 'package:home_space/features/home/presentation/views/widgets/home_main_section.dart';
+import 'package:home_space/features/home/presentation/views/widgets/listing_card.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
 import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/save_recent_search_use_case.dart';
+import 'package:home_space/features/search/domain/use_cases/search_listings_use_case.dart';
 import 'package:home_space/features/search/presentation/views/search_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/recent_search_item.dart';
+import 'package:home_space/features/search/presentation/views/widgets/search_map_floating_button.dart';
+import 'package:home_space/features/search/presentation/views/widgets/search_results_header.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
+import 'package:home_space/shared/widgets/custom_no_data_view.dart';
 import 'package:home_space/shared/widgets/custom_search_bar.dart';
 
 class _FakeHomeRepo implements HomeRepo {
@@ -33,7 +40,12 @@ class _FakeHomeRepo implements HomeRepo {
 
 class _InMemorySearchRepo implements SearchRepo {
   bool shouldFail = false;
+  bool shouldFailSearch = false;
   final List<RecentSearchEntity> items = [];
+  SearchListingsResultEntity searchResult = const SearchListingsResultEntity(
+    listings: [],
+    totalCount: 0,
+  );
 
   @override
   Future<Either<Failures, List<RecentSearchEntity>>> getRecentSearches() async {
@@ -66,10 +78,46 @@ class _InMemorySearchRepo implements SearchRepo {
     );
     return const Right(null);
   }
+
+  @override
+  Future<Either<Failures, SearchListingsResultEntity>> searchSaleListings({
+    required String query,
+    int pageNumber = 0,
+  }) async {
+    if (shouldFailSearch) {
+      return Left(ServerFailure(errMessage: 'Failed to fetch search results'));
+    }
+    return Right(searchResult);
+  }
 }
 
 void main() {
   late _InMemorySearchRepo searchRepo;
+
+  final sampleListings = [
+    SaleListingsEntity(
+      price: 1200,
+      formattedAddress: '4517 Washington Ave. Manchester, Kentucky 39495',
+      agentName: 'Taylor West',
+      propertyType: 'Single Family',
+      bedrooms: 3,
+      bathrooms: 2,
+      squareFootage: 1200,
+      lotSize: 0,
+      city: 'Manchester',
+    ),
+    SaleListingsEntity(
+      price: 1500,
+      formattedAddress: '4519 Washington Ave. Manchester, Kentucky 39494',
+      agentName: 'Jordan Miles',
+      propertyType: 'Single Family',
+      bedrooms: 4,
+      bathrooms: 3,
+      squareFootage: 1500,
+      lotSize: 0,
+      city: 'Manchester',
+    ),
+  ];
 
   setUp(() async {
     await getIt.reset();
@@ -84,6 +132,9 @@ void main() {
     getIt.registerFactory<DeleteRecentSearchUseCase>(
       () => DeleteRecentSearchUseCase(searchRepo: getIt.get<SearchRepo>()),
     );
+    getIt.registerFactory<SearchListingsUseCase>(
+      () => SearchListingsUseCase(searchRepo: getIt.get<SearchRepo>()),
+    );
   });
 
   tearDown(() async {
@@ -92,7 +143,7 @@ void main() {
 
   for (final screenSize in [const Size(448, 997), const Size(375, 812)]) {
     testWidgets(
-      'SearchView renders Case 1 initial UI without default searches at $screenSize',
+      'SearchView renders initial UI and search results with ListingCard without overflow at $screenSize',
       (tester) async {
         tester.view.physicalSize = screenSize;
         tester.view.devicePixelRatio = 1.0;
@@ -101,13 +152,21 @@ void main() {
           tester.view.resetDevicePixelRatio();
         });
 
+        searchRepo.searchResult = SearchListingsResultEntity(
+          listings: sampleListings,
+          totalCount: 1800,
+        );
+
         await tester.pumpWidget(
           ScreenUtilPlusInit(
             designSize: const Size(448, 997),
             minTextAdapt: true,
             splitScreenMode: true,
             builder: (context, child) {
-              return const MaterialApp(home: SearchView());
+              return const MaterialApp(
+                onGenerateRoute: onGenerateRoutes,
+                home: SearchView(),
+              );
             },
           ),
         );
@@ -120,13 +179,28 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('Recent Searches'), findsNothing);
-        expect(find.byType(RecentSearchItem), findsNothing);
+        expect(find.byType(SearchMapFloatingButton), findsNothing);
+
+        await tester.enterText(find.byType(TextField), 'Washington');
+        await tester.testTextInput.receiveAction(TextInputAction.search);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SearchResultsHeader), findsOneWidget);
+        expect(find.text('1800 homes found'), findsOneWidget);
+        expect(find.text('Filters'), findsOneWidget);
+        expect(find.byType(ListingCard), findsNWidgets(2));
+        expect(
+          find.text('4517 Washington Ave. Manchester, Kentucky 39495'),
+          findsOneWidget,
+        );
+        expect(find.byType(SearchMapFloatingButton), findsOneWidget);
+        expect(find.byTooltip('Clear search'), findsOneWidget);
       },
     );
   }
 
   testWidgets(
-    'submitting search stores item, tapping fills input, and X button deletes it',
+    'submitting search stores item, clearing returns to recent searches, tapping recent search runs search, and X deletes it',
     (tester) async {
       tester.view.physicalSize = const Size(448, 997);
       tester.view.devicePixelRatio = 1.0;
@@ -134,6 +208,119 @@ void main() {
         tester.view.resetPhysicalSize();
         tester.view.resetDevicePixelRatio();
       });
+
+      searchRepo.searchResult = SearchListingsResultEntity(
+        listings: [sampleListings.first],
+        totalCount: 1,
+      );
+
+      await tester.pumpWidget(
+        ScreenUtilPlusInit(
+          designSize: const Size(448, 997),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) {
+            return const MaterialApp(
+              onGenerateRoute: onGenerateRoutes,
+              home: SearchView(),
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'Austin, TX');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 home found'), findsOneWidget);
+      expect(find.byType(ListingCard), findsOneWidget);
+      expect(searchRepo.items.length, equals(1));
+      expect(searchRepo.items.first.query, equals('Austin, TX'));
+
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Recent Searches'), findsOneWidget);
+      expect(find.byType(RecentSearchItem), findsOneWidget);
+      expect(find.byType(ListingCard), findsNothing);
+
+      await tester.tap(find.text('Austin, TX'));
+      await tester.pumpAndSettle();
+
+      final textField = tester.widget<TextField>(find.byType(TextField));
+      expect(textField.controller?.text, equals('Austin, TX'));
+      expect(find.byType(ListingCard), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Delete recent search'));
+      await tester.pumpAndSettle();
+
+      expect(searchRepo.items, isEmpty);
+      expect(find.byType(RecentSearchItem), findsNothing);
+      expect(find.text('Recent Searches'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'tapping a ListingCard in search results navigates to ListingCardDetailsView',
+    (tester) async {
+      tester.view.physicalSize = const Size(448, 997);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      searchRepo.searchResult = SearchListingsResultEntity(
+        listings: [sampleListings.first],
+        totalCount: 1,
+      );
+
+      await tester.pumpWidget(
+        ScreenUtilPlusInit(
+          designSize: const Size(448, 997),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) {
+            return const MaterialApp(
+              onGenerateRoute: onGenerateRoutes,
+              home: SearchView(),
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'Washington');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.text('4517 Washington Ave. Manchester, Kentucky 39495'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListingCardDetailsView), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'empty search results shows 0 homes found and CustomNoDataView without map FAB',
+    (tester) async {
+      tester.view.physicalSize = const Size(448, 997);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      searchRepo.searchResult = const SearchListingsResultEntity(
+        listings: [],
+        totalCount: 0,
+      );
 
       await tester.pumpWidget(
         ScreenUtilPlusInit(
@@ -147,30 +334,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.enterText(find.byType(TextField), 'Austin, TX');
+      await tester.enterText(find.byType(TextField), 'Nowhere');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
 
-      expect(find.text('Recent Searches'), findsOneWidget);
-      expect(find.byType(RecentSearchItem), findsOneWidget);
-      expect(searchRepo.items.length, equals(1));
-      expect(searchRepo.items.first.query, equals('Austin, TX'));
-
-      await tester.enterText(find.byType(TextField), '');
-      await tester.pump();
-
-      await tester.tap(find.text('Austin, TX'));
-      await tester.pump();
-
-      final textField = tester.widget<TextField>(find.byType(TextField));
-      expect(textField.controller?.text, equals('Austin, TX'));
-
-      await tester.tap(find.byType(IconButton));
-      await tester.pumpAndSettle();
-
-      expect(searchRepo.items, isEmpty);
-      expect(find.byType(RecentSearchItem), findsNothing);
-      expect(find.text('Recent Searches'), findsNothing);
+      expect(find.text('0 homes found'), findsOneWidget);
+      expect(find.byType(CustomNoDataView), findsOneWidget);
+      expect(find.byType(SearchMapFloatingButton), findsNothing);
     },
   );
 
@@ -230,7 +400,7 @@ void main() {
   );
 
   testWidgets(
-    'SearchView shows error and Retry recovers to recent searches',
+    'SearchView shows error and Retry recovers for both recent searches and search results',
     (tester) async {
       tester.view.physicalSize = const Size(448, 997);
       tester.view.devicePixelRatio = 1.0;
@@ -263,6 +433,25 @@ void main() {
 
       expect(find.text('Recent Searches'), findsOneWidget);
       expect(find.byType(RecentSearchItem), findsOneWidget);
+
+      searchRepo.shouldFailSearch = true;
+      await tester.enterText(find.byType(TextField), 'Washington');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Failed to fetch search results'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+
+      searchRepo.shouldFailSearch = false;
+      searchRepo.searchResult = SearchListingsResultEntity(
+        listings: [sampleListings.first],
+        totalCount: 1800,
+      );
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1800 homes found'), findsOneWidget);
+      expect(find.byType(ListingCard), findsOneWidget);
     },
   );
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:home_space/core/utils/assets.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
 import 'package:home_space/features/search/presentation/manager/search_cubit/search_cubit.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_content_bloc_builder.dart';
@@ -36,10 +38,28 @@ class _SearchViewBodyState extends State<SearchViewBody> {
       ..selection = TextSelection.collapsed(
         offset: recentSearch.query.length,
       );
+    FocusScope.of(context).unfocus();
+    context.read<SearchCubit>().submitSearch(recentSearch.query);
   }
 
   void _handleSearchSubmitted(String query) {
+    FocusScope.of(context).unfocus();
     context.read<SearchCubit>().submitSearch(query);
+  }
+
+  void _handleSearchChanged(String value) {
+    final cubit = context.read<SearchCubit>();
+    if (value.trim().isEmpty && cubit.isShowingSearchResults) {
+      cubit.clearSearch();
+    }
+  }
+
+  void _handleClearSearch() {
+    _searchController.clear();
+    final cubit = context.read<SearchCubit>();
+    if (cubit.isShowingSearchResults) {
+      cubit.clearSearch();
+    }
   }
 
   void _handleRecentSearchDelete(RecentSearchEntity recentSearch) {
@@ -59,12 +79,29 @@ class _SearchViewBodyState extends State<SearchViewBody> {
             },
           ),
           SizedBox(height: 20.h),
-          CustomSearchBar(
-            textContent: 'Search Address, City Or Postal Code',
-            state: true,
-            controller: _searchController,
-            textInputAction: TextInputAction.search,
-            onSubmitted: _handleSearchSubmitted,
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _searchController,
+            builder: (context, value, _) {
+              return CustomSearchBar(
+                textContent: 'Search Address, City Or Postal Code',
+                state: true,
+                controller: _searchController,
+                textInputAction: TextInputAction.search,
+                onChanged: _handleSearchChanged,
+                onSubmitted: _handleSearchSubmitted,
+                suffixIcon: value.text.isNotEmpty
+                    ? IconButton(
+                        onPressed: _handleClearSearch,
+                        tooltip: 'Clear search',
+                        icon: SvgPicture.asset(
+                          Assets.assetsImagesIconsSearchDeleteIcon,
+                          width: 20.r,
+                          height: 20.r,
+                        ),
+                      )
+                    : null,
+              );
+            },
           ),
           SizedBox(height: 24.h),
           Expanded(

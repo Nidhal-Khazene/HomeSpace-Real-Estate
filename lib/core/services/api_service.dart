@@ -19,12 +19,22 @@ class ApiService {
     required String endPoint,
     Map<String, dynamic>? queryParameters,
   }) async {
-    final response = await _dio.get(
-      endPoint,
-      queryParameters: _normalizeQueryParameters(queryParameters),
+    final response = await getResponse(
+      endPoint: endPoint,
+      queryParameters: queryParameters,
     );
 
     return response.data;
+  }
+
+  Future<Response<dynamic>> getResponse({
+    required String endPoint,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    return _dio.get(
+      endPoint,
+      queryParameters: _normalizeQueryParameters(queryParameters),
+    );
   }
 
   Map<String, dynamic>? _normalizeQueryParameters(

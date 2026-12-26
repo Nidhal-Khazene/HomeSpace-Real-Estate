@@ -6,9 +6,14 @@ import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/features/search/presentation/manager/search_cubit/search_cubit.dart';
 
 class SearchErrorView extends StatelessWidget {
-  const SearchErrorView({super.key, required this.errMessage});
+  const SearchErrorView({
+    super.key,
+    required this.errMessage,
+    this.onRetry,
+  });
 
   final String errMessage;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -25,9 +30,11 @@ class SearchErrorView extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           OutlinedButton(
-            onPressed: () {
-              context.read<SearchCubit>().loadRecentSearches();
-            },
+            onPressed:
+                onRetry ??
+                () {
+                  context.read<SearchCubit>().loadRecentSearches();
+                },
             style: OutlinedButton.styleFrom(
               side: const BorderSide(color: AppColors.kMediumPrimaryColor),
               shape: RoundedRectangleBorder(

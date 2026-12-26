@@ -30,6 +30,9 @@ abstract class AppTextStyles {
   static TextStyle get regular12 =>
       TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400);
 
+  static TextStyle get medium14 =>
+      TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500);
+
   static TextStyle get regular14 =>
       TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w400);
 

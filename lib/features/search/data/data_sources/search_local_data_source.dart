@@ -1,19 +1,26 @@
 import 'package:hive/hive.dart';
 import 'package:home_space/core/services/hive_boxes.dart';
+import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
 
 abstract class SearchLocalDataSource {
   List<RecentSearchEntity> getRecentSearches();
   Future<void> saveRecentSearch(RecentSearchEntity recentSearch);
   Future<void> deleteRecentSearch(RecentSearchEntity recentSearch);
+  List<SaleListingsEntity> searchCachedListings({required String query});
 }
 
 class SearchLocalDataSourceImpl extends SearchLocalDataSource {
-  SearchLocalDataSourceImpl({Box<RecentSearchEntity>? box}) : _box = box;
+  SearchLocalDataSourceImpl({
+    Box<RecentSearchEntity>? box,
+    Box<SaleListingsEntity>? saleListingsBox,
+  }) : _box = box,
+       _saleListingsBox = saleListingsBox;
 
   static const int _maxRecentSearches = 10;
 
   final Box<RecentSearchEntity>? _box;
+  final Box<SaleListingsEntity>? _saleListingsBox;
 
   Box<RecentSearchEntity> get _recentSearchesBox =>
       _box ?? Hive.box<RecentSearchEntity>(HiveBoxes.kRecentSearches);
@@ -84,5 +91,30 @@ class SearchLocalDataSourceImpl extends SearchLocalDataSource {
     if (matchingKeys.isNotEmpty) {
       await box.deleteAll(matchingKeys);
     }
+  }
+
+  @override
+  List<SaleListingsEntity> searchCachedListings({required String query}) {
+    final normalizedQuery = query.trim().toLowerCase();
+    if (normalizedQuery.isEmpty) return [];
+
+    final Box<SaleListingsEntity>? listingsBox =
+        _saleListingsBox ??
+        (Hive.isBoxOpen(HiveBoxes.kSaleListings)
+            ? Hive.box<SaleListingsEntity>(HiveBoxes.kSaleListings)
+            : null);
+    if (listingsBox == null) return [];
+
+    final tokens = normalizedQuery
+        .split(RegExp(r'[\s,]+'))
+        .where((token) => token.isNotEmpty)
+        .toList();
+
+    return listingsBox.values.where((listing) {
+      final searchable =
+          '${listing.formattedAddress} ${listing.city} ${listing.propertyType}'
+              .toLowerCase();
+      return tokens.every(searchable.contains);
+    }).toList();
   }
 }
