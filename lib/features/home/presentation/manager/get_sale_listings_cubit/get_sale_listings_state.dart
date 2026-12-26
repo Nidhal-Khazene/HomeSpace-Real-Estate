@@ -8,60 +8,64 @@ sealed class GetSaleListingsState extends Equatable {
   List<Object?> get props => [];
 }
 
-final class GetSaleListingsInitial extends GetSaleListingsState {}
+final class GetSaleListingsInitial extends GetSaleListingsState {
+  const GetSaleListingsInitial();
+}
 
-final class GetSaleListingsLoading extends GetSaleListingsState {}
+final class GetSaleListingsLoading extends GetSaleListingsState {
+  const GetSaleListingsLoading();
+}
 
-final class GetSaleListingsSuccess extends GetSaleListingsState {
-  final List<SaleListingsEntity> listings;
-  final bool hasMore;
-  final bool isPaginationLoading;
-  final String selectedCategory;
-
-  const GetSaleListingsSuccess({
+final class GetSaleListingsPaginationLoading extends GetSaleListingsState {
+  const GetSaleListingsPaginationLoading({
     required this.listings,
-    this.hasMore = true,
-    this.isPaginationLoading = false,
     this.selectedCategory = 'All',
   });
 
-  GetSaleListingsSuccess copyWith({
-    List<SaleListingsEntity>? listings,
-    bool? hasMore,
-    bool? isPaginationLoading,
-    String? selectedCategory,
-  }) {
-    return GetSaleListingsSuccess(
-      listings: listings ?? this.listings,
-      hasMore: hasMore ?? this.hasMore,
-      isPaginationLoading: isPaginationLoading ?? this.isPaginationLoading,
-      selectedCategory: selectedCategory ?? this.selectedCategory,
-    );
-  }
+  final List<SaleListingsEntity> listings;
+  final String selectedCategory;
 
   @override
-  List<Object?> get props => [
-        listings,
-        hasMore,
-        isPaginationLoading,
-        selectedCategory,
-      ];
+  List<Object?> get props => [listings, selectedCategory];
+}
+
+final class GetSaleListingsSuccess extends GetSaleListingsState {
+  const GetSaleListingsSuccess({
+    required this.listings,
+    this.hasMore = true,
+    this.selectedCategory = 'All',
+  });
+
+  final List<SaleListingsEntity> listings;
+  final bool hasMore;
+  final String selectedCategory;
+
+  @override
+  List<Object?> get props => [listings, hasMore, selectedCategory];
 }
 
 final class GetSaleListingsFailure extends GetSaleListingsState {
-  final String errMessage;
-
   const GetSaleListingsFailure({required this.errMessage});
+
+  final String errMessage;
 
   @override
   List<Object?> get props => [errMessage];
 }
 
 final class GetSaleListingsPaginationFailure extends GetSaleListingsState {
-  final String errMessage;
+  const GetSaleListingsPaginationFailure({
+    required this.errMessage,
+    required this.listings,
+    this.hasMore = true,
+    this.selectedCategory = 'All',
+  });
 
-  const GetSaleListingsPaginationFailure({required this.errMessage});
+  final String errMessage;
+  final List<SaleListingsEntity> listings;
+  final bool hasMore;
+  final String selectedCategory;
 
   @override
-  List<Object?> get props => [errMessage];
+  List<Object?> get props => [errMessage, listings, hasMore, selectedCategory];
 }

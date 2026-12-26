@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
 import 'package:home_space/features/home/presentation/manager/get_sale_listings_cubit/get_sale_listings_cubit.dart';
 import 'package:home_space/features/home/presentation/views/widgets/sale_listings_error_view.dart';
 import 'package:home_space/features/home/presentation/views/widgets/sale_listings_list_view.dart';
@@ -29,6 +30,8 @@ class SaleListingsListViewBlocConsumer extends StatelessWidget {
       buildWhen: (previous, current) {
         return current is GetSaleListingsLoading ||
             current is GetSaleListingsSuccess ||
+            current is GetSaleListingsPaginationLoading ||
+            current is GetSaleListingsPaginationFailure ||
             current is GetSaleListingsFailure;
       },
       builder: (context, state) {
@@ -40,7 +43,7 @@ class SaleListingsListViewBlocConsumer extends StatelessWidget {
             return FadeTransition(opacity: animation, child: child);
           },
           child: KeyedSubtree(
-            key: ValueKey(state.runtimeType),
+            key: ValueKey(_switcherKey(state)),
             child: _buildContent(state),
           ),
         );
@@ -48,25 +51,44 @@ class SaleListingsListViewBlocConsumer extends StatelessWidget {
     );
   }
 
-  Widget _buildContent(GetSaleListingsState state) {
-    if (state is GetSaleListingsLoading) {
-      return Skeletonizer(
-        child: SaleListingsListView(saleListings: getDummySaleListings()),
-      );
-    } else if (state is GetSaleListingsFailure) {
-      return SaleListingsErrorView(errMessage: state.errMessage);
-    } else if (state is GetSaleListingsSuccess) {
-      if (state.listings.isEmpty) {
-        return const CustomNoDataView();
-      }
-      return Column(
-        children: [
-          SaleListingsListView(saleListings: state.listings),
-          if (state.isPaginationLoading) const SaleListingsPaginationLoader(),
-        ],
-      );
-    } else {
-      return const SizedBox.shrink();
+  Object _switcherKey(GetSaleListingsState state) {
+    if (state is GetSaleListingsSuccess ||
+        state is GetSaleListingsPaginationLoading ||
+        state is GetSaleListingsPaginationFailure) {
+      return GetSaleListingsSuccess;
     }
+    return state.runtimeType;
+  }
+
+  Widget _buildContent(GetSaleListingsState state) {
+    return switch (state) {
+      GetSaleListingsInitial() => const SizedBox.shrink(),
+      GetSaleListingsLoading() => Skeletonizer(
+        child: SaleListingsListView(saleListings: getDummySaleListings()),
+      ),
+      GetSaleListingsFailure(:final errMessage) => SaleListingsErrorView(
+        errMessage: errMessage,
+      ),
+      GetSaleListingsSuccess(:final listings) => _buildListingsContent(listings),
+      GetSaleListingsPaginationLoading(:final listings) =>
+        _buildListingsContent(listings, isPaginationLoading: true),
+      GetSaleListingsPaginationFailure(:final listings) =>
+        _buildListingsContent(listings),
+    };
+  }
+
+  Widget _buildListingsContent(
+    List<SaleListingsEntity> listings, {
+    bool isPaginationLoading = false,
+  }) {
+    if (listings.isEmpty) {
+      return const CustomNoDataView();
+    }
+    return Column(
+      children: [
+        SaleListingsListView(saleListings: listings),
+        if (isPaginationLoading) const SaleListingsPaginationLoader(),
+      ],
+    );
   }
 }

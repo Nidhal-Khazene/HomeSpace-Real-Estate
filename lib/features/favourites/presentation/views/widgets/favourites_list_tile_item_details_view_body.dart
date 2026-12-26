@@ -28,8 +28,13 @@ class FavouritesListTileItemDetailsViewBody extends StatelessWidget {
             ),
             SizedBox(height: 24.h),
             BlocBuilder<FavouritesDetailsCubit, FavouritesDetailsState>(
+              buildWhen: (previous, current) =>
+                  current is FavouritesDetailsListingsUpdated,
               builder: (context, state) {
-                final listingCardList = state.listings;
+                final listingCardList =
+                    state is FavouritesDetailsListingsUpdated
+                    ? state.listings
+                    : context.read<FavouritesDetailsCubit>().listings;
                 return Column(
                   spacing: 12.h,
                   children: List.generate(

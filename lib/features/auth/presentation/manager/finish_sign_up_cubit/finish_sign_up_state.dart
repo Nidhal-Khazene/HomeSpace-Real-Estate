@@ -1,31 +1,58 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 
-final class FinishSignUpState extends Equatable {
-  const FinishSignUpState({
-    this.firstName = '',
-    this.lastName = '',
-    this.password = '',
+@immutable
+sealed class FinishSignUpState extends Equatable {
+  const FinishSignUpState();
+
+  bool get isReadyToContinue => false;
+
+  @override
+  List<Object?> get props => [];
+}
+
+final class FinishSignUpInitial extends FinishSignUpState {
+  const FinishSignUpInitial();
+}
+
+final class FinishSignUpFirstNameUpdated extends FinishSignUpState {
+  const FinishSignUpFirstNameUpdated({
+    required this.firstName,
+    required this.isReadyToContinue,
   });
 
   final String firstName;
-  final String lastName;
-  final String password;
-
-  bool get isReadyToContinue =>
-      firstName.isNotEmpty && lastName.isNotEmpty && password.isNotEmpty;
-
-  FinishSignUpState copyWith({
-    String? firstName,
-    String? lastName,
-    String? password,
-  }) {
-    return FinishSignUpState(
-      firstName: firstName ?? this.firstName,
-      lastName: lastName ?? this.lastName,
-      password: password ?? this.password,
-    );
-  }
+  @override
+  final bool isReadyToContinue;
 
   @override
-  List<Object> get props => [firstName, lastName, password];
+  List<Object?> get props => [firstName, isReadyToContinue];
+}
+
+final class FinishSignUpLastNameUpdated extends FinishSignUpState {
+  const FinishSignUpLastNameUpdated({
+    required this.lastName,
+    required this.isReadyToContinue,
+  });
+
+  final String lastName;
+  @override
+  final bool isReadyToContinue;
+
+  @override
+  List<Object?> get props => [lastName, isReadyToContinue];
+}
+
+final class FinishSignUpPasswordUpdated extends FinishSignUpState {
+  const FinishSignUpPasswordUpdated({
+    required this.password,
+    required this.isReadyToContinue,
+  });
+
+  final String password;
+  @override
+  final bool isReadyToContinue;
+
+  @override
+  List<Object?> get props => [password, isReadyToContinue];
 }

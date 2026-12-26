@@ -8,7 +8,7 @@ part 'get_sale_listings_state.dart';
 
 class GetSaleListingsCubit extends Cubit<GetSaleListingsState> {
   GetSaleListingsCubit({required this.getSaleListingsUseCase})
-      : super(GetSaleListingsInitial());
+    : super(const GetSaleListingsInitial());
 
   final GetSaleListingsUseCase getSaleListingsUseCase;
 
@@ -21,6 +21,7 @@ class GetSaleListingsCubit extends Cubit<GetSaleListingsState> {
   bool get isLoading => _isLoading;
   bool get hasMoreData => _hasMoreData;
   String get currentPropertyType => _currentPropertyType;
+  List<SaleListingsEntity> get listings => List.unmodifiable(_allSaleListings);
 
   Future<void> getSaleListings({bool isRefresh = false}) async {
     if (_isLoading) return;
@@ -35,10 +36,13 @@ class GetSaleListingsCubit extends Cubit<GetSaleListingsState> {
     _isLoading = true;
 
     if (_pageNumber == 0) {
-      emit(GetSaleListingsLoading());
-    } else if (state is GetSaleListingsSuccess) {
+      emit(const GetSaleListingsLoading());
+    } else {
       emit(
-        (state as GetSaleListingsSuccess).copyWith(isPaginationLoading: true),
+        GetSaleListingsPaginationLoading(
+          listings: List.unmodifiable(_allSaleListings),
+          selectedCategory: _currentPropertyType,
+        ),
       );
     }
 
@@ -58,15 +62,13 @@ class GetSaleListingsCubit extends Cubit<GetSaleListingsState> {
         if (_pageNumber == 0) {
           emit(GetSaleListingsFailure(errMessage: failure.errMessage));
         } else {
-          if (state is GetSaleListingsSuccess) {
-            emit(
-              (state as GetSaleListingsSuccess).copyWith(
-                isPaginationLoading: false,
-              ),
-            );
-          }
           emit(
-            GetSaleListingsPaginationFailure(errMessage: failure.errMessage),
+            GetSaleListingsPaginationFailure(
+              errMessage: failure.errMessage,
+              listings: List.unmodifiable(_allSaleListings),
+              hasMore: _hasMoreData,
+              selectedCategory: _currentPropertyType,
+            ),
           );
         }
       },
@@ -83,7 +85,6 @@ class GetSaleListingsCubit extends Cubit<GetSaleListingsState> {
           GetSaleListingsSuccess(
             listings: List.unmodifiable(_allSaleListings),
             hasMore: _hasMoreData,
-            isPaginationLoading: false,
             selectedCategory: _currentPropertyType,
           ),
         );

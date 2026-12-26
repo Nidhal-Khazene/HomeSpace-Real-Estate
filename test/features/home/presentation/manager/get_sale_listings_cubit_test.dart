@@ -10,6 +10,7 @@ class FakeHomeRepo implements HomeRepo {
   int callCount = 0;
   String? lastPropertyType;
   int? lastPageNumber;
+  Either<Failures, List<SaleListingsEntity>>? nextResult;
   List<SaleListingsEntity> resultToReturn = [];
 
   @override
@@ -20,7 +21,7 @@ class FakeHomeRepo implements HomeRepo {
     callCount++;
     lastPageNumber = pageNumber;
     lastPropertyType = propertyType;
-    return Right(resultToReturn);
+    return nextResult ?? Right(resultToReturn);
   }
 }
 
@@ -41,6 +42,18 @@ void main() {
     city: 'Austin',
   );
 
+  final secondListing = SaleListingsEntity(
+    price: 450000,
+    formattedAddress: '456 Oak Ave, Austin, TX',
+    agentName: 'Agent Jones',
+    propertyType: 'House',
+    bedrooms: 3,
+    bathrooms: 2.5,
+    squareFootage: 1800,
+    lotSize: 5000,
+    city: 'Austin',
+  );
+
   setUp(() {
     fakeRepo = FakeHomeRepo();
     useCase = GetSaleListingsUseCase(homeRepo: fakeRepo);
@@ -52,56 +65,118 @@ void main() {
   });
 
   test('initial state should be GetSaleListingsInitial', () {
-    expect(cubit.state, equals(GetSaleListingsInitial()));
+    expect(cubit.state, equals(const GetSaleListingsInitial()));
   });
 
-  test('getSaleListings triggers exactly ONE call on first fetch and emits Success', () async {
-    fakeRepo.resultToReturn = [sampleListing];
+  test(
+    'getSaleListings triggers exactly ONE call on first fetch and emits Success',
+    () async {
+      fakeRepo.resultToReturn = [sampleListing];
 
-    final expectedStates = [
-      GetSaleListingsLoading(),
-      GetSaleListingsSuccess(
-        listings: [sampleListing],
-        hasMore: true,
-        isPaginationLoading: false,
-        selectedCategory: 'All',
-      ),
-    ];
+      final expectedStates = [
+        const GetSaleListingsLoading(),
+        GetSaleListingsSuccess(
+          listings: [sampleListing],
+          hasMore: true,
+          selectedCategory: 'All',
+        ),
+      ];
 
-    expectLater(cubit.stream, emitsInOrder(expectedStates));
+      final expectation = expectLater(
+        cubit.stream,
+        emitsInOrder(expectedStates),
+      );
 
-    await cubit.getSaleListings();
+      await cubit.getSaleListings();
+      await expectation;
 
-    expect(fakeRepo.callCount, equals(1));
-    expect(fakeRepo.lastPageNumber, equals(0));
-    expect(fakeRepo.lastPropertyType, equals('All'));
-  });
+      expect(fakeRepo.callCount, equals(1));
+      expect(fakeRepo.lastPageNumber, equals(0));
+      expect(fakeRepo.lastPropertyType, equals('All'));
+    },
+  );
 
-  test('filterByCategory makes exactly ONE API call with target propertyType', () async {
-    fakeRepo.resultToReturn = [sampleListing];
+  test(
+    'getSaleListings emits dedicated pagination loading and failure/success states without copyWith',
+    () async {
+      fakeRepo.resultToReturn = [sampleListing];
+      await cubit.getSaleListings();
 
-    await cubit.filterByCategory('Condo');
+      fakeRepo.nextResult = Left(ServerFailure(errMessage: 'Network error'));
+      final failureExpectation = expectLater(
+        cubit.stream,
+        emitsInOrder([
+          GetSaleListingsPaginationLoading(
+            listings: [sampleListing],
+            selectedCategory: 'All',
+          ),
+          GetSaleListingsPaginationFailure(
+            errMessage: 'Network error',
+            listings: [sampleListing],
+            hasMore: true,
+            selectedCategory: 'All',
+          ),
+        ]),
+      );
 
-    expect(fakeRepo.callCount, equals(1));
-    expect(fakeRepo.lastPageNumber, equals(0));
-    expect(fakeRepo.lastPropertyType, equals('Condo'));
-    expect(cubit.state is GetSaleListingsSuccess, isTrue);
+      await cubit.getSaleListings();
+      await failureExpectation;
 
-    final successState = cubit.state as GetSaleListingsSuccess;
-    expect(successState.selectedCategory, equals('Condo'));
-    expect(successState.listings.length, equals(1));
-  });
+      fakeRepo.nextResult = Right([secondListing]);
+      final retryExpectation = expectLater(
+        cubit.stream,
+        emitsInOrder([
+          GetSaleListingsPaginationLoading(
+            listings: [sampleListing],
+            selectedCategory: 'All',
+          ),
+          GetSaleListingsSuccess(
+            listings: [sampleListing, secondListing],
+            hasMore: true,
+            selectedCategory: 'All',
+          ),
+        ]),
+      );
 
-  test('repeated call while loading does not cause duplicate API invocation', () async {
-    fakeRepo.resultToReturn = [sampleListing];
+      await cubit.getSaleListings();
+      await retryExpectation;
 
-    // Trigger two calls concurrently
-    final future1 = cubit.getSaleListings();
-    final future2 = cubit.getSaleListings();
+      expect(fakeRepo.callCount, equals(3));
+      expect(fakeRepo.lastPageNumber, equals(1));
+    },
+  );
 
-    await Future.wait([future1, future2]);
+  test(
+    'filterByCategory makes exactly ONE API call with target propertyType',
+    () async {
+      fakeRepo.resultToReturn = [sampleListing];
 
-    // Should only be called once because isLoading guard is active
-    expect(fakeRepo.callCount, equals(1));
-  });
+      await cubit.filterByCategory('Condo');
+
+      expect(fakeRepo.callCount, equals(1));
+      expect(fakeRepo.lastPageNumber, equals(0));
+      expect(fakeRepo.lastPropertyType, equals('Condo'));
+      expect(cubit.state, isA<GetSaleListingsSuccess>());
+
+      final successState = cubit.state as GetSaleListingsSuccess;
+      expect(successState.selectedCategory, equals('Condo'));
+      expect(successState.listings.length, equals(1));
+    },
+  );
+
+  test(
+    'repeated call while loading does not cause duplicate API invocation',
+    () async {
+      fakeRepo.resultToReturn = [sampleListing];
+
+      // Trigger two calls concurrently
+      final future1 = cubit.getSaleListings();
+      final future2 = cubit.getSaleListings();
+
+      await Future.wait([future1, future2]);
+
+      // Should only be called once because isLoading guard is active
+      expect(fakeRepo.callCount, equals(1));
+    },
+  );
 }

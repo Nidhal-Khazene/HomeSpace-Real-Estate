@@ -1,49 +1,88 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 
-final class MortgageCalculatorState extends Equatable {
-  const MortgageCalculatorState({
-    this.homePrice = '',
-    this.downPayment = '',
-    this.loanTerm = '',
-    this.interestRate = '',
-    this.zipCode = '',
+@immutable
+sealed class MortgageCalculatorState extends Equatable {
+  const MortgageCalculatorState();
+
+  bool get isReadyToContinue => false;
+
+  @override
+  List<Object?> get props => [];
+}
+
+final class MortgageCalculatorInitial extends MortgageCalculatorState {
+  const MortgageCalculatorInitial();
+}
+
+final class MortgageCalculatorHomePriceUpdated extends MortgageCalculatorState {
+  const MortgageCalculatorHomePriceUpdated({
+    required this.homePrice,
+    required this.isReadyToContinue,
   });
 
   final String homePrice;
-  final String downPayment;
-  final String loanTerm;
-  final String interestRate;
-  final String zipCode;
-
-  bool get isReadyToContinue =>
-      homePrice.isNotEmpty &&
-      downPayment.isNotEmpty &&
-      loanTerm.isNotEmpty &&
-      interestRate.isNotEmpty &&
-      zipCode.isNotEmpty;
-
-  MortgageCalculatorState copyWith({
-    String? homePrice,
-    String? downPayment,
-    String? loanTerm,
-    String? interestRate,
-    String? zipCode,
-  }) {
-    return MortgageCalculatorState(
-      homePrice: homePrice ?? this.homePrice,
-      downPayment: downPayment ?? this.downPayment,
-      loanTerm: loanTerm ?? this.loanTerm,
-      interestRate: interestRate ?? this.interestRate,
-      zipCode: zipCode ?? this.zipCode,
-    );
-  }
+  @override
+  final bool isReadyToContinue;
 
   @override
-  List<Object> get props => [
-    homePrice,
-    downPayment,
-    loanTerm,
-    interestRate,
-    zipCode,
-  ];
+  List<Object?> get props => [homePrice, isReadyToContinue];
+}
+
+final class MortgageCalculatorDownPaymentUpdated
+    extends MortgageCalculatorState {
+  const MortgageCalculatorDownPaymentUpdated({
+    required this.downPayment,
+    required this.isReadyToContinue,
+  });
+
+  final String downPayment;
+  @override
+  final bool isReadyToContinue;
+
+  @override
+  List<Object?> get props => [downPayment, isReadyToContinue];
+}
+
+final class MortgageCalculatorLoanTermUpdated extends MortgageCalculatorState {
+  const MortgageCalculatorLoanTermUpdated({
+    required this.loanTerm,
+    required this.isReadyToContinue,
+  });
+
+  final String loanTerm;
+  @override
+  final bool isReadyToContinue;
+
+  @override
+  List<Object?> get props => [loanTerm, isReadyToContinue];
+}
+
+final class MortgageCalculatorInterestRateUpdated
+    extends MortgageCalculatorState {
+  const MortgageCalculatorInterestRateUpdated({
+    required this.interestRate,
+    required this.isReadyToContinue,
+  });
+
+  final String interestRate;
+  @override
+  final bool isReadyToContinue;
+
+  @override
+  List<Object?> get props => [interestRate, isReadyToContinue];
+}
+
+final class MortgageCalculatorZipCodeUpdated extends MortgageCalculatorState {
+  const MortgageCalculatorZipCodeUpdated({
+    required this.zipCode,
+    required this.isReadyToContinue,
+  });
+
+  final String zipCode;
+  @override
+  final bool isReadyToContinue;
+
+  @override
+  List<Object?> get props => [zipCode, isReadyToContinue];
 }

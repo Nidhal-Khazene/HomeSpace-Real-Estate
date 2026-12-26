@@ -55,6 +55,8 @@ class MortgageCalculatorFormViewBody extends StatelessWidget {
             ),
             SizedBox(height: 222.h),
             BlocBuilder<MortgageCalculatorCubit, MortgageCalculatorState>(
+              buildWhen: (previous, current) =>
+                  previous.isReadyToContinue != current.isReadyToContinue,
               builder: (context, state) {
                 final readyToContinue = state.isReadyToContinue;
                 return CustomButton(

@@ -77,6 +77,8 @@ class FinishSignUpViewBody extends StatelessWidget {
             ),
             SizedBox(height: 32.h),
             BlocBuilder<FinishSignUpCubit, FinishSignUpState>(
+              buildWhen: (previous, current) =>
+                  previous.isReadyToContinue != current.isReadyToContinue,
               builder: (context, state) {
                 final readyToContinue = state.isReadyToContinue;
                 return CustomButton(
