@@ -11,16 +11,15 @@ import 'package:home_space/features/home/domain/repos/home_repo.dart';
 import 'package:home_space/features/home/domain/use_cases/get_sale_listings_use_case.dart';
 import 'package:home_space/features/home/presentation/manager/get_sale_listings_cubit/get_sale_listings_cubit.dart';
 import 'package:home_space/features/home/presentation/views/widgets/home_main_section.dart';
-import 'package:home_space/features/search/data/data_sources/search_local_data_source.dart';
-import 'package:home_space/features/search/data/repos/search_repo_impl.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
+import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
+import 'package:home_space/features/search/domain/use_cases/save_recent_search_use_case.dart';
 import 'package:home_space/features/search/presentation/views/search_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/recent_search_item.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
 import 'package:home_space/shared/widgets/custom_search_bar.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeHomeRepo implements HomeRepo {
   @override
@@ -32,47 +31,68 @@ class _FakeHomeRepo implements HomeRepo {
   }
 }
 
-class _ToggleFailureSearchRepo implements SearchRepo {
-  bool shouldFail = true;
+class _InMemorySearchRepo implements SearchRepo {
+  bool shouldFail = false;
+  final List<RecentSearchEntity> items = [];
 
   @override
   Future<Either<Failures, List<RecentSearchEntity>>> getRecentSearches() async {
     if (shouldFail) {
       return Left(LocalFailure(errMessage: 'Could not read recent searches'));
     }
-    return const Right([
-      RecentSearchEntity(query: '4140 Parker Rd. Allentown, New Mexico 31134'),
-    ]);
+    return Right(List.unmodifiable(items));
+  }
+
+  @override
+  Future<Either<Failures, void>> saveRecentSearch(
+    RecentSearchEntity recentSearch,
+  ) async {
+    final normalized = recentSearch.query.trim();
+    if (normalized.isEmpty) return const Right(null);
+    items.removeWhere(
+      (item) => item.query.toLowerCase() == normalized.toLowerCase(),
+    );
+    items.insert(0, RecentSearchEntity(query: normalized));
+    return const Right(null);
+  }
+
+  @override
+  Future<Either<Failures, void>> deleteRecentSearch(
+    RecentSearchEntity recentSearch,
+  ) async {
+    items.removeWhere(
+      (item) =>
+          item.query.toLowerCase() == recentSearch.query.trim().toLowerCase(),
+    );
+    return const Right(null);
   }
 }
 
 void main() {
+  late _InMemorySearchRepo searchRepo;
+
   setUp(() async {
     await getIt.reset();
-    SharedPreferences.setMockInitialValues({});
+    searchRepo = _InMemorySearchRepo();
+    getIt.registerSingleton<SearchRepo>(searchRepo);
+    getIt.registerFactory<GetRecentSearchesUseCase>(
+      () => GetRecentSearchesUseCase(searchRepo: getIt.get<SearchRepo>()),
+    );
+    getIt.registerFactory<SaveRecentSearchUseCase>(
+      () => SaveRecentSearchUseCase(searchRepo: getIt.get<SearchRepo>()),
+    );
+    getIt.registerFactory<DeleteRecentSearchUseCase>(
+      () => DeleteRecentSearchUseCase(searchRepo: getIt.get<SearchRepo>()),
+    );
   });
 
   tearDown(() async {
     await getIt.reset();
   });
 
-  Future<void> registerDefaultSearchDependencies() async {
-    final prefs = await SharedPreferences.getInstance();
-    getIt.registerSingleton<SearchRepo>(
-      SearchRepoImpl(
-        searchLocalDataSource: SearchLocalDataSourceImpl(
-          sharedPreferences: prefs,
-        ),
-      ),
-    );
-    getIt.registerFactory<GetRecentSearchesUseCase>(
-      () => GetRecentSearchesUseCase(searchRepo: getIt.get<SearchRepo>()),
-    );
-  }
-
   for (final screenSize in [const Size(448, 997), const Size(375, 812)]) {
     testWidgets(
-      'SearchView renders Case 1 initial UI without overflow at $screenSize',
+      'SearchView renders Case 1 initial UI without default searches at $screenSize',
       (tester) async {
         tester.view.physicalSize = screenSize;
         tester.view.devicePixelRatio = 1.0;
@@ -80,8 +100,6 @@ void main() {
           tester.view.resetPhysicalSize();
           tester.view.resetDevicePixelRatio();
         });
-
-        await registerDefaultSearchDependencies();
 
         await tester.pumpWidget(
           ScreenUtilPlusInit(
@@ -101,22 +119,14 @@ void main() {
           find.text('Search Address, City Or Postal Code'),
           findsOneWidget,
         );
-        expect(find.text('Recent Searches'), findsOneWidget);
-        expect(find.byType(RecentSearchItem), findsNWidgets(5));
-        expect(
-          find.text('4140 Parker Rd. Allentown, New Mexico 31134'),
-          findsOneWidget,
-        );
-        expect(
-          find.text('8502 Preston Rd. Inglewood, Maine 98380'),
-          findsOneWidget,
-        );
+        expect(find.text('Recent Searches'), findsNothing);
+        expect(find.byType(RecentSearchItem), findsNothing);
       },
     );
   }
 
   testWidgets(
-    'tapping a recent search item fills the search bar text field',
+    'submitting search stores item, tapping fills input, and X button deletes it',
     (tester) async {
       tester.view.physicalSize = const Size(448, 997);
       tester.view.devicePixelRatio = 1.0;
@@ -124,8 +134,6 @@ void main() {
         tester.view.resetPhysicalSize();
         tester.view.resetDevicePixelRatio();
       });
-
-      await registerDefaultSearchDependencies();
 
       await tester.pumpWidget(
         ScreenUtilPlusInit(
@@ -139,12 +147,30 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      const targetAddress = '4140 Parker Rd. Allentown, New Mexico 31134';
-      await tester.tap(find.text(targetAddress));
+      await tester.enterText(find.byType(TextField), 'Austin, TX');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Recent Searches'), findsOneWidget);
+      expect(find.byType(RecentSearchItem), findsOneWidget);
+      expect(searchRepo.items.length, equals(1));
+      expect(searchRepo.items.first.query, equals('Austin, TX'));
+
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pump();
+
+      await tester.tap(find.text('Austin, TX'));
       await tester.pump();
 
       final textField = tester.widget<TextField>(find.byType(TextField));
-      expect(textField.controller?.text, equals(targetAddress));
+      expect(textField.controller?.text, equals('Austin, TX'));
+
+      await tester.tap(find.byType(IconButton));
+      await tester.pumpAndSettle();
+
+      expect(searchRepo.items, isEmpty);
+      expect(find.byType(RecentSearchItem), findsNothing);
+      expect(find.text('Recent Searches'), findsNothing);
     },
   );
 
@@ -158,7 +184,7 @@ void main() {
         tester.view.resetDevicePixelRatio();
       });
 
-      await registerDefaultSearchDependencies();
+      searchRepo.items.add(const RecentSearchEntity(query: 'Miami, FL'));
       final homeCubit = GetSaleListingsCubit(
         getSaleListingsUseCase: GetSaleListingsUseCase(
           homeRepo: _FakeHomeRepo(),
@@ -193,7 +219,7 @@ void main() {
 
       expect(find.byType(SearchView), findsOneWidget);
       expect(find.text('Recent Searches'), findsOneWidget);
-      expect(find.byType(RecentSearchItem), findsNWidgets(5));
+      expect(find.text('Miami, FL'), findsOneWidget);
 
       await tester.tap(find.byType(CustomGoBackButton));
       await tester.pumpAndSettle();
@@ -213,11 +239,7 @@ void main() {
         tester.view.resetDevicePixelRatio();
       });
 
-      final repo = _ToggleFailureSearchRepo();
-      getIt.registerSingleton<SearchRepo>(repo);
-      getIt.registerFactory<GetRecentSearchesUseCase>(
-        () => GetRecentSearchesUseCase(searchRepo: getIt.get<SearchRepo>()),
-      );
+      searchRepo.shouldFail = true;
 
       await tester.pumpWidget(
         ScreenUtilPlusInit(
@@ -234,7 +256,8 @@ void main() {
       expect(find.text('Could not read recent searches'), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
 
-      repo.shouldFail = false;
+      searchRepo.shouldFail = false;
+      searchRepo.items.add(const RecentSearchEntity(query: 'Austin, TX'));
       await tester.tap(find.text('Retry'));
       await tester.pumpAndSettle();
 

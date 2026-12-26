@@ -11,39 +11,63 @@ class RecentSearchItem extends StatelessWidget {
     super.key,
     required this.recentSearch,
     required this.onTap,
+    required this.onDelete,
   });
 
   final RecentSearchEntity recentSearch;
   final VoidCallback onTap;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8.r),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
-        child: Row(
-          children: [
-            SvgPicture.asset(
-              Assets.assetsImagesIconsLocationIcon,
-              width: 20.r,
-              height: 20.r,
-            ),
-            SizedBox(width: 12.w),
-            Expanded(
-              child: Text(
-                recentSearch.query,
-                style: AppTextStyles.regular12.copyWith(
-                  color: AppColors.kFontPrimaryColor,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+    return Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(8.r),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 12.h),
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    Assets.assetsImagesIconsLocationIcon,
+                    width: 20.r,
+                    height: 20.r,
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Text(
+                      recentSearch.query,
+                      style: AppTextStyles.regular12.copyWith(
+                        color: AppColors.kFontPrimaryColor,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
-      ),
+        SizedBox(width: 8.w),
+        IconButton(
+          onPressed: onDelete,
+          padding: EdgeInsets.all(4.r),
+          constraints: BoxConstraints(
+            minWidth: 32.r,
+            minHeight: 32.r,
+          ),
+          visualDensity: VisualDensity.compact,
+          tooltip: 'Delete recent search',
+          icon: SvgPicture.asset(
+            Assets.assetsImagesIconsSearchDeleteIcon,
+            width: 20.r,
+            height: 20.r,
+          ),
+        ),
+      ],
     );
   }
 }

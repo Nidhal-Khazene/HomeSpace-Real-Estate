@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:home_space/core/services/service_locator.dart';
+import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
+import 'package:home_space/features/search/domain/use_cases/save_recent_search_use_case.dart';
 import 'package:home_space/features/search/presentation/manager/search_cubit/search_cubit.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_view_body.dart';
 
@@ -17,6 +19,8 @@ class SearchView extends StatelessWidget {
         child: BlocProvider(
           create: (context) => SearchCubit(
             getRecentSearchesUseCase: getIt.get<GetRecentSearchesUseCase>(),
+            saveRecentSearchUseCase: getIt.get<SaveRecentSearchUseCase>(),
+            deleteRecentSearchUseCase: getIt.get<DeleteRecentSearchUseCase>(),
           )..loadRecentSearches(),
           child: const SearchViewBody(),
         ),

@@ -10,10 +10,12 @@ class RecentSearchesSection extends StatelessWidget {
     super.key,
     required this.recentSearches,
     required this.onRecentSearchTap,
+    required this.onRecentSearchDelete,
   });
 
   final List<RecentSearchEntity> recentSearches;
   final ValueChanged<RecentSearchEntity> onRecentSearchTap;
+  final ValueChanged<RecentSearchEntity> onRecentSearchDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +44,7 @@ class RecentSearchesSection extends StatelessWidget {
         return RecentSearchItem(
           recentSearch: item,
           onTap: () => onRecentSearchTap(item),
+          onDelete: () => onRecentSearchDelete(item),
         );
       },
     );

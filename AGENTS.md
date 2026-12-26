@@ -48,3 +48,7 @@ lib/
 ## UI & Responsiveness
 - Use `flutter_screenutil_plus: ^2.0.0` to guarantee responsive and adaptive UIs.
 - All text styles and colors must come from `lib/core/utils/` (avoid hardcoding colors or text styles directly in widgets).
+
+## Local Storage & Caching
+- Use **Hive** for caching and storing structured local data (such as entities).
+- Store all Hive box name constants in `lib/core/services/hive_boxes.dart`, and register adapters / open boxes in `lib/core/services/setup_hive.dart`.

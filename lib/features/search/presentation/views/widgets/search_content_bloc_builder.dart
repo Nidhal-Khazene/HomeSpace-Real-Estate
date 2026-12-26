@@ -11,9 +11,11 @@ class SearchContentBlocBuilder extends StatelessWidget {
   const SearchContentBlocBuilder({
     super.key,
     required this.onRecentSearchTap,
+    required this.onRecentSearchDelete,
   });
 
   final ValueChanged<RecentSearchEntity> onRecentSearchTap;
+  final ValueChanged<RecentSearchEntity> onRecentSearchDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +29,7 @@ class SearchContentBlocBuilder extends StatelessWidget {
             RecentSearchesSection(
               recentSearches: recentSearches,
               onRecentSearchTap: onRecentSearchTap,
+              onRecentSearchDelete: onRecentSearchDelete,
             ),
           SearchRecentSearchesFailure(:final errMessage) => SearchErrorView(
             errMessage: errMessage,

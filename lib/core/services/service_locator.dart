@@ -10,7 +10,9 @@ import 'package:home_space/features/home/domain/use_cases/get_sale_listings_use_
 import 'package:home_space/features/search/data/data_sources/search_local_data_source.dart';
 import 'package:home_space/features/search/data/repos/search_repo_impl.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
+import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
+import 'package:home_space/features/search/domain/use_cases/save_recent_search_use_case.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -36,5 +38,11 @@ void serviceLocator() {
   );
   getIt.registerFactory<GetRecentSearchesUseCase>(
     () => GetRecentSearchesUseCase(searchRepo: getIt.get<SearchRepo>()),
+  );
+  getIt.registerFactory<SaveRecentSearchUseCase>(
+    () => SaveRecentSearchUseCase(searchRepo: getIt.get<SearchRepo>()),
+  );
+  getIt.registerFactory<DeleteRecentSearchUseCase>(
+    () => DeleteRecentSearchUseCase(searchRepo: getIt.get<SearchRepo>()),
   );
 }

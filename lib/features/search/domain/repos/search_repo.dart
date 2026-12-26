@@ -4,4 +4,10 @@ import 'package:home_space/features/search/domain/entities/recent_search_entity.
 
 abstract class SearchRepo {
   Future<Either<Failures, List<RecentSearchEntity>>> getRecentSearches();
+  Future<Either<Failures, void>> saveRecentSearch(
+    RecentSearchEntity recentSearch,
+  );
+  Future<Either<Failures, void>> deleteRecentSearch(
+    RecentSearchEntity recentSearch,
+  );
 }

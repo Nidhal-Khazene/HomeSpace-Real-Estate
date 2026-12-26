@@ -12,8 +12,32 @@ class SearchRepoImpl implements SearchRepo {
   @override
   Future<Either<Failures, List<RecentSearchEntity>>> getRecentSearches() async {
     try {
-      final recentSearches = await searchLocalDataSource.getRecentSearches();
+      final recentSearches = searchLocalDataSource.getRecentSearches();
       return right(recentSearches);
+    } catch (e) {
+      return left(LocalFailure(errMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failures, void>> saveRecentSearch(
+    RecentSearchEntity recentSearch,
+  ) async {
+    try {
+      await searchLocalDataSource.saveRecentSearch(recentSearch);
+      return right(null);
+    } catch (e) {
+      return left(LocalFailure(errMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failures, void>> deleteRecentSearch(
+    RecentSearchEntity recentSearch,
+  ) async {
+    try {
+      await searchLocalDataSource.deleteRecentSearch(recentSearch);
+      return right(null);
     } catch (e) {
       return left(LocalFailure(errMessage: e.toString()));
     }

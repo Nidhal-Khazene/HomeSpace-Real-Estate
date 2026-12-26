@@ -1,31 +1,88 @@
-import 'package:home_space/features/search/data/models/recent_search_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hive/hive.dart';
+import 'package:home_space/core/services/hive_boxes.dart';
+import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
 
 abstract class SearchLocalDataSource {
-  Future<List<RecentSearchModel>> getRecentSearches();
+  List<RecentSearchEntity> getRecentSearches();
+  Future<void> saveRecentSearch(RecentSearchEntity recentSearch);
+  Future<void> deleteRecentSearch(RecentSearchEntity recentSearch);
 }
 
 class SearchLocalDataSourceImpl extends SearchLocalDataSource {
-  SearchLocalDataSourceImpl({SharedPreferences? sharedPreferences})
-    : _sharedPreferences = sharedPreferences;
+  SearchLocalDataSourceImpl({Box<RecentSearchEntity>? box}) : _box = box;
 
-  static const String _recentSearchesKey = 'recent_searches';
+  static const int _maxRecentSearches = 10;
 
-  static const List<String> _defaultRecentSearches = [
-    '4140 Parker Rd. Allentown, New Mexico 31134',
-    '3517 W. Gray St. Utica, Pennsylvania 57867',
-    '3891 Ranchview Dr. Richardson, California 62639',
-    '2464 Royal Ln. Mesa, New Jersey 45463',
-    '8502 Preston Rd. Inglewood, Maine 98380',
-  ];
+  final Box<RecentSearchEntity>? _box;
 
-  final SharedPreferences? _sharedPreferences;
+  Box<RecentSearchEntity> get _recentSearchesBox =>
+      _box ?? Hive.box<RecentSearchEntity>(HiveBoxes.kRecentSearches);
 
   @override
-  Future<List<RecentSearchModel>> getRecentSearches() async {
-    final prefs = _sharedPreferences ?? await SharedPreferences.getInstance();
-    final savedQueries = prefs.getStringList(_recentSearchesKey);
-    final queries = savedQueries ?? _defaultRecentSearches;
-    return queries.map(RecentSearchModel.fromString).toList();
+  List<RecentSearchEntity> getRecentSearches() {
+    final items = _recentSearchesBox.values.toList();
+    items.sort((a, b) {
+      final aTime = a.searchedAt;
+      final bTime = b.searchedAt;
+      if (aTime == null && bTime == null) return 0;
+      if (aTime == null) return 1;
+      if (bTime == null) return -1;
+      return bTime.compareTo(aTime);
+    });
+    return items;
+  }
+
+  @override
+  Future<void> saveRecentSearch(RecentSearchEntity recentSearch) async {
+    final normalizedQuery = recentSearch.query.trim();
+    if (normalizedQuery.isEmpty) return;
+
+    final box = _recentSearchesBox;
+    await _deleteMatchingEntries(box, normalizedQuery);
+
+    await box.add(
+      RecentSearchEntity(
+        query: normalizedQuery,
+        searchedAt: recentSearch.searchedAt ?? DateTime.now(),
+      ),
+    );
+
+    if (box.length > _maxRecentSearches) {
+      final entries = box.toMap().entries.toList()
+        ..sort((a, b) {
+          final aTime =
+              a.value.searchedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+          final bTime =
+              b.value.searchedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+          return aTime.compareTo(bTime);
+        });
+      final overflowCount = box.length - _maxRecentSearches;
+      final oldestKeys = entries.take(overflowCount).map((e) => e.key);
+      await box.deleteAll(oldestKeys);
+    }
+  }
+
+  @override
+  Future<void> deleteRecentSearch(RecentSearchEntity recentSearch) async {
+    final normalizedQuery = recentSearch.query.trim();
+    if (normalizedQuery.isEmpty) return;
+
+    await _deleteMatchingEntries(_recentSearchesBox, normalizedQuery);
+  }
+
+  Future<void> _deleteMatchingEntries(
+    Box<RecentSearchEntity> box,
+    String normalizedQuery,
+  ) async {
+    final targetLower = normalizedQuery.toLowerCase();
+    final matchingKeys = <dynamic>[];
+    for (final entry in box.toMap().entries) {
+      if (entry.value.query.trim().toLowerCase() == targetLower) {
+        matchingKeys.add(entry.key);
+      }
+    }
+    if (matchingKeys.isNotEmpty) {
+      await box.deleteAll(matchingKeys);
+    }
   }
 }
