@@ -34,8 +34,6 @@ class CustomGoBackButton extends StatelessWidget {
               widget ??
               SvgPicture.asset(
                 Assets.assetsImagesIconsArrowBack,
-                width: 20.r,
-                height: 20.r,
                 colorFilter: const ColorFilter.mode(
                   AppColors.kFontPrimaryColor,
                   BlendMode.srcIn,
