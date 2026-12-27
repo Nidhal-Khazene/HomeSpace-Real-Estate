@@ -5,15 +5,27 @@ import 'package:home_space/shared/functions/get_dummy_listing_images.dart';
 import 'package:home_space/shared/functions/get_dummy_sale_listings.dart';
 import 'listing_card.dart';
 
-class SaleListingsListView extends StatelessWidget {
+class SaleListingsListView extends StatefulWidget {
   const SaleListingsListView({super.key, this.saleListings});
 
   final List<SaleListingsEntity>? saleListings;
 
   @override
+  State<SaleListingsListView> createState() => _SaleListingsListViewState();
+}
+
+class _SaleListingsListViewState extends State<SaleListingsListView> {
+  late final List<String> _listingImages;
+
+  @override
+  void initState() {
+    super.initState();
+    _listingImages = getDummyListingImages();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final listings = saleListings ?? getDummySaleListings();
-    final listingImages = getDummyListingImages();
+    final listings = widget.saleListings ?? getDummySaleListings();
 
     return ListView.builder(
       shrinkWrap: true,
@@ -22,7 +34,7 @@ class SaleListingsListView extends StatelessWidget {
       itemCount: listings.length,
       itemBuilder: (context, index) {
         final listing = listings[index];
-        final image = listingImages[index % listingImages.length];
+        final image = _listingImages[index % _listingImages.length];
         return Padding(
           padding: EdgeInsets.only(bottom: 8.h),
           child: ListingCard(image: image, saleListingsEntity: listing),

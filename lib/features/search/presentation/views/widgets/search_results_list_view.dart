@@ -25,11 +25,13 @@ class SearchResultsListView extends StatefulWidget {
 
 class _SearchResultsListViewState extends State<SearchResultsListView> {
   late final ScrollController _scrollController;
+  late final List<String> _listingImages;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController()..addListener(_onScroll);
+    _listingImages = getDummyListingImages();
   }
 
   @override
@@ -51,7 +53,6 @@ class _SearchResultsListViewState extends State<SearchResultsListView> {
 
   @override
   Widget build(BuildContext context) {
-    final listingImages = getDummyListingImages();
     final itemCount =
         widget.listings.length + (widget.isPaginationLoading ? 1 : 0);
 
@@ -69,7 +70,7 @@ class _SearchResultsListViewState extends State<SearchResultsListView> {
           }
 
           final listing = widget.listings[index];
-          final image = listingImages[index % listingImages.length];
+          final image = _listingImages[index % _listingImages.length];
 
           return Padding(
             padding: EdgeInsets.only(bottom: 16.h),

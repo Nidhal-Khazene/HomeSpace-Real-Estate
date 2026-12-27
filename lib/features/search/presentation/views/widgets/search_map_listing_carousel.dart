@@ -5,7 +5,7 @@ import 'package:home_space/features/search/presentation/views/widgets/search_map
 import 'package:home_space/shared/constants.dart';
 import 'package:home_space/shared/functions/get_dummy_listing_images.dart';
 
-class SearchMapListingCarousel extends StatelessWidget {
+class SearchMapListingCarousel extends StatefulWidget {
   const SearchMapListingCarousel({
     super.key,
     required this.listings,
@@ -20,19 +20,31 @@ class SearchMapListingCarousel extends StatelessWidget {
   final ValueChanged<int> onPageChanged;
 
   @override
-  Widget build(BuildContext context) {
-    final listingImages = getDummyListingImages();
+  State<SearchMapListingCarousel> createState() =>
+      _SearchMapListingCarouselState();
+}
 
+class _SearchMapListingCarouselState extends State<SearchMapListingCarousel> {
+  late final List<String> _listingImages;
+
+  @override
+  void initState() {
+    super.initState();
+    _listingImages = getDummyListingImages();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return SizedBox(
       height: 116.h,
       child: PageView.builder(
-        controller: pageController,
+        controller: widget.pageController,
         padEnds: false,
-        itemCount: listings.length,
-        onPageChanged: onPageChanged,
+        itemCount: widget.listings.length,
+        onPageChanged: widget.onPageChanged,
         itemBuilder: (context, index) {
-          final listing = listings[index];
-          final image = listingImages[index % listingImages.length];
+          final listing = widget.listings[index];
+          final image = _listingImages[index % _listingImages.length];
 
           return Padding(
             padding: EdgeInsets.only(
@@ -42,7 +54,7 @@ class SearchMapListingCarousel extends StatelessWidget {
             child: SearchMapListingCard(
               image: image,
               saleListingsEntity: listing,
-              isSelected: index == selectedIndex,
+              isSelected: index == widget.selectedIndex,
             ),
           );
         },

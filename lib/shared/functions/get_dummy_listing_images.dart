@@ -1,7 +1,9 @@
+import 'dart:math';
+
 import 'package:home_space/core/utils/assets.dart';
 
-List<String> getDummyListingImages() {
-  return [
+List<String> getDummyListingImages({Random? random}) {
+  final images = [
     Assets.assetsImagesListingBackgroundImage1,
     Assets.assetsImagesListingBackgroundImage2,
     Assets.assetsImagesListingBackgroundImage3,
@@ -17,4 +19,6 @@ List<String> getDummyListingImages() {
     Assets.assetsImagesListingBackgroundImage13,
     Assets.assetsImagesListingBackgroundImage14,
   ];
+  images.shuffle(random);
+  return images;
 }
