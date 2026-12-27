@@ -7,7 +7,9 @@
 
 ## Code Quality & Engineering Standards
 - Act as a **Flutter expert** and strictly follow **Clean Code** and **SOLID** principles.
-- Write reusable code and shared widgets (e.g., inside `lib/shared/widgets`).
+- Always check and reuse existing shared widgets and code located in `lib/shared` (including `lib/shared/widgets`, `lib/shared/functions`, `lib/shared/models`, etc.) before creating new ones.
+- When an existing shared widget or utility in `lib/shared` can serve additional places or use cases, make convenient, backward-compatible adjustments (e.g., adding optional parameters or generalizing behavior) so it can be reused instead of duplicating code.
+- Place any newly created reusable code and shared widgets inside `lib/shared`.
 - Each single widget must have its own separate file.
 - Each main view in a feature screen (e.g., `views/home_view.dart`) must have a separate body widget file inside `views/widgets/` (e.g., `views/widgets/home_view_body.dart`).
 
