@@ -22,11 +22,11 @@ class SearchMapFloatingButton extends StatelessWidget {
           onTap: onTap,
           customBorder: const CircleBorder(),
           child: SizedBox(
-            width: 56.r,
-            height: 56.r,
+            width: 64.r,
+            height: 64.r,
             child: Center(
               child: Icon(
-                Iconsax.map_1_copy,
+                Iconsax.map_copy,
                 color: AppColors.kWhiteColor,
                 size: 24.r,
               ),
