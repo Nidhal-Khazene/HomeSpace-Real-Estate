@@ -4,15 +4,22 @@ import 'package:home_space/core/utils/app_colors.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 class SearchMapFloatingButton extends StatelessWidget {
-  const SearchMapFloatingButton({super.key, this.onTap});
+  const SearchMapFloatingButton({
+    super.key,
+    this.onTap,
+    this.icon = Iconsax.map_copy,
+    this.semanticsLabel = 'Show search results on map',
+  });
 
   final VoidCallback? onTap;
+  final IconData icon;
+  final String semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Show search results on map',
+      label: semanticsLabel,
       child: Material(
         color: AppColors.kMediumPrimaryColor,
         shape: const CircleBorder(),
@@ -26,7 +33,7 @@ class SearchMapFloatingButton extends StatelessWidget {
             height: 64.r,
             child: Center(
               child: Icon(
-                Iconsax.map_copy,
+                icon,
                 color: AppColors.kWhiteColor,
                 size: 24.r,
               ),

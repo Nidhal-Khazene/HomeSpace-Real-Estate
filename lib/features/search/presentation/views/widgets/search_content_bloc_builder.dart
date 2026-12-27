@@ -11,6 +11,7 @@ import 'package:home_space/features/search/presentation/views/widgets/search_no_
 import 'package:home_space/features/search/presentation/views/widgets/search_results_header.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_results_loading_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_results_section.dart';
+import 'package:home_space/shared/constants.dart';
 import 'package:home_space/shared/functions/show_failure_snack_bar.dart';
 
 class SearchContentBlocBuilder extends StatelessWidget {
@@ -67,6 +68,13 @@ class SearchContentBlocBuilder extends StatelessWidget {
     return state.runtimeType;
   }
 
+  Widget _withHorizontalPadding(Widget child) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: kHorizontalPadding.w),
+      child: child,
+    );
+  }
+
   Widget _buildContent(BuildContext context, SearchState state) {
     final cubit = context.read<SearchCubit>();
 
@@ -75,16 +83,22 @@ class SearchContentBlocBuilder extends StatelessWidget {
         child: CircularProgressIndicator(color: AppColors.kPrimaryColor),
       ),
       SearchRecentSearchesLoaded(:final recentSearches) =>
-        RecentSearchesSection(
-          recentSearches: recentSearches,
-          onRecentSearchTap: onRecentSearchTap,
-          onRecentSearchDelete: onRecentSearchDelete,
+        _withHorizontalPadding(
+          RecentSearchesSection(
+            recentSearches: recentSearches,
+            onRecentSearchTap: onRecentSearchTap,
+            onRecentSearchDelete: onRecentSearchDelete,
+          ),
         ),
-      SearchRecentSearchesFailure(:final errMessage) => SearchErrorView(
-        errMessage: errMessage,
-        onRetry: cubit.loadRecentSearches,
+      SearchRecentSearchesFailure(:final errMessage) => _withHorizontalPadding(
+        SearchErrorView(
+          errMessage: errMessage,
+          onRetry: cubit.loadRecentSearches,
+        ),
       ),
-      SearchResultsLoading() => const SearchResultsLoadingView(),
+      SearchResultsLoading() => _withHorizontalPadding(
+        const SearchResultsLoadingView(),
+      ),
       SearchResultsSuccess(:final listings, :final totalCount) =>
         SearchResultsSection(
           listings: listings,
@@ -94,19 +108,21 @@ class SearchContentBlocBuilder extends StatelessWidget {
           onFiltersTap: onFiltersTap,
           onMapTap: onMapTap,
         ),
-      SearchNoResultFound() => cubit.activeFilters.hasActiveFilters
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SearchResultsHeader(
-                  totalCount: 0,
-                  onFiltersTap: onFiltersTap,
-                ),
-                SizedBox(height: 16.h),
-                const Expanded(child: SearchNoResultFoundView()),
-              ],
-            )
-          : const SearchNoResultFoundView(),
+      SearchNoResultFound() => _withHorizontalPadding(
+        cubit.activeFilters.hasActiveFilters
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SearchResultsHeader(
+                    totalCount: 0,
+                    onFiltersTap: onFiltersTap,
+                  ),
+                  SizedBox(height: 16.h),
+                  const Expanded(child: SearchNoResultFoundView()),
+                ],
+              )
+            : const SearchNoResultFoundView(),
+      ),
       SearchResultsPaginationLoading(:final listings, :final totalCount) =>
         SearchResultsSection(
           listings: listings,
@@ -126,9 +142,11 @@ class SearchContentBlocBuilder extends StatelessWidget {
           onFiltersTap: onFiltersTap,
           onMapTap: onMapTap,
         ),
-      SearchResultsFailure(:final errMessage) => SearchErrorView(
-        errMessage: errMessage,
-        onRetry: cubit.retrySearch,
+      SearchResultsFailure(:final errMessage) => _withHorizontalPadding(
+        SearchErrorView(
+          errMessage: errMessage,
+          onRetry: cubit.retrySearch,
+        ),
       ),
     };
   }

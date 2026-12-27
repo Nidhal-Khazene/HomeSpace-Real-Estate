@@ -22,6 +22,10 @@ class SaleListingsEntity {
   final int lotSize;
   @HiveField(8)
   final String city;
+  @HiveField(9)
+  final double? latitude;
+  @HiveField(10)
+  final double? longitude;
 
   SaleListingsEntity({
     required this.price,
@@ -33,5 +37,7 @@ class SaleListingsEntity {
     required this.squareFootage,
     required this.lotSize,
     required this.city,
+    this.latitude,
+    this.longitude,
   });
 }

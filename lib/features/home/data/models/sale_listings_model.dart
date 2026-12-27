@@ -13,8 +13,6 @@ class SaleListingsModel extends SaleListingsEntity {
   final String? zipCode;
   final String? county;
   final String? countyFips;
-  final double? latitude;
-  final double? longitude;
   final int? yearBuilt;
   final Hoa? hoa;
   final String? status;
@@ -41,8 +39,8 @@ class SaleListingsModel extends SaleListingsEntity {
     this.zipCode,
     this.county,
     this.countyFips,
-    this.latitude,
-    this.longitude,
+    super.latitude,
+    super.longitude,
     required super.propertyType,
     required super.bedrooms,
     required super.bathrooms,

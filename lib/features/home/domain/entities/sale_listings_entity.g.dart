@@ -26,13 +26,15 @@ class SaleListingsEntityAdapter extends TypeAdapter<SaleListingsEntity> {
       squareFootage: fields[6] as int,
       lotSize: fields[7] as int,
       city: fields[8] as String,
+      latitude: fields[9] as double?,
+      longitude: fields[10] as double?,
     );
   }
 
   @override
   void write(BinaryWriter writer, SaleListingsEntity obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(11)
       ..writeByte(0)
       ..write(obj.price)
       ..writeByte(1)
@@ -50,7 +52,11 @@ class SaleListingsEntityAdapter extends TypeAdapter<SaleListingsEntity> {
       ..writeByte(7)
       ..write(obj.lotSize)
       ..writeByte(8)
-      ..write(obj.city);
+      ..write(obj.city)
+      ..writeByte(9)
+      ..write(obj.latitude)
+      ..writeByte(10)
+      ..write(obj.longitude);
   }
 
   @override
