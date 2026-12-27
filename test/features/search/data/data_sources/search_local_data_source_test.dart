@@ -11,6 +11,7 @@ import 'package:home_space/features/search/data/data_sources/search_local_data_s
 import 'package:home_space/features/search/data/data_sources/search_remote_data_source.dart';
 import 'package:home_space/features/search/data/repos/search_repo_impl.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 
 class _ThrowingSearchLocalDataSource extends SearchLocalDataSource {
@@ -30,7 +31,10 @@ class _ThrowingSearchLocalDataSource extends SearchLocalDataSource {
   }
 
   @override
-  List<SaleListingsEntity> searchCachedListings({required String query}) {
+  List<SaleListingsEntity> searchCachedListings({
+    required String query,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
+  }) {
     return [];
   }
 }
@@ -43,6 +47,7 @@ class _FakeSearchRemoteDataSource extends SearchRemoteDataSource {
   Future<SearchListingsResultEntity> searchSaleListings({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   }) async {
     if (nextError != null) {
       throw nextError!;

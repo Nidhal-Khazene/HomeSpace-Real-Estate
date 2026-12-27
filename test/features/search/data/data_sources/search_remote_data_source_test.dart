@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:home_space/core/services/api_service.dart';
 import 'package:home_space/features/search/data/data_sources/search_remote_data_source.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 
 class _RecordingSearchAdapter implements HttpClientAdapter {
   RequestOptions? lastOptions;
@@ -146,5 +147,44 @@ void main() {
       addressParams['address'],
       equals('4517 Washington Ave, Manchester, KY 39495'),
     );
+  });
+
+  test('buildQueryParameters applies SearchFiltersEntity parameters', () {
+    final params = remoteDataSource.buildQueryParameters(
+      query: 'Austin, TX',
+      filters: const SearchFiltersEntity(
+        propertyType: 'Apartment',
+        propertyStatus: 'Inactive',
+        minPrice: 200000,
+        maxPrice: 500000,
+        minSquareFootage: 1000,
+        maxSquareFootage: 2500,
+        bedrooms: 3,
+        bathrooms: 2,
+      ),
+    );
+
+    expect(params['city'], equals('Austin'));
+    expect(params['state'], equals('TX'));
+    expect(params['propertyType'], equals('Apartment'));
+    expect(params['status'], equals('Inactive'));
+    expect(params['price'], equals('200000:500000'));
+    expect(params['squareFootage'], equals('1000:2500'));
+    expect(params['bedrooms'], equals(3));
+    expect(params['bathrooms'], equals(2));
+
+    final partialRangeParams = remoteDataSource.buildQueryParameters(
+      query: 'Austin, TX',
+      filters: const SearchFiltersEntity(
+        minPrice: 150000,
+        maxSquareFootage: 1800,
+      ),
+    );
+    expect(partialRangeParams.containsKey('propertyType'), isFalse);
+    expect(partialRangeParams['status'], equals('Active'));
+    expect(partialRangeParams['price'], equals('150000:*'));
+    expect(partialRangeParams['squareFootage'], equals('*:1800'));
+    expect(partialRangeParams.containsKey('bedrooms'), isFalse);
+    expect(partialRangeParams.containsKey('bathrooms'), isFalse);
   });
 }

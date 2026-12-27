@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:home_space/core/utils/app_colors.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
 import 'package:home_space/features/search/presentation/manager/search_cubit/search_cubit.dart';
@@ -7,6 +8,7 @@ import 'package:home_space/features/search/presentation/manager/search_cubit/sea
 import 'package:home_space/features/search/presentation/views/widgets/recent_searches_section.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_error_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_no_result_found_view.dart';
+import 'package:home_space/features/search/presentation/views/widgets/search_results_header.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_results_loading_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_results_section.dart';
 import 'package:home_space/shared/functions/show_failure_snack_bar.dart';
@@ -92,7 +94,19 @@ class SearchContentBlocBuilder extends StatelessWidget {
           onFiltersTap: onFiltersTap,
           onMapTap: onMapTap,
         ),
-      SearchNoResultFound() => const SearchNoResultFoundView(),
+      SearchNoResultFound() => cubit.activeFilters.hasActiveFilters
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SearchResultsHeader(
+                  totalCount: 0,
+                  onFiltersTap: onFiltersTap,
+                ),
+                SizedBox(height: 16.h),
+                const Expanded(child: SearchNoResultFoundView()),
+              ],
+            )
+          : const SearchNoResultFoundView(),
       SearchResultsPaginationLoading(:final listings, :final totalCount) =>
         SearchResultsSection(
           listings: listings,

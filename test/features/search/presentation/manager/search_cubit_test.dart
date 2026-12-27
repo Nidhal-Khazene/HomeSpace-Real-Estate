@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:home_space/core/errors/failures.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
 import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
@@ -19,6 +20,7 @@ class FakeSearchRepo implements SearchRepo {
   int searchCallCount = 0;
   String? lastSearchQuery;
   int? lastSearchPage;
+  SearchFiltersEntity? lastSearchFilters;
   Either<Failures, List<RecentSearchEntity>>? nextGetResult;
   Either<Failures, void>? nextSaveResult;
   Either<Failures, void>? nextDeleteResult;
@@ -66,10 +68,12 @@ class FakeSearchRepo implements SearchRepo {
   Future<Either<Failures, SearchListingsResultEntity>> searchSaleListings({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   }) async {
     searchCallCount++;
     lastSearchQuery = query;
     lastSearchPage = pageNumber;
+    lastSearchFilters = filters;
     if (pagedSearchResults.containsKey(pageNumber)) {
       return pagedSearchResults[pageNumber]!;
     }

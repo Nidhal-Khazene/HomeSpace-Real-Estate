@@ -14,6 +14,7 @@ import 'package:home_space/features/home/presentation/views/listing_card_details
 import 'package:home_space/features/home/presentation/views/widgets/home_main_section.dart';
 import 'package:home_space/features/home/presentation/views/widgets/listing_card.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
 import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
@@ -80,11 +81,15 @@ class _InMemorySearchRepo implements SearchRepo {
     return const Right(null);
   }
 
+  SearchFiltersEntity lastFilters = SearchFiltersEntity.empty;
+
   @override
   Future<Either<Failures, SearchListingsResultEntity>> searchSaleListings({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   }) async {
+    lastFilters = filters;
     if (shouldFailSearch) {
       return Left(ServerFailure(errMessage: 'Failed to fetch search results'));
     }

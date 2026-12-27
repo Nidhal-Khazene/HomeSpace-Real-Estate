@@ -2,6 +2,7 @@ import 'package:home_space/core/services/api_service.dart';
 import 'package:home_space/core/services/backend_breakpoint.dart';
 import 'package:home_space/features/home/data/models/sale_listings_model.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 import 'package:home_space/shared/constants.dart';
 
@@ -9,6 +10,7 @@ abstract class SearchRemoteDataSource {
   Future<SearchListingsResultEntity> searchSaleListings({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   });
 }
 
@@ -79,10 +81,12 @@ class SearchRemoteDataSourceImpl extends SearchRemoteDataSource {
   Future<SearchListingsResultEntity> searchSaleListings({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   }) async {
     final queryParameters = buildQueryParameters(
       query: query,
       pageNumber: pageNumber,
+      filters: filters,
     );
 
     final response = await apiService.getResponse(
@@ -105,14 +109,22 @@ class SearchRemoteDataSourceImpl extends SearchRemoteDataSource {
   Map<String, dynamic> buildQueryParameters({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   }) {
     final normalized = query.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final status =
+        (filters.propertyStatus != null &&
+            filters.propertyStatus!.trim().isNotEmpty)
+        ? filters.propertyStatus!.trim()
+        : 'Active';
     final Map<String, dynamic> params = {
-      'status': 'Active',
+      'status': status,
       'limit': kApiPaginationLimit,
       'offset': pageNumber * kApiPaginationLimit,
       'includeTotalCount': true,
     };
+
+    _applyFilterParameters(params, filters);
 
     if (normalized.isEmpty) {
       return params;
@@ -193,6 +205,50 @@ class SearchRemoteDataSourceImpl extends SearchRemoteDataSource {
 
     params['city'] = _toTitleCase(normalized);
     return params;
+  }
+
+  void _applyFilterParameters(
+    Map<String, dynamic> params,
+    SearchFiltersEntity filters,
+  ) {
+    final propertyType = filters.propertyType.trim();
+    if (propertyType.isNotEmpty &&
+        propertyType.toLowerCase() !=
+            SearchFiltersEntity.defaultPropertyType.toLowerCase()) {
+      params['propertyType'] = propertyType;
+    }
+
+    final priceRange = _buildRangeParam(filters.minPrice, filters.maxPrice);
+    if (priceRange != null) {
+      params['price'] = priceRange;
+    }
+
+    final sqFtRange = _buildRangeParam(
+      filters.minSquareFootage,
+      filters.maxSquareFootage,
+    );
+    if (sqFtRange != null) {
+      params['squareFootage'] = sqFtRange;
+    }
+
+    if (filters.bedrooms > 0) {
+      params['bedrooms'] = filters.bedrooms;
+    }
+
+    if (filters.bathrooms > 0) {
+      params['bathrooms'] = filters.bathrooms;
+    }
+  }
+
+  String? _buildRangeParam(int? min, int? max) {
+    if (min == null && max == null) return null;
+    if (min != null && max != null) {
+      final low = min <= max ? min : max;
+      final high = min <= max ? max : min;
+      return '$low:$high';
+    }
+    if (min != null) return '$min:*';
+    return '*:$max';
   }
 
   ({String state, String? zipCode})? _parseStateAndZip(String input) {

@@ -7,8 +7,8 @@ import 'package:home_space/core/utils/app_colors.dart';
 import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_cubit.dart';
 import 'package:home_space/features/on_boarding/presentation/manager/on_boarding_cubit/on_boarding_state.dart';
-import 'package:home_space/features/on_boarding/presentation/views/widgets/counter_selector_row.dart';
-import 'package:home_space/features/on_boarding/presentation/views/widgets/custom_property_type_container.dart';
+import 'package:home_space/shared/widgets/counter_selector_row.dart';
+import 'package:home_space/shared/widgets/custom_property_type_container.dart';
 
 class WhatIsYourBuildingPreferenceView extends StatelessWidget {
   const WhatIsYourBuildingPreferenceView({super.key});

@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:home_space/core/errors/failures.dart';
 import 'package:home_space/features/home/domain/entities/sale_listings_entity.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/domain/use_cases/delete_recent_search_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/get_recent_searches_use_case.dart';
 import 'package:home_space/features/search/domain/use_cases/save_recent_search_use_case.dart';
@@ -24,6 +25,7 @@ class SearchCubit extends Cubit<SearchState> {
 
   List<RecentSearchEntity> _recentSearches = [];
   final List<SaleListingsEntity> _searchListings = [];
+  SearchFiltersEntity _activeFilters = SearchFiltersEntity.empty;
   String _currentQuery = '';
   int _pageNumber = 0;
   int _totalCount = 0;
@@ -36,6 +38,7 @@ class SearchCubit extends Cubit<SearchState> {
       List.unmodifiable(_recentSearches);
   List<SaleListingsEntity> get searchListings =>
       List.unmodifiable(_searchListings);
+  SearchFiltersEntity get activeFilters => _activeFilters;
   String get currentQuery => _currentQuery;
   int get totalCount => _totalCount;
   bool get isLoadingMore => _isLoadingMore;
@@ -127,7 +130,11 @@ class SearchCubit extends Cubit<SearchState> {
     );
 
     final result = await searchListingsUseCase.call(
-      SearchListingsParams(query: query, pageNumber: _pageNumber),
+      SearchListingsParams(
+        query: query,
+        pageNumber: _pageNumber,
+        filters: _activeFilters,
+      ),
     );
 
     if (isClosed || requestId != _searchRequestId) return;
@@ -172,6 +179,22 @@ class SearchCubit extends Cubit<SearchState> {
         );
       },
     );
+  }
+
+  Future<void> applyFilters(SearchFiltersEntity filters) async {
+    _activeFilters = filters;
+    if (_currentQuery.isEmpty) return;
+
+    final query = _currentQuery;
+    final requestId = ++_searchRequestId;
+    _resetSearchPagination(query: query);
+    emit(SearchResultsLoading(query: query));
+
+    await _fetchFirstPage(query: query, requestId: requestId);
+  }
+
+  Future<void> clearFilters() async {
+    await applyFilters(SearchFiltersEntity.empty);
   }
 
   void clearSearch() {
@@ -226,7 +249,11 @@ class SearchCubit extends Cubit<SearchState> {
   }) async {
     _isSearching = true;
     final result = await searchListingsUseCase.call(
-      SearchListingsParams(query: query, pageNumber: 0),
+      SearchListingsParams(
+        query: query,
+        pageNumber: 0,
+        filters: _activeFilters,
+      ),
     );
 
     if (isClosed || requestId != _searchRequestId) return;

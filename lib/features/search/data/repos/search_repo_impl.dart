@@ -4,6 +4,7 @@ import 'package:home_space/core/errors/failures.dart';
 import 'package:home_space/features/search/data/data_sources/search_local_data_source.dart';
 import 'package:home_space/features/search/data/data_sources/search_remote_data_source.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/domain/entities/search_listings_result_entity.dart';
 import 'package:home_space/features/search/domain/repos/search_repo.dart';
 
@@ -54,17 +55,20 @@ class SearchRepoImpl implements SearchRepo {
   Future<Either<Failures, SearchListingsResultEntity>> searchSaleListings({
     required String query,
     int pageNumber = 0,
+    SearchFiltersEntity filters = SearchFiltersEntity.empty,
   }) async {
     try {
       final result = await searchRemoteDataSource.searchSaleListings(
         query: query,
         pageNumber: pageNumber,
+        filters: filters,
       );
       return right(result);
     } catch (e) {
       if (pageNumber == 0) {
         final cachedListings = searchLocalDataSource.searchCachedListings(
           query: query,
+          filters: filters,
         );
         if (cachedListings.isNotEmpty) {
           return right(

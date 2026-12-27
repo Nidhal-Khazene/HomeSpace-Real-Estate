@@ -4,7 +4,9 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:home_space/core/utils/assets.dart';
 import 'package:home_space/features/search/domain/entities/recent_search_entity.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
 import 'package:home_space/features/search/presentation/manager/search_cubit/search_cubit.dart';
+import 'package:home_space/features/search/presentation/views/search_filters_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_content_bloc_builder.dart';
 import 'package:home_space/shared/constants.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
@@ -66,6 +68,20 @@ class _SearchViewBodyState extends State<SearchViewBody> {
     context.read<SearchCubit>().deleteRecentSearch(recentSearch);
   }
 
+  Future<void> _handleFiltersTap() async {
+    FocusScope.of(context).unfocus();
+    final cubit = context.read<SearchCubit>();
+    final result = await Navigator.pushNamed(
+      context,
+      SearchFiltersView.routeName,
+      arguments: cubit.activeFilters,
+    );
+    if (!mounted) return;
+    if (result is SearchFiltersEntity) {
+      await cubit.applyFilters(result);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -108,6 +124,7 @@ class _SearchViewBodyState extends State<SearchViewBody> {
             child: SearchContentBlocBuilder(
               onRecentSearchTap: _handleRecentSearchTap,
               onRecentSearchDelete: _handleRecentSearchDelete,
+              onFiltersTap: _handleFiltersTap,
             ),
           ),
         ],

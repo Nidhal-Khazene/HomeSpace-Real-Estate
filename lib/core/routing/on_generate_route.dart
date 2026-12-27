@@ -22,6 +22,8 @@ import 'package:home_space/features/home/presentation/views/send_enquiry_view.da
 import 'package:home_space/features/home/presentation/views/share_listing_view.dart';
 import 'package:home_space/features/on_boarding/presentation/views/on_boarding_page_view.dart';
 import 'package:home_space/features/on_boarding/presentation/views/on_boarding_view.dart';
+import 'package:home_space/features/search/domain/entities/search_filters_entity.dart';
+import 'package:home_space/features/search/presentation/views/search_filters_view.dart';
 import 'package:home_space/features/search/presentation/views/search_view.dart';
 import 'package:home_space/features/settings/presentation/views/contact_support_view.dart';
 import 'package:home_space/features/settings/presentation/views/edit_profile_view.dart';
@@ -65,6 +67,14 @@ Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
       return MaterialPageRoute(builder: (context) => const HomeView());
     case SearchView.routeName:
       return MaterialPageRoute(builder: (context) => const SearchView());
+    case SearchFiltersView.routeName:
+      final initialFilters = settings.arguments is SearchFiltersEntity
+          ? settings.arguments! as SearchFiltersEntity
+          : SearchFiltersEntity.empty;
+      return MaterialPageRoute(
+        builder: (context) =>
+            SearchFiltersView(initialFilters: initialFilters),
+      );
     case CustomBottomNavigationBar.routeName:
       return MaterialPageRoute(
         builder: (context) => const CustomBottomNavigationBar(),
