@@ -43,6 +43,7 @@ class SearchCubit extends Cubit<SearchState> {
   bool get isShowingSearchResults =>
       state is SearchResultsLoading ||
       state is SearchResultsSuccess ||
+      state is SearchNoResultFound ||
       state is SearchResultsPaginationLoading ||
       state is SearchResultsPaginationFailure ||
       state is SearchResultsFailure;
@@ -250,6 +251,11 @@ class SearchCubit extends Cubit<SearchState> {
         _hasMoreData =
             searchResult.listings.isNotEmpty &&
             _searchListings.length < _totalCount;
+
+        if (_searchListings.isEmpty) {
+          emit(SearchNoResultFound(query: query));
+          return;
+        }
 
         emit(
           SearchResultsSuccess(

@@ -218,6 +218,33 @@ void main() {
   );
 
   test(
+    'submitSearch emits SearchResultsLoading then SearchNoResultFound when listings are empty',
+    () async {
+      fakeRepo.nextSearchResult = const Right(
+        SearchListingsResultEntity(listings: [], totalCount: 0),
+      );
+
+      final expectation = expectLater(
+        cubit.stream,
+        emitsInOrder(const [
+          SearchResultsLoading(query: 'Nowhere'),
+          SearchNoResultFound(query: 'Nowhere'),
+        ]),
+      );
+
+      await cubit.submitSearch('Nowhere');
+      await expectation;
+
+      expect(cubit.isShowingSearchResults, isTrue);
+      expect(cubit.hasMoreData, isFalse);
+      expect(cubit.searchListings, isEmpty);
+
+      cubit.clearSearch();
+      expect(cubit.state, isA<SearchRecentSearchesLoaded>());
+    },
+  );
+
+  test(
     'loadMoreSearchResults appends next page and updates hasMore',
     () async {
       fakeRepo.pagedSearchResults[0] = Right(

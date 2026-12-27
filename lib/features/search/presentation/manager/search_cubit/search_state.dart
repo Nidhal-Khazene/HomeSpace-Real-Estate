@@ -63,6 +63,15 @@ final class SearchResultsSuccess extends SearchState {
   List<Object?> get props => [query, listings, totalCount, hasMore];
 }
 
+final class SearchNoResultFound extends SearchState {
+  const SearchNoResultFound({required this.query});
+
+  final String query;
+
+  @override
+  List<Object?> get props => [query];
+}
+
 final class SearchResultsPaginationLoading extends SearchState {
   const SearchResultsPaginationLoading({
     required this.query,

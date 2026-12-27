@@ -23,10 +23,11 @@ import 'package:home_space/features/search/domain/use_cases/search_listings_use_
 import 'package:home_space/features/search/presentation/views/search_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/recent_search_item.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_map_floating_button.dart';
+import 'package:home_space/features/search/presentation/views/widgets/search_no_result_found_view.dart';
 import 'package:home_space/features/search/presentation/views/widgets/search_results_header.dart';
 import 'package:home_space/shared/widgets/custom_go_back_button.dart';
-import 'package:home_space/shared/widgets/custom_no_data_view.dart';
 import 'package:home_space/shared/widgets/custom_search_bar.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 class _FakeHomeRepo implements HomeRepo {
   @override
@@ -308,7 +309,7 @@ void main() {
   );
 
   testWidgets(
-    'empty search results shows 0 homes found and CustomNoDataView without map FAB',
+    'empty search results shows SearchNoResultFoundView without header or map FAB and clearing returns to recent searches',
     (tester) async {
       tester.view.physicalSize = const Size(448, 997);
       tester.view.devicePixelRatio = 1.0;
@@ -338,9 +339,18 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
 
-      expect(find.text('0 homes found'), findsOneWidget);
-      expect(find.byType(CustomNoDataView), findsOneWidget);
+      expect(find.byType(SearchNoResultFoundView), findsOneWidget);
+      expect(find.byIcon(Iconsax.search_status_copy), findsOneWidget);
+      expect(find.text('No result found for your search'), findsOneWidget);
+      expect(find.text('Explore Listing'), findsOneWidget);
+      expect(find.byType(SearchResultsHeader), findsNothing);
       expect(find.byType(SearchMapFloatingButton), findsNothing);
+
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SearchNoResultFoundView), findsNothing);
+      expect(find.text('Recent Searches'), findsOneWidget);
     },
   );
 
