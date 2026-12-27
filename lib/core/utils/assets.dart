@@ -50,10 +50,6 @@ class Assets {
   /// assets/images/icons/heart_white_outline_icon.svg
   static const String assetsImagesIconsHeartWhiteOutlineIcon = "assets/images/icons/heart_white_outline_icon.svg";
 
-  /// Assets for assetsImagesIconsHomeBottomBarIcon
-  /// assets/images/icons/home_bottom_bar_icon.svg
-  static const String assetsImagesIconsHomeBottomBarIcon = "assets/images/icons/home_bottom_bar_icon.svg";
-
   /// Assets for assetsImagesIconsLocationAddedIcon
   /// assets/images/icons/location_added_icon.svg
   static const String assetsImagesIconsLocationAddedIcon = "assets/images/icons/location_added_icon.svg";
@@ -61,10 +57,6 @@ class Assets {
   /// Assets for assetsImagesIconsLocationIcon
   /// assets/images/icons/location_icon.svg
   static const String assetsImagesIconsLocationIcon = "assets/images/icons/location_icon.svg";
-
-  /// Assets for assetsImagesIconsMessageminus
-  /// assets/images/icons/messageminus.svg
-  static const String assetsImagesIconsMessageminus = "assets/images/icons/messageminus.svg";
 
   /// Assets for assetsImagesIconsMinus
   /// assets/images/icons/minus.svg
@@ -81,10 +73,6 @@ class Assets {
   /// Assets for assetsImagesIconsSearchDeleteIcon
   /// assets/images/icons/search_delete_icon.svg
   static const String assetsImagesIconsSearchDeleteIcon = "assets/images/icons/search_delete_icon.svg";
-
-  /// Assets for assetsImagesIconsSetting2Icon
-  /// assets/images/icons/setting_2_icon.png
-  static const String assetsImagesIconsSetting2Icon = "assets/images/icons/setting_2_icon.png";
 
   /// Assets for assetsImagesIconsSuccessButton
   /// assets/images/icons/success_button.svg

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:home_space/core/utils/assets.dart';
 import 'package:home_space/core/utils/app_colors.dart';
 import 'package:home_space/features/chats/presentation/views/chats_view.dart';
 import 'package:home_space/features/favourites/presentation/views/favourites_view.dart';
@@ -22,6 +20,7 @@ class CustomBottomNavigationBar extends StatefulWidget {
 
 class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
   int _selectedIndex = 0;
+  double iconSize = 22.r;
   final List<Widget> screens = const [
     HomeView(),
     FavouritesView(),
@@ -65,7 +64,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                 icon: Center(
                   child: Icon(
                     Iconsax.home_2_copy,
-                    size: 20.r,
+                    size: iconSize,
                     color: _selectedIndex == 0
                         ? AppColors.kMediumPrimaryColor
                         : AppColors.kFontPrimaryColor,
@@ -75,32 +74,24 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
               ),
               NavigationDestination(
                 icon: Center(
-                  child: SvgPicture.asset(
-                    Assets.assetsImagesIconsHeartBlackOutlinedIcon,
-                    width: 20.r,
-                    height: 20.r,
-                    colorFilter: ColorFilter.mode(
-                      _selectedIndex == 1
-                          ? AppColors.kMediumPrimaryColor
-                          : AppColors.kFontPrimaryColor,
-                      BlendMode.srcIn,
-                    ),
+                  child: Icon(
+                    Iconsax.heart_copy,
+                    size: iconSize,
+                    color: _selectedIndex == 1
+                        ? AppColors.kMediumPrimaryColor
+                        : AppColors.kFontPrimaryColor,
                   ),
                 ),
-                label: "",
+                label: '',
               ),
               NavigationDestination(
                 icon: Center(
-                  child: SvgPicture.asset(
-                    Assets.assetsImagesIconsMessageminus,
-                    width: 20.r,
-                    height: 20.r,
-                    colorFilter: ColorFilter.mode(
-                      _selectedIndex == 2
-                          ? AppColors.kMediumPrimaryColor
-                          : AppColors.kFontPrimaryColor,
-                      BlendMode.srcIn,
-                    ),
+                  child: Icon(
+                    Iconsax.message_minus_copy,
+                    size: iconSize,
+                    color: _selectedIndex == 2
+                        ? AppColors.kMediumPrimaryColor
+                        : AppColors.kFontPrimaryColor,
                   ),
                 ),
                 label: '',
@@ -109,7 +100,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                 icon: Center(
                   child: Icon(
                     Iconsax.setting_2_copy,
-                    size: 20.r,
+                    size: iconSize,
                     color: _selectedIndex == 3
                         ? AppColors.kMediumPrimaryColor
                         : AppColors.kFontPrimaryColor,
