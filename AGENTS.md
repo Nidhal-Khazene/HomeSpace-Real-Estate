@@ -54,3 +54,4 @@ lib/
 ## Local Storage & Caching
 - Use **Hive** for caching and storing structured local data (such as entities).
 - Store all Hive box name constants in `lib/core/services/hive_boxes.dart`, and register adapters / open boxes in `lib/core/services/setup_hive.dart`.
+- Use `SharedPreferencesSingleton` in `lib/core/services/shared_preferences_singleton.dart` for simple key-value preferences, and store all SharedPreferences key constants inside the `PrefsKeys` class in that file.

@@ -14,3 +14,7 @@ class SharedPreferencesSingleton {
     return _instance.getBool(key) ?? false;
   }
 }
+
+abstract class PrefsKeys {
+  static const String kIsOnBoardingViewSeen = 'isOnBoardingViewSeen';
+}

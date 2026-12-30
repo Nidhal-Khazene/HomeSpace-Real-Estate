@@ -51,7 +51,10 @@ class OnBoardingInitialPage extends StatelessWidget {
             SizedBox(height: 48.h),
             CustomButton(
               onTap: () {
-                SharedPreferencesSingleton.setBool(kIsOnBoardingViewSeen, true);
+                SharedPreferencesSingleton.setBool(
+                  PrefsKeys.kIsOnBoardingViewSeen,
+                  true,
+                );
                 Navigator.pushReplacementNamed(
                   context,
                   OnBoardingPageView.routeName,
