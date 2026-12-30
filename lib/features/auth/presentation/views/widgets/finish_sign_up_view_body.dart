@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:home_space/core/services/shared_preferences_singleton.dart';
 import 'package:home_space/core/utils/app_colors.dart';
 import 'package:home_space/core/utils/app_text_styles.dart';
 import 'package:home_space/features/auth/presentation/manager/finish_sign_up_cubit/finish_sign_up_cubit.dart';
@@ -91,6 +92,10 @@ class FinishSignUpViewBody extends StatelessWidget {
                       : AppColors.kNotReadyButtonColor,
                   onTap: readyToContinue
                       ? () {
+                          SharedPreferencesSingleton.setBool(
+                            PrefsKeys.kIsUserSignedIn,
+                            true,
+                          );
                           Navigator.pushNamed(
                             context,
                             TurnOnNotification.routeName,
