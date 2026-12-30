@@ -12,6 +12,7 @@ abstract class AppColors {
   static const Color kBlackColor = Color(0xFF000000);
   static const Color kTransparentColor = Color(0x00000000);
   static const Color kRedColor = Color(0xFFEE3455);
+  static const Color kLightRedColor = Color(0xFFFDECEF);
   static const Color kShadowColor = Color(0x19000000);
   static const Color kWhiteOverlayColor = Color(0x33FFFFFF);
 }

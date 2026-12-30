@@ -13,6 +13,14 @@ class SharedPreferencesSingleton {
   static bool getBool(String key) {
     return _instance.getBool(key) ?? false;
   }
+
+  static Future<bool> remove(String key) {
+    return _instance.remove(key);
+  }
+
+  static Future<bool> clear() {
+    return _instance.clear();
+  }
 }
 
 abstract class PrefsKeys {
